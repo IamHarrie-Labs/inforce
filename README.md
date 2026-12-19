@@ -37,7 +37,7 @@ This is a real case, not a hypothetical one. In 2006 and 2007 one airline flew 4
 
 ## What you see
 
-The app opens on two saved checks, so anyone can explore it without a key.
+The app opens on three saved checks, so anyone can explore it without a key.
 
 **A check.** One aircraft on one date: what may apply, how much of the answer a 128K model could even have held, and what it cost.
 
@@ -275,18 +275,30 @@ With the engine directives added (JT8D, CFM56-3, CFM56-7B and LEAP-1B: 778 direc
 
 Narrow questions cost more and take longer, and they are what the app uses. The benchmark tests above were run with one question per request, as published. The saved fleet check in the demo caught 4 of its 6 planted missing directives; runs vary, and we show the run we saved rather than the best one.
 
-### An outside AI check found a mistake
+### It works on a second fleet
 
-We asked people to mark ten findings from the saved 737-800 audit on the [review page](https://tryinforce.vercel.app/review). One reviewer had Claude do it, checking against the Federal Register text. So this is an AI check, not the judgement of a licensed mechanic, and ten findings are too few to give a rate.
+The same code, pointed at the Airbus A320 family, read 723 directives (about 1.0M tokens) in each request for an A320-214 with CFM56-5 engines on 18 December 2026. The saved check is in [app/runs/demo-a320-2026-12-18.json](app/runs/demo-a320-2026-12-18.json); run the app to open it.
 
-| InForce's label | Right | Wrong | Not sure |
+<p align="center"><img src="docs/img/screens/a320.png" alt="The A320 check: AD 2025-24-51, the emergency flight-computer directive, listed in all three runs and invisible to a 128K search" width="900"></p>
+
+- **It lists the emergency one.** AD 2025-24-51 orders a flight-control computer (ELAC) replaced or modified after an A320 pitched down without being commanded to. All three runs list it. A 128K search for this aircraft shows 88 of the 723 directives, and this is not one of them.
+- **Most of the answer is out of a search's reach.** 456 of 563 answers depend on a directive that search would not show.
+- **374 directives may apply:** 202 *trust*, 85 *check*, 87 *doubt*. Code found 86% of the quotes word for word, fewer than on the 737 checks.
+
+**The first try fell short, and we asked again.** One question covered every airframe directive from 2017 to 2026, and its three runs listed only 22, 44 and 16. We asked that period again as five shorter date ranges, three runs each, over the same whole history. Of the 203 directives since 2017 whose text mentions the -214, 119 are now listed, 66 were replaced by a later one, and 18 are neither, so some may be missed. The check uses 30 saved requests and cost $0.74 ([split_a320.py](split_a320.py), [feature_a320.py](feature_a320.py)).
+
+### Two outside reviews found the same mistake
+
+We asked people to mark findings from the saved 737-800 audit on the [review page](https://tryinforce.vercel.app/review). Two sets of marks came back, on the same ten findings. One was made by a person, who did not state a background. The other was made by Claude at a reviewer's request, checking against the Federal Register text. Neither is the judgement of a licensed mechanic, and ten findings are too few to give a rate.
+
+| Reviewer | Right | Wrong | Not sure |
 |---|---|---|---|
-| *certain* | 2 | 0 | 0 |
-| *trust* | 4 | 1 | 2 |
-| *check* | 0 | 0 | 1 |
+| A person | 6 | 2 | 2 |
+| Claude (AI) | 6 | 1 | 3 |
 
-- **The mistake is real, and we confirmed it in the FAA text.** InForce said AD 2001-22-11 does not apply to the 737-800, in all three runs, so it was labelled *trust*. The directive covers the 737-600, -700 and -800. Code had failed to find the model's quote in that directive, and the evidence panel says so. The lesson: a *trust* label whose quote was not found needs a person to look.
-- **All three "not sure" marks are fair.** Those directives depend on line numbers, part serial numbers or service bulletins that InForce was not given.
+- **Both caught the same mistake, and we confirmed it in the FAA text.** InForce said AD 2001-22-11 does not apply to the 737-800, in all three runs, so it was labelled *trust*. The directive covers the 737-600, -700 and -800. Code had failed to find the model's quote in that directive, and the evidence panel says so. The lesson: a *trust* label whose quote was not found needs a person to look.
+- **They differ on one finding, AD 2015-18-04.** The person marked it wrong, saying AD 2018-10-11 replaced it. The FAA text does not support that: 2018-10-11 replaced 2018-09-10, about fan blades. Both noted, correctly, that it applies only to parts with certain serial numbers.
+- **The "not sure" marks are fair.** Those directives depend on line numbers, part serial numbers or service bulletins that InForce was not given.
 
 ## Design
 

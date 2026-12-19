@@ -780,6 +780,8 @@ FEATURED = {   # the saved runs a first-time visitor should open, in order
         "737-300 on 18 Jun 2006. Would the 2004 fuselage-crack directive have shown up? Yes, and a 128K search would have missed it."),
     "demo-737-800-cfm56-7b-v2": ("Today's fleet: a 737-800 with a status-sheet audit",
         "737-800 with CFM56-7B engines on 24 Nov 2026. Full report, plus an audit of a 174-row sheet with 13 planted gaps."),
+    "demo-a320-2026-12-18": ("A second fleet: an A320 this month",
+        "A320-214 with CFM56-5 engines on 18 Dec 2026. Would the emergency flight-computer directive show up? Yes, in all three runs, and a 128K search would have missed it."),
 }
 
 
