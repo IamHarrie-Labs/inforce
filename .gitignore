@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+.env
+app/runs/*.json
+app/runs/partial/
+!app/runs/demo-*.json
+data/*_unstated_links.csv
+app/jobs.json
+app/answers/
+
+# landing page: packages are reinstalled with npm install; the built page (landing/dist) is kept
+landing/node_modules/
+# logo drafts that were not chosen
+logos/old/
+# the one-file copy for a reviewer, and what they send back
+review/
+# working notes, not part of the entry
+HANDOFF.md
+PLAN.md
+STRATEGY.md
+DEMO.md
+.claude/
+.vercel/

@@ -1,0 +1,21 @@
+{
+ "cleanUrls": false,
+ "redirects": [
+  {
+   "source": "/review",
+   "destination": "/review.html",
+   "permanent": false
+  }
+ ],
+ "headers": [
+  {
+   "source": "/review.html",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex"
+    }
+   ]
+  }
+ ]
+}

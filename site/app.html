@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="inforce-favicon.png">
+<title>InForce</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0608;--ink:#fff;--ink2:rgba(255,255,255,.72);--mute:rgba(255,255,255,.5);--faint:rgba(255,255,255,.08);--line:rgba(255,255,255,.1);
+ --certain:#86e3ad;--trust:#a8c8ff;--check:#f5c879;--doubt:#ff9d92;--hid:#cdb0ff;--serif:'Instrument Serif',"Iowan Old Style",Georgia,serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:140px}
+body{font:15px/1.55 var(--sans);color:var(--ink);background:var(--bg);overflow-x:hidden;min-height:100vh;
+ background-image:radial-gradient(1200px 600px at 50% -200px,rgba(32,101,142,.35),transparent 70%),linear-gradient(180deg,#010A17 0,#0a0608 520px)}
+a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
+.serif{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
+.glass{background:rgba(255,255,255,.015);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:inset 0 1px 1px rgba(255,255,255,.1);position:relative;border-radius:22px}
+.glass:before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1.2px;pointer-events:none;
+ background:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,.12) 20%,rgba(255,255,255,0) 40%,rgba(255,255,255,0) 60%,rgba(255,255,255,.12) 80%,rgba(255,255,255,.35));
+ -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.glow{text-shadow:0 0 40px rgba(255,255,255,.35),0 0 80px rgba(255,255,255,.15)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#000;border:0;border-radius:99px;padding:11px 22px;font-size:14px;font-weight:500;letter-spacing:.01em;cursor:pointer;text-decoration:none;transition:all .3s var(--ease);box-shadow:0 0 20px rgba(255,255,255,.25),0 0 40px rgba(255,255,255,.08)}
+.btn:hover{background:rgba(255,255,255,.9)}.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}.btn.ghost:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.btn.sm{padding:7px 14px;font-size:13px}
+:focus-visible{outline:2px solid var(--trust);outline-offset:3px;border-radius:8px}
+.skip{position:absolute;left:-999px;top:8px;z-index:99;background:#fff;color:#000;padding:8px 12px;border-radius:8px}.skip:focus{left:8px}
+.muted{color:var(--mute)}.small{font-size:13px}.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+
+/* top bar */
+.top{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px clamp(16px,4vw,48px);
+ background:linear-gradient(rgba(1,10,23,.85),rgba(1,10,23,.55));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top img{height:20px;width:auto;display:block}
+.nav{display:flex;gap:6px;background:var(--faint);padding:4px;border-radius:99px}
+.nav a{padding:7px 16px;border-radius:99px;font-size:13px;color:var(--ink2);text-decoration:none;cursor:pointer;transition:all .25s var(--ease)}
+.nav a:hover{color:#fff}.nav a.on{background:#fff;color:#000}
+.nav .short{display:none}.nav a{white-space:nowrap}
+@media(max-width:720px){
+ .wscard .tlstats{grid-template-columns:1fr 1fr!important}.nav a{padding:7px 12px}.top .btn .lbl{display:none}.top .btn{padding:8px 13px}.top{gap:10px}.top img{height:17px}}
+@media(max-width:520px){.nav .long{display:none}.nav .short{display:inline}}
+main{max-width:1180px;margin:0 auto;padding:104px clamp(16px,4vw,48px) 80px}
+
+/* home */
+.hero-h{font-size:clamp(40px,6vw,76px);line-height:.95}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;margin-top:36px}
+.rcard{display:flex;flex-direction:column;padding:28px;text-decoration:none;cursor:pointer;transition:transform .4s var(--ease)}
+.rcard:hover{transform:translateY(-3px)}.rcard h3{font-size:30px;line-height:1.1;margin-top:10px}.rcard p{color:var(--ink2);font-size:14px;margin-top:10px}
+.rcard .nums{display:flex;gap:28px;margin-top:22px}.rcard .nums b{display:block;font:400 32px/1 var(--serif)}.rcard .nums span{font-size:11px;color:var(--mute)}
+.rcard .go{margin-top:auto;padding-top:22px;font-size:13px}
+.more{margin-top:28px}.more summary{cursor:pointer;color:var(--mute);font-size:13px}.more a{display:block;padding:10px 14px;margin-top:6px;border-radius:12px;background:var(--faint);text-decoration:none;font-size:14px;cursor:pointer}
+
+/* run header */
+.crumb{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.runhead h1{font-size:clamp(30px,4.2vw,52px);line-height:1.02;margin-top:12px;max-width:22ch}
+.runhead h1 em{font-style:italic;color:var(--hid)}
+.tok{margin-top:24px}.tok .bar{height:10px;border-radius:99px;background:var(--faint);overflow:hidden;position:relative}
+.tok .seen{position:absolute;inset:0 auto 0 0;background:var(--doubt);border-radius:99px;box-shadow:0 0 12px var(--doubt)}
+.tok .all{position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.55),rgba(255,255,255,.2));border-radius:99px;transform-origin:left;animation:grow 1.4s var(--ease) both}
+@keyframes grow{from{transform:scaleX(0)}}
+.tok .lab{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--mute);margin-top:8px}.tok .lab i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+@media(max-width:860px){.kpis{grid-template-columns:1fr 1fr}}
+.kpi{padding:18px 20px}.kpi b{display:block;font:400 34px/1 var(--serif)}.kpi span{display:block;font-size:12px;color:var(--mute);margin-top:6px;line-height:1.4}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+
+/* tabs */
+.tabs{position:sticky;top:var(--toph,74px);z-index:30;display:flex;gap:2px;margin:34px -8px 0;padding:10px 8px;overflow-x:auto;scrollbar-width:none;
+ background:linear-gradient(var(--bg) 70%,rgba(10,6,8,0));}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{padding:8px 14px;border-radius:99px;font-size:14px;color:var(--ink2);cursor:pointer;white-space:nowrap;text-decoration:none;transition:all .25s var(--ease)}
+.tabs a:hover{color:#fff;background:var(--faint)}.tabs a.on{background:#fff;color:#000}
+.tabs a .c{font-size:11px;margin-left:6px;opacity:.6}
+.panel{margin-top:14px;animation:fade .5s var(--ease) both}@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+
+/* toolbar + chips */
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.search{flex:1 1 240px;position:relative}.search input{width:100%;padding:10px 14px 10px 36px;border-radius:99px;border:0;background:var(--faint);box-shadow:inset 0 0 0 1px var(--line);outline:none}
+.search input:focus{box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);opacity:.5}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:99px;font-size:12.5px;color:var(--ink2);background:transparent;border:0;box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;transition:all .2s var(--ease)}
+.chip:hover{color:#fff}.chip.on{background:#fff;color:#000;box-shadow:none}.chip .d{width:7px;height:7px;border-radius:50%}
+
+/* list rows */
+.list{border-radius:20px;overflow:hidden}
+.row{display:grid;grid-template-columns:132px 1fr auto;gap:18px;align-items:center;padding:14px 20px;border-top:1px solid var(--line);cursor:pointer;transition:background .2s;text-align:left;width:100%;background:none;border-left:0;border-right:0;border-bottom:0}
+.row:first-child{border-top:0}.row:hover,.row.sel{background:rgba(255,255,255,.045)}
+.row .ad{font-variant-numeric:tabular-nums;font-weight:500}.row .ad small{display:block;color:var(--mute);font-weight:400;font-size:12px}
+.row .sub{color:var(--ink2);font-size:14px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.row .tg{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap;max-width:260px}
+@media(max-width:700px){.row{grid-template-columns:1fr;gap:6px}.row .tg{justify-content:flex-start}}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;padding:3px 9px;border-radius:99px;white-space:nowrap;background:var(--faint);color:var(--ink2)}
+.tag .d{width:6px;height:6px;border-radius:50%;background:currentColor}
+.t-certain{color:var(--certain);background:rgba(134,227,173,.1)}.t-trust{color:var(--trust);background:rgba(168,200,255,.1)}
+.t-check{color:var(--check);background:rgba(245,200,121,.1)}.t-doubt{color:var(--doubt);background:rgba(255,157,146,.1)}
+.t-single{color:var(--ink2)}.t-hid{color:var(--hid);background:rgba(205,176,255,.1)}.t-bad{color:var(--doubt);background:rgba(255,157,146,.12)}
+.showmore{display:flex;justify-content:center;margin-top:16px}
+.hint{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 18px;margin-bottom:14px;font-size:13.5px;color:var(--ink2)}
+.hint button{background:none;border:0;color:var(--mute);cursor:pointer;font-size:18px;line-height:1}
+.empty{padding:50px 20px;text-align:center;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:14px;line-height:1.6}
+
+/* drawer */
+.scrim{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .45s var(--ease)}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:61;width:min(560px,100%);background:rgba(10,6,8,.96);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+ border-left:1px solid var(--line);transform:translateX(100%);transition:transform .5s var(--ease);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dhead{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;border-bottom:1px solid var(--line)}
+.dbody{padding:26px 28px 40px;overflow-y:auto;flex:1}
+.dbody h2{font-size:34px;line-height:1.05}.dbody h4{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin:26px 0 10px;font-weight:500}
+.quote{font:400 21px/1.45 var(--serif);color:#fff;padding:18px 20px;border-left:2px solid rgba(255,255,255,.4);background:rgba(255,255,255,.03);border-radius:0 14px 14px 0}
+.ok{color:var(--certain)}.bad{color:var(--doubt)}
+.iconbtn{width:36px;height:36px;border-radius:50%;border:0;background:var(--faint);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:16px}
+.iconbtn:hover{background:rgba(255,255,255,.15)}.iconbtn[hidden]{display:none}
+.fam{position:relative;padding-left:18px}.fam:before{content:'';position:absolute;left:5px;top:8px;bottom:8px;width:1px;background:var(--line)}
+.fam div{position:relative;padding:6px 0;font-size:13.5px;color:var(--ink2)}.fam div:before{content:'';position:absolute;left:-17px;top:13px;width:9px;height:9px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}
+.fam div.me:before{background:#fff}.fam b{color:#fff;font-weight:500}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:13.5px}.kv span:nth-child(odd){color:var(--mute)}
+
+/* forms */
+.field{display:block;margin-top:16px}.field span{display:block;font-size:12px;color:var(--mute);margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;padding:11px 14px;border-radius:14px;border:0;background:var(--faint);box-shadow:inset 0 0 0 1px var(--line);outline:none}
+.field select option{background:#111}
+.field textarea{min-height:120px;resize:vertical;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.field input:focus,.field select:focus,.field textarea:focus{box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}
+.drop{display:flex;align-items:center;justify-content:center;gap:10px;padding:16px;border-radius:14px;border:1px dashed rgba(255,255,255,.2);color:var(--ink2);font-size:13.5px;cursor:pointer;margin-top:10px}
+.drop:hover{border-color:rgba(255,255,255,.45)}
+
+/* audit + misc */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:18px;align-items:start}@media(max-width:900px){.split{grid-template-columns:1fr}}
+.box{padding:24px}
+.catch{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.catch div{padding:14px;border-radius:14px;background:var(--faint)}
+.catch b{font:400 30px/1 var(--serif)}.catch span{display:block;font-size:12px;color:var(--mute);margin-top:4px}
+.qa{padding:22px;margin-top:14px}.qa h3{font:400 24px/1.2 var(--serif)}.qa .ans{color:var(--ink2);margin-top:10px}.qa .ans p{margin:8px 0}.qa .ans ul{padding-left:20px}
+.qa .cite{font-size:13px;color:var(--mute);margin-top:8px}
+.watch li{padding:14px 18px;border-top:1px solid var(--line);list-style:none;color:var(--ink2);counter-increment:w;position:relative;padding-left:52px}
+.watch li:before{content:counter(w);position:absolute;left:18px;top:11px;font:400 22px var(--serif);color:var(--mute)}.watch li:first-child{border-top:0}.watch{counter-reset:w}
+
+/* proof */
+.bars{display:grid;gap:18px}.bars .b{height:8px;border-radius:99px;background:var(--faint);overflow:hidden;margin-top:8px}.bars .b i{display:block;height:100%;border-radius:99px;background:rgba(255,255,255,.35)}
+.bars .me i{background:#fff;box-shadow:0 0 14px rgba(255,255,255,.4)}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:22px}@media(max-width:760px){.facts{grid-template-columns:1fr!important}}
+.fact{padding:24px}.fact b{display:block;font:400 44px/1 var(--serif)}.fact h3{font-size:15px;font-weight:500;margin-top:12px}.fact p{color:var(--ink2);font-size:13.5px;margin-top:6px}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px}.tbl th{text-align:left;color:var(--mute);font-weight:500;font-size:12px;padding:8px 10px}.tbl td{padding:10px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+
+/* toast */
+.toast{position:fixed;right:20px;bottom:20px;z-index:70;width:min(380px,calc(100% - 40px));padding:16px 18px;transform:translateY(calc(100% + 40px));visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s;background:rgba(1,10,23,.92)}
+.toast.on{transform:none;visibility:visible;transition:transform .5s var(--ease)}.toast .pb{height:4px;border-radius:99px;background:var(--faint);margin-top:10px;overflow:hidden}.toast .pb i{display:block;height:100%;background:#fff;transition:width .6s var(--ease)}
+.spin{display:inline-block;width:12px;height:12px;border:2px solid var(--mute);border-right-color:transparent;border-radius:50%;animation:s 1s linear infinite;vertical-align:-1px;margin-right:8px}@keyframes s{to{transform:rotate(360deg)}}
+
+@view-transition{navigation:auto}
+.top img{view-transition-name:brand}main{animation:pagein .7s var(--ease) both}@keyframes pagein{from{opacity:0;transform:translateY(10px)}}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.45s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}}
+@media print{body{background:#fff!important;color:#000}.top,.tabs,.tools,.actions,.hint,.showmore,.drawer,.scrim,.toast{display:none!important}
+ main{padding:0}.glass{box-shadow:none;background:none}.glass:before{display:none}.row{grid-template-columns:120px 1fr auto;color:#000}.row .sub,.muted,.kpi span{color:#333}.tag{border:1px solid #999;color:#000;background:none}}
+
+/* overview views */
+.viz{padding:24px 26px}.vizhead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+.vizhead h3{font-size:clamp(24px,3vw,34px);line-height:1.1;margin-top:6px;max-width:30ch}
+.viz svg{width:100%;height:auto;display:block}.hscroll{overflow-x:auto;scrollbar-width:thin}@media(max-width:700px){.hscroll svg{min-width:680px}}.ax{fill:rgba(255,255,255,.5);font:11px var(--sans)}
+.tl .tk{stroke-width:1.6;transition:opacity .2s}.tl .tk.fut{opacity:.06}.tl .tk.oth{opacity:.5}.tl .tk.rep{stroke:var(--check)!important;opacity:.4;stroke-dasharray:3 3}.tl .tk.ap{cursor:pointer}.tl .tk.ap:hover{stroke-width:3.5}
+input[type=range]{accent-color:#fff;margin-top:6px}
+.tlstats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.tlstats div{background:var(--faint);border-radius:16px;padding:14px 16px}
+.tlstats b{display:block;font:400 30px/1 var(--serif)}.tlstats span{font-size:12px;color:var(--mute)}
+@media(max-width:640px){.tlstats{grid-template-columns:1fr}}
+.tlnew{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}.tlnew .eyebrow{margin-right:4px}
+.tlpill{background:var(--faint);border:0;border-radius:99px;padding:6px 12px;font-size:12.5px;color:var(--ink2);cursor:pointer;text-align:left}.tlpill b{color:#fff;font-weight:500}.tlpill:hover{background:rgba(255,255,255,.14)}
+.cx .arc{fill:none;stroke-width:1.4;cursor:pointer;transition:stroke-width .2s}.cx .arc:hover{stroke-width:3.5;stroke-opacity:1}
+.air .zone{stroke:rgba(255,255,255,.55);stroke-width:1.2;cursor:pointer;transition:all .25s var(--ease)}.air .zone:hover,.air .zone.sel{stroke:#fff;stroke-width:2.4}
+.air .zl{fill:#fff;font:15px var(--sans);pointer-events:none;paint-order:stroke;stroke:rgba(1,10,23,.85);stroke-width:3px}.air .zn{font-weight:700}
+.zlist{margin-top:14px;max-height:430px;overflow:auto;border-radius:14px}.zlist .row{grid-template-columns:1fr auto}
+/* overlay sheets: findings brief and hand-drawn summary */
+.sheet{position:fixed;inset:0;z-index:90;background:rgba(1,6,14,.78);backdrop-filter:blur(8px);display:none;overflow:auto;padding:28px 16px}
+.sheet.on{display:block;animation:pagein .4s var(--ease) both}.sheet .sbar{max-width:900px;margin:0 auto 14px;display:flex;justify-content:flex-end;gap:8px}
+.paper{max-width:900px;margin:0 auto;background:#fbfaf7;color:#1c1a20;border-radius:10px;padding:48px 56px;font:14px/1.55 var(--sans);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.paper header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ddd;padding-bottom:14px;font-size:12px;color:#666}.paper header img{height:18px}
+.paper h1{font:400 40px/1.05 var(--serif);margin-top:22px}.paper .lead{color:#555;margin-top:6px}
+.paper h2{font:400 26px/1.2 var(--serif);margin-top:30px;border-top:1px solid #e3e0da;padding-top:18px}.paper h3{font-size:15px;margin-top:20px}.paper h3 span{color:#888;font-weight:400}
+.paper .bd{color:#444;margin-top:6px}.paper table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}.paper td{border-top:1px solid #eee;padding:8px 8px 8px 0;vertical-align:top}.paper td:first-child{white-space:nowrap;width:110px}
+.paper .bq{font:italic 14px/1.4 var(--serif);color:#333;margin-top:4px}.bok{color:#2e7d4f;font:12px var(--sans)}.bno{color:#b3392f;font:12px var(--sans)}
+.bk{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}.bk div{background:#f1eee8;border-radius:10px;padding:12px;font-size:12px;color:#555}.bk b{display:block;font:400 28px/1 var(--serif);color:#1c1a20}
+.bt{display:inline-block;padding:1px 8px;border-radius:99px;font-size:11px;border:1px solid}.bt.certain{color:#2e7d4f}.bt.trust{color:#2f5fb3}.bt.check{color:#a26a0b}.bt.doubt{color:#b3392f}
+.paper ol{margin:8px 0 0 20px;color:#333}.paper footer{margin-top:34px;border-top:1px solid #ddd;padding-top:12px;font-size:11.5px;color:#777}
+#sketchcv{display:block;width:100%;max-width:1200px;margin:0 auto;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.5);background:#faf7f0}
+@media print{body.sheet-on main,body.sheet-on .top,body.sheet-on .sbar,body.sheet-on #sketchbox{display:none!important}body.sheet-on .sheet{position:static;background:none;padding:0;backdrop-filter:none}body.sheet-on .paper{box-shadow:none;padding:0;max-width:none}}
+
+/* guided replay */
+.tour{position:fixed;left:24px;bottom:24px;z-index:95;width:min(500px,calc(100vw - 32px));padding:20px 22px 18px;background:rgba(6,12,24,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:none;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.tour.on{display:block;animation:pagein .5s var(--ease) both}.tourtop{display:flex;justify-content:space-between;align-items:center}
+.tour .tx{background:none;border:0;color:var(--mute);font-size:22px;cursor:pointer;line-height:1}.tour .tx:hover{color:#fff}
+.tourh{font-size:25px;line-height:1.18;margin-top:10px}.tours{color:var(--ink2);font-size:14px;margin-top:8px}
+.tourbar{display:flex;gap:4px;margin-top:16px}.tourbar i{flex:1;height:3px;border-radius:99px;background:var(--faint);overflow:hidden;position:relative}
+.tourbar i.done{background:rgba(255,255,255,.6)}.tourbar i.now:after{content:'';position:absolute;inset:0;background:#fff;transform-origin:left;animation:tourfill linear forwards}
+.tour.paused .tourbar i.now:after{animation:none;transform:scaleX(.5);opacity:.5}@keyframes tourfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.tourbtns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.spot{position:relative;z-index:2;border-radius:18px;box-shadow:0 0 0 2px rgba(255,255,255,.85),0 0 0 8px rgba(168,200,255,.18),0 0 60px rgba(168,200,255,.25)!important;transition:box-shadow .4s var(--ease)}
+.hlmark{fill:none;stroke:#fff;stroke-width:2.5;animation:hlp 1.6s ease-in-out infinite}.hltext{fill:#fff;stroke:none;font:600 13px var(--sans);animation:none}
+@keyframes hlp{50%{stroke-opacity:.35}}
+.storycta{display:flex;align-items:center;gap:12px;margin-top:20px;flex-wrap:wrap}
+@media(max-width:640px){.tour{left:16px;bottom:16px}.tourh{font-size:21px}}
+
+/* your work */
+.wsb{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:99px;font-size:11px;background:var(--faint);color:var(--ink2);margin-right:4px}
+.wsb.star{color:#ffd66b}.wsb.m-right{background:rgba(134,227,173,.16);color:var(--certain)}.wsb.m-wrong{background:rgba(255,157,146,.16);color:var(--doubt)}.wsb.m-unsure{color:var(--check)}
+.review{margin-top:26px;padding:18px;border-radius:18px;background:var(--faint)}.rvhead{display:flex;justify-content:space-between;align-items:center}
+.iconbtn.sm{width:32px;height:32px;font-size:15px}.iconbtn.on{color:#ffd66b;box-shadow:inset 0 0 0 1px rgba(255,214,107,.6)}
+.rvbtns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.rv{flex:1;min-width:90px;border:0;border-radius:99px;padding:10px 12px;background:rgba(255,255,255,.06);cursor:pointer;font-size:14px;transition:all .2s var(--ease)}
+.rv:hover{background:rgba(255,255,255,.12)}.rv-right.on{background:var(--certain);color:#04140a}.rv-wrong.on{background:var(--doubt);color:#1d0503}.rv-unsure.on{background:var(--check);color:#1d1203}
+.rvauto{display:flex;gap:8px;align-items:center;margin-top:12px}.review textarea{width:100%;margin-top:10px;min-height:64px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.25);padding:10px 12px;font-size:14px;resize:vertical}
+.wsbar{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-top:26px}.wsgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:18px;margin-top:26px}
+.wstab{width:100%;border-collapse:collapse;margin-top:16px;font-size:13px}.wstab th{text-align:left;color:var(--mute);font-weight:400;padding:6px 0}.wstab td{padding:6px 0;border-top:1px solid var(--line)}
+
+/* icons, dock (phones), compact actions */
+.ic{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ibtn{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:99px;border:0;background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;transition:all .25s var(--ease);position:relative}
+.ibtn:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);background:var(--faint)}
+[data-tip]:hover:after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff;color:#000;font-size:12px;padding:5px 9px;border-radius:8px;pointer-events:none;z-index:5}
+.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.actions .sep{width:1px;height:22px;background:var(--line);margin:0 4px}
+.dock{display:none}
+@media(max-width:720px){
+ .wscard .tlstats{grid-template-columns:1fr 1fr!important}
+ .top .nav,#newbtn{display:none}.top{justify-content:center}
+ .dock{display:flex;position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:80;gap:4px;padding:6px;border-radius:99px;
+  background:rgba(6,12,24,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 12px 40px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.1)}
+ .dock button{display:flex;align-items:center;gap:0;height:44px;min-width:44px;padding:0 13px;border:0;border-radius:99px;background:transparent;color:var(--ink2);cursor:pointer;transition:all .35s var(--ease)}
+ .dock button span{max-width:0;overflow:hidden;white-space:nowrap;font-size:13px;font-weight:500;transition:max-width .35s var(--ease),margin .35s var(--ease)}
+ .dock button.on{background:#fff;color:#000}.dock button.on span{max-width:120px;margin-left:8px}.dock .ic{width:19px;height:19px}
+ main{padding-bottom:120px}.tour{bottom:84px}.toast{bottom:84px}
+ .paper{padding:28px 20px}.bk{grid-template-columns:1fr 1fr}.paper td:first-child{width:86px}
+ .actions .lbl{display:none}}
+.bsk{margin:24px 0 4px}.bsk img{width:100%;display:block;border-radius:8px;border:1px solid #e3e0da;background:#faf7f0;min-height:120px}.bsk figcaption{font-size:12px;color:#777;margin-top:6px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a id="home" href="#" aria-label="InForce home"><img src="inforce-horizontal-white.png" alt="InForce"></a>
+  <nav class="nav" aria-label="Sections"><a data-v="checks" class="on">Checks</a><a data-v="proof"><span class="long">Why one request</span><span class="short">Proof</span></a><a data-v="mine"><span class="long">My work</span><span class="short">Mine</span></a></nav>
+  <button class="btn sm" id="newbtn" aria-haspopup="dialog"><span aria-hidden="true">+</span><span class="lbl">New check</span></button>
+</header>
+
+<nav class="dock" aria-label="Main">
+  <button data-dock="checks" aria-label="Checks"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><span>Checks</span></button>
+  <button data-dock="story" aria-label="The story"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l12 7.5-12 7.5z"/></svg><span>Story</span></button>
+  <button data-dock="proof" aria-label="Why one request"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-6M21 20H3"/></svg><span>Proof</span></button>
+  <button data-dock="mine" aria-label="My work"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></svg><span>My work</span></button>
+  <button data-dock="new" aria-label="New check"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>New</span></button>
+</nav>
+<main id="main"><div id="view"></div></main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle" aria-hidden="true">
+  <div class="dhead"><div class="small muted" id="dpos"></div>
+    <div style="display:flex;gap:6px"><button class="iconbtn" id="dprev" aria-label="Previous">&uarr;</button><button class="iconbtn" id="dnext" aria-label="Next">&darr;</button><button class="iconbtn" id="dclose" aria-label="Close">&times;</button></div></div>
+  <div class="dbody" id="dbody"></div>
+</aside>
+
+<div class="toast glass" id="toast" role="status" aria-live="polite"></div>
+<section class="tour glass" id="tour" aria-live="polite" aria-label="Guided replay"></section>
+<div class="sheet" id="brief" role="dialog" aria-modal="true" aria-label="Report"><div class="sbar"><button class="btn sm" onclick="print()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3.5h10V9M7 17H4.5v-7h15v7H17M7 14h10v6.5H7z"/></svg>Print or save PDF</button><button class="ibtn" id="sketchdl" aria-label="Download the sketch as an image" data-tip="Save the sketch"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 16l5-5 4 4 3-3 5 5"/></svg></button><button class="ibtn sclose" onclick="closeSheet()" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><article class="paper" id="brief-doc"></article></div>
+
+
+<script>window.IN_FORCE_STATIC=true;</script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STATIC=window.IN_FORCE_STATIC,REVIEW=window.IN_FORCE_REVIEW;   // REVIEW: the one-file copy made by build_review.py
+const IC={grid:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/>',
+ play:'<path d="M7 4.5l12 7.5-12 7.5z"/>',proof:'<path d="M4 20V11M10 20V5M16 20v-6M21 20H3"/>',mine:'<path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/>',plus:'<path d="M12 5v14M5 12h14"/>',
+ csv:'<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/>',print:'<path d="M7 9V3.5h10V9M7 17H4.5v-7h15v7H17M7 14h10v6.5H7z"/>',report:'<path d="M14 3.5H6.5v17h11v-13z"/><path d="M14 3.5v4h3.5M9.5 12.5h5M9.5 16h5"/>',
+ check:'<path d="M20 6.5L9.5 17 4 11.5"/>',close:'<path d="M6 6l12 12M18 6L6 18"/>',image:'<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 16l5-5 4 4 3-3 5 5"/><circle cx="15.5" cy="9" r="1.4"/>'};
+const ico=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
+
+const route=u=>!STATIC?u:u==='/api/info'?'data/info.json':u.replace(/^\/api\/(run|sample)\/(.*)$/,'data/$1-$2.json');
+async function j(u,o){if(STATIC&&o&&o.method==='POST')throw new Error('This hosted demo shows saved real runs. To read a new aircraft, run InForce on your own computer with a SubQ key.');
+  if(window.IN_FORCE_DATA){const x=window.IN_FORCE_DATA[u];if(!x)throw new Error('That check is not in this review file.');return structuredClone(x)}
+  const r=await fetch(route(u),o);const x=await r.json();if(!r.ok)throw new Error(x.error||r.status);return x}
+
+let info,run,view='checks',tab='overview',flt='all',q='',limit=25,planted=null,list=[],cur=-1;
+const TIP={certain:'Stated by the FAA or proven by code',trust:'All 3 runs agreed',check:'2 of 3 runs agreed: worth a look',doubt:'Only 1 of 3 runs: probably wrong',single:'Only one run finished, so agreement could not be measured'};
+const tag=(cls,txt,tip)=>`<span class="tag ${cls}"${tip?` title="${esc(tip)}"`:''}><span class="d"></span>${esc(txt)}</span>`;
+const tier=x=>x.tier?tag('t-'+x.tier,x.tier+(x.votes&&!['single','certain'].includes(x.tier)?' '+x.votes+'/'+(run.runs||3):''),TIP[x.tier]):'';
+const hidden=x=>(x.hidden_from_search||[]).length;
+const hid=x=>hidden(x)?tag('t-hid','invisible to 128K search','A 128K search for this aircraft would not have shown '+x.hidden_from_search.join(', ')):'';
+const verified=ok=>ok?'<span class="ok small">&#10003; Quote found word for word in the FAA text</span>':'<span class="bad small">&#10007; Quote not found in the FAA text: check before relying on it</span>';
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').split('\n').map(l=>/^\s*[-*] /.test(l)?'<li>'+l.replace(/^\s*[-*] /,'')+'</li>':(l.trim()?'<p>'+l+'</p>':'')).join('').replace(/(<li>.*?<\/li>)+/gs,m=>'<ul>'+m+'</ul>');
+const fmtDate=d=>{if(!d)return'';const t=new Date(d+'T00:00:00');return isNaN(t)?d:t.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
+const cardOf=id=>(info.runs||[]).find(x=>x.id===id)||{};
+
+/* ---------- toast for long jobs ---------- */
+function toast(html,on=true){$('#toast').innerHTML=html;$('#toast').classList.toggle('on',on)}
+async function wait(id,label){for(;;){const x=await j('/api/job/'+id);if(x.state!=='running'){toast('',false);return x}
+  const m=Math.floor(x.elapsed/60),s=x.elapsed%60,p=x.total?100*(x.done||0)/x.total:8;
+  toast(`<div><span class="spin"></span><b>${esc(label)}</b></div><div class="small muted" style="margin-top:6px">${esc(x.stage||'')} &middot; ${m?m+'m ':''}${s}s</div><div class="pb"><i style="width:${p}%"></i></div>
+   <div class="small muted" style="margin-top:8px">The first request reads the whole history, which takes 5 to 10 minutes. After that it's cached. Feel free to keep looking around.</div>`);
+  await new Promise(r=>setTimeout(r,3000))}}
+
+/* ---------- navigation ---------- */
+function dockOn(k){$$('.dock button').forEach(b=>b.classList.toggle('on',b.dataset.dock===k))}
+function go(v,push=true){view=v;dockOn(v==='run'?'checks':v);$$('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v||(v==='run'&&a.dataset.v==='checks')));
+  if(push){const u=new URL(location);u.searchParams.delete('run');u.searchParams.delete('view');if(v==='run'&&run)u.searchParams.set('run',run.id);if(v==='proof'||v==='mine')u.searchParams.set('view',v);history.pushState({v,id:run&&run.id},'',u)}
+  render();window.scrollTo({top:0})}
+addEventListener('popstate',async e=>{const p=new URLSearchParams(location.search);if(p.get('run')){if(!run||run.id!==p.get('run'))run=await j('/api/run/'+p.get('run'));view='run'}else view=['proof','mine'].includes(p.get('view'))?p.get('view'):'checks';go(view,false)});
+$$('.nav a').forEach(a=>a.onclick=()=>go(a.dataset.v));
+async function openRun(id){try{run=await j('/api/run/'+id)}catch(e){return}tab='overview';flt='all';q='';limit=25;planted=null;window._sheet='';go('run')}
+
+/* ---------- views ---------- */
+function render(){closeDrawer();const v=$('#view');
+  if(view==='proof')v.innerHTML=proofView();else if(view==='mine')v.innerHTML=mineView();else if(view==='run'&&run){v.innerHTML=runView();wsSeen()}else v.innerHTML=homeView();
+  wire()}
+
+function homeView(){const feat=info.runs.filter(r=>r.featured),more=info.runs.filter(r=>!r.featured);
+  return `<section class="panel"><p class="eyebrow">${info.fleets?Object.entries(info.fleets).map(([f,x])=>`${f==='A320'?'Airbus A320 family':'Boeing '+esc(f)}: ${x.count} directives`).join(' &middot; '):`${info.count} directives`} &middot; ${esc(info.first.slice(0,4))} to ${esc(info.last.slice(0,4))}</p>
+  <h1 class="serif hero-h glow" style="margin-top:14px">Pick an aircraft.</h1>
+  <p class="muted" style="margin-top:16px;max-width:60ch">Each check reads every airworthiness directive for the fleet at once, then tells you what's in force for one aircraft on one date. Every answer comes with the FAA's own words.</p>
+  <div class="cards">${feat.map(r=>rcard(r)).join('')}</div>
+  ${feat.some(r=>r.id.includes('replay'))?`<div class="storycta"><button class="btn" data-tour="${esc(feat.find(r=>r.id.includes('replay')).id)}">&#9654; Watch the 90-second story</button><span class="muted small">The Southwest case, step by step, in the app itself. Pause or leave whenever you like.</span></div>`:''}
+  <div style="margin-top:56px"><p class="eyebrow">How to read a check</p>
+   <div class="facts" style="grid-template-columns:repeat(3,1fr)">
+    <div class="fact glass"><b>01</b><h3>Start with the headline</h3><p>What may apply, and how much of it a short-context tool would have missed.</p></div>
+    <div class="fact glass"><b>02</b><h3>Filter by how sure it is</h3><p>${tag('t-trust','trust')} all runs agreed. ${tag('t-check','check')} two of three. ${tag('t-doubt','doubt')} probably wrong. ${tag('t-certain','certain')} the FAA says so.</p></div>
+    <div class="fact glass"><b>03</b><h3>Open any row</h3><p>Why it applies, the FAA's exact words, and what it replaced or was replaced by.</p></div></div></div>
+  ${more.length?`<details class="more"><summary>${more.length} other saved check${more.length>1?'s':''}</summary>${more.map(r=>`<a data-run="${esc(r.id)}">${esc(r.title)} <span class="muted small">&middot; ${esc(r.blurb||'')}</span></a>`).join('')}</details>`:''}
+  </section>`}
+function rcard(r){const tint=r.id.includes('replay')?'background:linear-gradient(160deg,rgba(10,66,103,.5),rgba(1,10,23,.15))':'';
+  return `<a class="rcard glass" data-run="${esc(r.id)}" style="${tint}" tabindex="0"><span class="eyebrow">${r.id.includes('replay')?'A real case, replayed':'Today&#8217;s fleet'}</span>
+   <h3 class="serif">${esc(r.title.replace(/^[^:]+:\s*/,'').replace(/^./,c=>c.toUpperCase()))}</h3><p>${esc(r.blurb)}</p><span class="go">Open the check &rarr;</span></a>`}
+
+function runView(){const R=run.report,f=R.in_force,L=R.links,cd=cardOf(run.id),S=run.search;
+  const all=[...f,...L],qv=all.filter(x=>x.quote_ok).length,A=(run.audits||[]).slice(-1)[0];
+  const hidN=S?S.in_force_hidden+S.links_hidden:0,hidT=S?S.in_force+S.links:0,pct=Math.max(.6,128000/run.tokens*100);
+  const tabs=[['overview','Overview',''],['force','In force',f.length],['audit','Audit records',A?A.findings.length:''],['links','Links',L.length],['watch','Check first',R.watch.length],...(STATIC?[]:[['diff','What changed','']]),['ask','Ask',run.questions.length||'']];
+  return `<section class="runhead panel">
+   <div class="crumb"><a class="btn ghost sm" data-v="checks" href="#">&larr; All checks</a><span class="eyebrow">${esc(cd.title||'Saved check')}</span></div>
+   <h1 class="serif glow">${esc(run.model)}${run.engine?' with '+esc(run.engine)+' engines':''}, ${esc(fmtDate(run.date))}.</h1>
+   ${S?`<p style="margin-top:14px;font-size:17px;color:var(--ink2);max-width:62ch">${f.length} directives may apply. <em style="color:var(--hid);font-style:normal">${hidN} of ${hidT} answers</em> rest on a directive that a 128K search would never have turned up.</p>
+   <div class="tok" role="img" aria-label="One request held ${(run.tokens/1e6).toFixed(2)} million tokens. A 128K window holds ${Math.round(128000/run.tokens*100)} percent of it.">
+    <div class="bar"><div class="all"></div><div class="seen" style="width:${pct}%"></div></div>
+    <div class="lab"><span><i style="background:var(--doubt)"></i>What a 128K model can hold</span><span><i style="background:#fff"></i>One request: ${(run.tokens/1e6).toFixed(2)}M tokens, all ${S.held} directives</span></div></div>`:''}
+   <div class="kpis">
+    <div class="kpi glass"><b>${f.length}</b><span>directives that may apply</span></div>
+    <div class="kpi glass"><b>${L.length}</b><span>links between directives</span></div>
+    <div class="kpi glass"><b>${all.length?Math.round(100*qv/all.length):0}%</b><span>quotes found word for word</span></div>
+    <div class="kpi glass"><b>$${Number(run.usd).toFixed(2)}</b><span>${run.requests||''} requests, ${Math.round(run.seconds/60)} minutes</span></div>
+   </div>
+   <div class="actions">${run.id.includes('replay')&&run.timeline?`<button class="btn sm" id="tourbtn">${ico('play')}Play the story</button>`:''}${wsRunChip()}<span class="sep"></span><button class="ibtn" id="reportbtn" aria-label="Report" data-tip="Report">${ico('report')}</button><button class="ibtn" id="csv" aria-label="Download as a spreadsheet (CSV)" data-tip="Spreadsheet">${ico('csv')}</button><button class="ibtn" onclick="print()" aria-label="Print this page" data-tip="Print">${ico('print')}</button></div>
+  </section>
+  <nav class="tabs" role="tablist" aria-label="Check sections">${tabs.map(([k,n,c])=>`<a role="tab" aria-selected="${tab===k}" data-t="${k}" class="${tab===k?'on':''}">${n}${c!==''?`<span class="c">${c}</span>`:''}</a>`).join('')}</nav>
+  <section class="panel" id="tabpanel">${tabView()}</section>`}
+
+function tabView(){const R=run.report;
+  if(tab==='overview')return overView();
+  if(tab==='force')return listView(R.in_force,'directives',[['all','All'],['trust','Trust'],['check','Check'],['doubt','Doubt'],['hidden','Invisible to search'],['starred','Starred'],['unreviewed','Not reviewed']],x=>esc((x.title||'').replace(/^Boeing /,'').replace(/^Requires /,'').replace(/^./,c=>c.toUpperCase())),
+    (R.removed_by_code||[]).length?`<p class="note">Removed by code: ${R.removed_by_code.length} directive${R.removed_by_code.length>1?'s':''} the model listed that the FAA states a later directive replaced (${R.removed_by_code.map(g=>esc(g.ad)).join(', ')}).</p>`:'');
+  if(tab==='links')return listView(R.links,'links',[['all','All'],['stated','Stated by the FAA'],['found','Found by Savant'],['hidden','Invisible to search']],l=>`<b style="color:#fff;font-weight:500">${esc(l.newer)}</b> ${esc(l.kind)} <b style="color:#fff;font-weight:500">${esc(l.older)}</b> &middot; ${esc(l.reason)}`,
+    '<p class="note">Links marked "found by Savant" were worked out from the text, not stated by the FAA. Check them before you rely on them.</p>');
+  if(tab==='audit')return auditView();
+  if(tab==='watch')return R.watch.length?`<div class="glass" style="padding:8px 0"><ol class="watch">${R.watch.map(w=>`<li>${esc(w)}</li>`).join('')}</ol></div><p class="note">Things to check first on this aircraft: the ones that hinge on its configuration or a service bulletin, which the directives alone can't settle.</p>`:'<div class="empty">Nothing listed.</div>';
+  if(tab==='diff'){const o=info.runs.filter(x=>x.model===run.model&&x.id!==run.id&&x.date!==run.date);
+    return `<div class="glass box"><h3 class="serif" style="font-size:28px">What changed since the last check</h3><p class="muted small" style="margin-top:6px">Pick another check of the same aircraft to see what came into force, what dropped out and which links are new. It's instant and costs nothing.</p>
+    <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><label class="field" style="margin:0;flex:1"><select id="dsel">${o.map(x=>`<option value="${esc(x.id)}">${esc(x.title)} (${esc(x.date)})</option>`).join('')||'<option value="">No other saved check for this aircraft yet</option>'}</select></label><button class="btn" id="dgo" ${o.length?'':'disabled'}>Compare</button></div></div><div id="dout"></div>`}
+  if(tab==='ask')return `<div class="glass box"><h3 class="serif" style="font-size:28px">Ask a follow-up</h3><p class="muted small" style="margin-top:6px">The history is already cached, so a question costs about a cent. Every quote in the answer gets checked.</p>
+    <label class="field"><span>Your question</span><textarea id="qq" style="font-family:var(--sans);font-size:14px;min-height:80px" placeholder="Which of these can be done in the same visit as the aft pressure bulkhead inspections?"></textarea></label>
+    <div style="margin-top:14px"><button class="btn" id="qb" ${info.live?'':'disabled'}>Ask</button>${info.live?'':' <span class="small muted" style="margin-left:10px">You need a SubQ key to ask new questions. Earlier answers are below.</span>'}</div></div>
+    ${run.questions.slice().reverse().map(x=>`<div class="qa glass"><h3>${esc(x.question)}</h3><div class="ans">${md(x.answer)}</div>${x.citations.map(c=>`<div class="cite"><b style="color:#fff">${esc(c.ad)}</b> &ldquo;${esc(c.quote)}&rdquo; ${c.quote_ok?'<span class="ok">&#10003;</span>':'<span class="bad">&#10007;</span>'}</div>`).join('')}
+    <div class="small muted" style="margin-top:10px">${x.seconds}s &middot; $${x.usd} &middot; ${(x.cached/1e6).toFixed(2)}M of ${(x.tokens/1e6).toFixed(2)}M tokens from cache</div></div>`).join('')||'<div class="empty">No questions yet.</div>'}`;
+  return ''}
+
+/* filterable, searchable, paged list; rows open the evidence drawer */
+function match(x,k){if(k==='all')return true;if(k==='hidden')return hidden(x);if(k==='starred')return!!wsGet('stars',wsKey(x));if(k==='unreviewed')return!wsGet('marks',wsKey(x));if(k==='stated')return(x.source||'').startsWith('stated');if(k==='found')return x.source&&!x.source.startsWith('stated');return x.tier===k}
+function listView(items,noun,chips,label,foot){const qq=q.toLowerCase();
+  list=items.filter(x=>match(x,flt)&&(!qq||[x.ad,x.newer,x.older,x.title,x.why,x.reason,x.quote].join(' ').toLowerCase().includes(qq)));
+  let seen=false;try{seen=localStorage.getItem('inforce-hint')==='1'}catch(e){}
+  return `${seen?'':`<div class="hint glass"><span>Tap a row to see why it applies, in the FAA's own words. &uarr; &darr; move between rows.</span><button id="hintx" aria-label="Dismiss">&times;</button></div>`}
+  <div class="tools"><label class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+   <input id="q" type="search" placeholder="Search AD number or words" value="${esc(q)}" aria-label="Search ${noun}"></label>
+   <div class="chips" role="group" aria-label="Filter">${chips.map(([k,n])=>{const c=items.filter(x=>match(x,k)).length,col={trust:'var(--trust)',check:'var(--check)',doubt:'var(--doubt)',hidden:'var(--hid)'}[k];
+     return `<button class="chip ${flt===k?'on':''}" data-f="${k}" aria-pressed="${flt===k}">${col?`<span class="d" style="background:${col}"></span>`:''}${n} <span style="opacity:.55">${c}</span></button>`}).join('')}</div></div>
+  ${list.length?`<div class="list glass">${list.slice(0,limit).map((x,i)=>`<button class="row" data-i="${i}">
+    <span class="ad">${esc(x.ad||x.newer)}<small>${esc(fmtDate(x.date||(run.ad_dates||{})[x.ad||x.newer]))}</small></span>
+    <span class="sub">${label(x)}</span><span class="tg">${wsBadge(x)}${tier(x)}${hidden(x)?tag('t-hid','invisible to search'):''}${(x.flags||[]).length?tag('t-bad','flagged by code'):''}</span></button>`).join('')}</div>
+   ${list.length>limit?`<div class="showmore"><button class="btn ghost sm" id="more">Show ${Math.min(25,list.length-limit)} more of ${list.length-limit}</button></div>`:''}`:`<div class="empty glass">No ${noun} match. <a href="#" id="clear">Clear the filters</a></div>`}
+  ${foot||''}`}
+
+function reviewIntro(A){return `<div class="glass box"><h3 class="serif" style="font-size:30px">Is InForce right about this aircraft?</h3>
+   <p style="margin-top:8px;color:var(--ink2);max-width:72ch">The aircraft is a 737-800 with CFM56-7B engines, on 24 November 2026. InForce checked a made-up AD status sheet against every FAA directive and says what is wrong with it. Please judge at least 20 of the ${A.findings.length} findings below.</p>
+   <ol class="watch" style="margin-top:10px"><li><b>missing</b>: the directive applies to this aircraft and is not on the sheet.</li><li><b>superseded</b>: a later directive replaced it.</li><li><b>not applicable</b>: it was never for this aircraft.</li></ol>
+   <p class="note">Tap a finding, read the reason and the FAA's words, then mark it right, wrong or not sure. Use your own judgement and say wrong when it is wrong: that helps most. When you finish, open My work and press Download marks as CSV, then send that file back.</p>
+   <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><a class="btn sm" data-v="mine" href="#">My work and download</a></div>
+   <details style="margin-top:14px"><summary class="small muted" style="cursor:pointer">See the ${A.sheet.length} directives on the sheet</summary><p class="small muted" style="margin-top:8px">${A.sheet.map(esc).join(', ')}</p></details></div><div style="margin-top:22px">`}
+function auditView(){const A=(run.audits||[]).slice(-1)[0];let h=REVIEW?reviewIntro(A):`<div class="split">
+  <div class="glass box"><h3 class="serif" style="font-size:28px">Audit a status sheet</h3>
+   <p class="muted small" style="margin-top:6px">Paste the aircraft's AD status sheet, as text, CSV or Excel. InForce flags anything missing, already replaced, or listed when it never applied.</p>
+   <label class="field"><span>Status sheet</span><textarea id="sheet" placeholder="2019-03-26, complied 2021-04-02&#10;2005-21-06, recurring">${esc(window._sheet||'')}</textarea></label>
+   <label class="drop" for="sf"><span aria-hidden="true">&#8682;</span> <span id="sfn">Or choose a file: .csv, .txt, .xlsx</span></label><input type="file" id="sf" accept=".csv,.txt,.tsv,.xlsx" hidden>
+   <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap"><button class="btn" id="ab" ${info.live?'':'disabled'}>Audit this sheet</button><button class="btn ghost" id="sb">Load a sample with planted gaps</button></div>
+   ${planted?`<p class="note">Sample loaded: ${planted.missing.length} applicable directives left off, ${planted.superseded.length} replaced ones and ${planted.not_applicable.length} for other aircraft added. See if the audit finds them.</p>`:''}
+   ${info.live?'':'<p class="note">You need a SubQ key to run a new audit. The last one is on the right.</p>'}</div><div>`;
+  if(!A)return h+'<div class="empty glass">No audit yet for this check.</div></div></div>';
+  const F=A.findings,P=A.planted,hit=P?['missing','superseded','not_applicable'].map(k=>[k,P[k].filter(x=>F.some(f=>f.ad===x&&f.issue===k&&f.tier!=='doubt')).length,P[k].length]):null;
+  const by={};F.forEach(f=>(by[f.issue]=by[f.issue]||[]).push(f));
+  if(!REVIEW)h+=`<div class="glass box"><p class="eyebrow">Last audit</p><h3 class="serif" style="font-size:30px;margin-top:8px">${F.length} findings on a ${A.sheet.length}-row sheet</h3>
+   <p class="muted small" style="margin-top:4px">${Math.round(A.seconds/60)} minutes &middot; $${A.usd} &middot; ${F.filter(hidden).length} of ${F.length} findings depend on a directive a 128K search would not have shown</p>
+   ${hit?`<div class="catch">${hit.map(([k,a,b])=>`<div><b>${a} of ${b}</b><span>planted ${k.replace('_',' ')} caught</span></div>`).join('')}</div>`:''}
+   ${(A.rejected_by_code||[]).length?`<p class="note">${A.rejected_by_code.length} findings the model gave were proved wrong by code and are not shown (${esc([...new Set(A.rejected_by_code.flatMap(f=>f.flags))].join(', '))}).</p>`:''}</div>
+  </div></div><div style="margin-top:22px">`;
+  window._auditItems=F;
+  h+=listView(F,'findings',[['all','All'],['certain','Certain'],['trust','Trust'],['check','Check'],['doubt','Doubt'],['starred','Starred'],['unreviewed','Not reviewed']],f=>`<b style="color:#fff;font-weight:500">${esc(f.issue.replace(/_/g,' '))}</b>${f.replaced_by&&f.issue==='superseded'?' by '+esc(f.replaced_by):''} &middot; ${esc(f.reason)}`)+'</div>';
+  return h}
+
+function proofView(){const b=info.bench,P=info.proof||{},pc=(a,c)=>Math.round(100*a/c)+'%';
+  const A=P.A_agreement,B=P.B_disagreement,C=P.C_search_sees_both,D=P.D_distance_tokens,max=b.arms?Math.max(...b.arms.map(a=>a.f1)):1;
+  return `<section class="panel"><p class="eyebrow">Why one request</p><h1 class="serif hero-h glow" style="margin-top:14px">What breaks when the history is split.</h1>
+  <p class="muted" style="margin-top:16px;max-width:64ch">${esc(b.note||'')}</p>
+  ${b.arms?`<div class="split" style="margin-top:30px"><div class="glass box"><div class="bars">${b.arms.map(a=>`<div class="${a.name.startsWith('Savant')?'me':''}"><div style="display:flex;justify-content:space-between"><span>${esc(a.name)}</span><b>${a.f1}%</b></div><div class="b"><i style="width:${100*a.f1/max}%"></i></div><div class="small muted" style="margin-top:6px">${esc(a.how)} &middot; ${esc(a.calls)} &middot; ${a.minutes} min &middot; $${a.usd}</div></div>`).join('')}</div></div>
+   <div class="glass box"><p class="eyebrow">The honest reading</p><p style="margin-top:10px;color:var(--ink2)">${esc(b.caveat)}</p></div></div>`:''}
+  ${C?`<div class="facts">
+   <div class="fact glass"><b>${C.both_seen} of ${C.links}</b><h3>Search cannot see most links</h3><p>With no model involved, the best 128K of search results holds both directives of a true link only ${pc(C.both_seen,C.links)} of the time.</p></div>
+   <div class="fact glass"><b>${D.over_128k} of ${D.links}</b><h3>The evidence is far apart</h3><p>These links join directives more than 128K tokens apart in the one-request prompt. ${D.over_500k} are over 500K apart; the furthest ${(D.max/1000).toFixed(0)}K.</p></div>
+   <div class="fact glass"><b>${pc(B.savant_only_ok,B.savant_only_n)}</b><h3>Summaries drop what matters</h3><p>When Savant and the summarise pipeline disagree, Savant's extra links are right ${B.savant_only_ok} of ${B.savant_only_n} times; the pipeline's ${B.loop_only_ok} of ${B.loop_only_n}.</p></div>
+   <div class="fact glass"><b>${pc(A[0].links_ok,A[0].links_n)}</b><h3>Agreement tells you what to trust</h3><p>Links given in all 3 runs are right ${pc(A[0].links_ok,A[0].links_n)}; in 2 runs ${pc(A[1].links_ok,A[1].links_n)}; in 1 run ${pc(A[2].links_ok,A[2].links_n)}. That is where the trust, check and doubt labels come from.</p></div></div>`:''}
+  ${P.E_audit?`<div class="glass box" style="margin-top:22px"><p class="eyebrow">Records-audit test, rule fixed before any run</p><pre class="small" style="white-space:pre-wrap;color:var(--ink2);margin-top:12px;font-family:ui-monospace,Consolas,monospace;line-height:1.6">${esc(P.E_audit)}</pre></div>`:''}
+  <p class="note">${esc(P.note||'')}</p></section>`}
+
+/* ---------- evidence drawer ---------- */
+function openDrawer(i){if(!list[i])return;cur=i;const x=list[i],isLink=!!x.newer,D=run.ad_dates||{};
+  try{localStorage.setItem('inforce-hint','1')}catch(e){}$$('.row').forEach(r=>r.classList.toggle('sel',+r.dataset.i===i));
+  const fr=x.url?`<a class="btn ghost sm" href="${esc(x.url)}" target="_blank" rel="noopener">Read it on the Federal Register &nearr;</a>`:'';
+  let h=`<p class="eyebrow">${isLink?'Link between directives':x.issue?'Audit finding':'Directive'}</p>
+   <h2 class="serif" id="dtitle" style="margin-top:10px">${isLink?`${esc(x.newer)} <span class="muted">${esc(x.kind)}</span> ${esc(x.older)}`:esc(x.ad)}</h2>
+   ${!isLink&&x.title?`<p style="color:var(--ink2);margin-top:8px">${esc(x.title.replace(/^Boeing /,''))}</p>`:''}
+   <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:14px">${tier(x)}${hid(x)}${x.issue?tag('t-bad',x.issue.replace(/_/g,' ')):''}${isLink?tag((x.source||'').startsWith('stated')?'t-certain':'t-check',x.source):''}${(x.flags||[]).map(g=>tag('t-bad',g)).join('')}</div>
+   ${x.tier?`<p class="small muted" style="margin-top:10px">${esc(TIP[x.tier])}.</p>`:''}
+   <h4>${x.issue?'What is wrong':isLink?'What changed':'Why it applies'}</h4><p style="color:var(--ink2)">${esc(x.why||x.reason||'')}${x.replaced_by&&x.issue!=='not_applicable'&&x.replaced_by!==x.ad?` Replaced by <b style="color:#fff">${esc(x.replaced_by)}</b>.`:''}</p>
+   ${x.quote?`<h4>In the FAA's words</h4><div class="quote">&ldquo;${esc(x.quote)}&rdquo;</div><div style="margin-top:10px">${verified(x.quote_ok)}</div>`:''}
+   ${hidden(x)?`<h4>Why a short-context tool would miss this</h4><p style="color:var(--ink2)">A 128K search for this aircraft shows ${run.search?run.search.window:'a few dozen'} of ${run.search?run.search.held:'the'} directives. It would not have shown ${x.hidden_from_search.map(a=>`<b style="color:#fff">${esc(a)}</b>`).join(', ')}, so it could not have given this answer.</p>`:''}`;
+  const fam=familyOf(x.ad||x.newer);if(fam)h+=`<h4>Family across the years</h4>${fam}`;
+  h+=`<h4>Details</h4><div class="kv">${x.date||D[x.ad]?`<span>Issued</span><span>${esc(fmtDate(x.date||D[x.ad]))}</span>`:''}${x.votes?`<span>Agreement</span><span>${x.votes} of ${run.runs||3} runs</span>`:''}<span>Aircraft</span><span>${esc(run.model)}${run.engine?', '+esc(run.engine):''} on ${esc(fmtDate(run.date))}</span></div>
+   <div style="margin-top:22px">${fr}</div>`;
+  h+=reviewBlock(x);$('#dbody').innerHTML=h;wireReview(x);$('#dbody').scrollTop=0;$('#dpos').textContent=`${i+1} of ${list.length}`;
+  $('#dprev').disabled=i===0;$('#dnext').disabled=i===list.length-1;
+  if(!$('#drawer').classList.contains('on')){$('#drawer').classList.add('on');$('#scrim').classList.add('on');$('#drawer').setAttribute('aria-hidden','false');setTimeout(()=>$('#dclose').focus(),50)}}
+function closeDrawer(){if(!$('#drawer').classList.contains('on'))return;$('#drawer').classList.remove('on');$('#scrim').classList.remove('on');$('#drawer').setAttribute('aria-hidden','true');
+  const r=document.querySelector(`.row[data-i="${cur}"]`);r&&r.focus()}
+function familyOf(ad){if(!ad)return'';const L=run.report.links,seen=new Set([ad]),st=[ad];
+  while(st.length){const x=st.pop();L.forEach(l=>{for(const[a,b]of[[l.newer,l.older],[l.older,l.newer]])if(a===x&&!seen.has(b)){seen.add(b);st.push(b)}})}
+  if(seen.size<2)return'';const D=run.ad_dates||{},inF=new Set(run.report.in_force.map(i=>i.ad));
+  const nodes=[...seen].sort((a,b)=>(D[a]||'').localeCompare(D[b]||''));
+  const rel=n=>L.filter(l=>l.newer===n&&seen.has(l.older)).map(l=>`${esc(l.kind)} ${esc(l.older)}`).join('; ');
+  return `<div class="fam">${nodes.map(n=>`<div class="${n===ad?'me':''}"><b>${esc(n)}</b> <span class="muted">${esc(fmtDate(D[n]))}</span>${inF.has(n)?' '+tag('t-trust','in force'):''}${rel(n)?`<br><span class="small">${rel(n)}</span>`:''}</div>`).join('')}</div>`}
+$('#dclose').onclick=closeDrawer;$('#scrim').onclick=closeDrawer;$('#dprev').onclick=()=>openDrawer(cur-1);$('#dnext').onclick=()=>openDrawer(cur+1);
+addEventListener('keydown',e=>{if(!$('#drawer').classList.contains('on'))return;if(e.key==='Escape')closeDrawer();
+  if(e.key==='ArrowDown'||e.key==='j'){e.preventDefault();openDrawer(Math.min(list.length-1,cur+1))}if(e.key==='ArrowUp'||e.key==='k'){e.preventDefault();openDrawer(Math.max(0,cur-1))}
+  if(e.key==='Tab'){const f=$$('#drawer button:not([disabled]),#drawer a[href]');if(!f.length)return;const a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+
+/* ---------- new check (slide-over) ---------- */
+function newCheck(){cur=-1;list=[];
+  $('#dbody').innerHTML=`<p class="eyebrow">New check</p><h2 class="serif" id="dtitle" style="margin-top:10px">Which aircraft, on which date?</h2>
+   <p class="muted small" style="margin-top:8px">InForce reads every directive for the fleet in one request, then answers for this aircraft. The first read takes 5 to 10 minutes. You can keep looking around while it works.</p>
+   <label class="field"><span>Aircraft model</span><select id="model"><optgroup label="Boeing 737">${info.models.filter(m=>m.startsWith('737')).map(m=>`<option ${m==='737-800'?'selected':''}>${m}</option>`).join('')}</optgroup>${info.models.some(m=>m.startsWith('A3'))?`<optgroup label="Airbus A320 family">${info.models.filter(m=>m.startsWith('A3')).map(m=>`<option>${m}</option>`).join('')}</optgroup>`:''}</select></label>
+   <label class="field"><span>Engines fitted</span><select id="engine"></select></label>
+   <label class="field"><span>Date</span><input id="date" type="date" value="${esc(info.last)}" min="${esc(info.first)}" max="${esc(info.last)}"></label>
+   <label class="field"><span>Details (optional)</span><textarea id="details" style="font-family:var(--sans);min-height:80px" placeholder="Line number 1234; winglets installed; SB 737-53A1204 done"></textarea></label>
+   <div style="margin-top:20px"><button class="btn" id="go" ${info.live?'':'disabled'}>Read every directive</button></div>
+   ${info.live?'':`<p class="note">${STATIC?'This hosted demo shows saved real runs, so it cannot start a new read. Run InForce on your own computer with a SubQ key to check any aircraft on any date.':'No SubQ key is set on this computer, so only saved checks are available.'}</p>`}
+   <p class="small" id="gerr" style="margin-top:12px"></p>`;
+  $('#dpos').textContent='';$('#dprev').hidden=$('#dnext').hidden=true;
+  const eng=()=>{const m=$('#model').value,fl=m.startsWith('A3')?'A320':'737',fe=(info.fleet_engines||{})[fl]||['JT8D','CFM56-3','CFM56-7B','LEAP-1B'];
+    $('#engine').innerHTML=fe.map(e=>`<option>${e}</option>`).join('');if(info.engines&&fe.includes(info.engines[m]))$('#engine').value=info.engines[m];
+    const f=(info.fleets||{})[fl];if(f){$('#date').min=f.first;$('#date').max=f.last}};eng();$('#model').onchange=eng;
+  $('#go').onclick=report;
+  $('#drawer').classList.add('on');$('#scrim').classList.add('on');$('#drawer').setAttribute('aria-hidden','false');setTimeout(()=>$('#model').focus(),60)}
+$('#newbtn').onclick=newCheck;
+async function report(){$('#go').disabled=true;const body={model:$('#model').value,engine:$('#engine').value,date:$('#date').value,details:$('#details').value};
+  try{const {job}=await j('/api/report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});closeDrawer();
+    const x=await wait(job,`Reading every directive for the ${body.model}`);if(x.state==='error')throw new Error(x.error);
+    info=await j('/api/info');openRun(x.result.id)}
+  catch(e){if($('#gerr'))$('#gerr').innerHTML=`<span class="bad">${esc(e.message)}</span>`;else toast(`<span class="bad">${esc(e.message)}</span>`);setTimeout(()=>toast('',false),8000);if($('#go'))$('#go').disabled=!info.live}}
+
+/* ---------- wiring after each render ---------- */
+function rerenderTab(){const p=$('#tabpanel');if(!p)return render();p.innerHTML=tabView();p.classList.remove('panel');void p.offsetWidth;p.classList.add('panel');wire()}
+function wire(){$('#dprev').hidden=$('#dnext').hidden=false;
+  $$('[data-run]').forEach(a=>{a.onclick=e=>{e.preventDefault();openRun(a.dataset.run)};a.onkeydown=e=>{if(e.key==='Enter')openRun(a.dataset.run)}});
+  $$('[data-v]').forEach(a=>{if(!a.closest('.nav'))a.onclick=e=>{e.preventDefault();go(a.dataset.v)}});
+  $$('.tabs a').forEach(a=>a.onclick=()=>{tab=a.dataset.t;flt='all';q='';limit=25;$$('.tabs a').forEach(b=>{b.classList.toggle('on',b===a);b.setAttribute('aria-selected',b===a)});rerenderTab()});
+  $$('.chip').forEach(c=>c.onclick=()=>{flt=c.dataset.f;limit=25;rerenderTab()});
+  $$('.row').forEach(r=>r.onclick=()=>openDrawer(+r.dataset.i));
+  if($('#q')){const i=$('#q');i.oninput=()=>{q=i.value;limit=25;const pos=i.selectionStart;rerenderTab();const n=$('#q');n.focus();n.setSelectionRange(pos,pos)}}
+  if($('#more'))$('#more').onclick=()=>{limit+=25;rerenderTab()};
+  if($('#clear'))$('#clear').onclick=e=>{e.preventDefault();flt='all';q='';rerenderTab()};
+  if($('#hintx'))$('#hintx').onclick=()=>{try{localStorage.setItem('inforce-hint','1')}catch(e){}$('.hint').remove()};
+  if($('#csv'))$('#csv').onclick=csvOut;
+  if($('#tourbtn'))$('#tourbtn').onclick=tourStart;if($('#reportbtn'))$('#reportbtn').onclick=brief;
+  if($('#rvstart'))$('#rvstart').onclick=()=>{tab='force';flt='unreviewed';rerenderTab();$$('.tabs a').forEach(b=>b.classList.toggle('on',b.dataset.t==='force'));if(list.length)openDrawer(0)};
+  wireMine();
+  $$('[data-tour]').forEach(b=>b.onclick=async e=>{e.preventDefault();await openRun(b.dataset.tour);tourStart()});
+  if($('#qb'))$('#qb').onclick=ask;
+  if($('#ab'))$('#ab').onclick=audit;
+  if($('#sb'))$('#sb').onclick=async()=>{const s=await j('/api/sample/'+run.id);window._sheet=s.sheet;planted=s.planted;window._xlsx=null;rerenderTab()};
+  if($('#sf'))$('#sf').onchange=async e=>{const f=e.target.files[0];if(!f)return;planted=null;window._xlsx=null;
+    if(/\.xlsx$/i.test(f.name)){const b=new Uint8Array(await f.arrayBuffer());let s='';for(let i=0;i<b.length;i+=32768)s+=String.fromCharCode(...b.subarray(i,i+32768));
+      window._xlsx=btoa(s);window._sheet='(Excel file: '+f.name+')';rerenderTab();$('#sfn').textContent=f.name+' will be read on the server'}else{window._sheet=await f.text();rerenderTab()}};
+  if($('#dgo'))$('#dgo').onclick=diff;
+  if(tab==='overview'&&$('#ovbody'))ovWire()}
+
+async function audit(){const s=$('#sheet').value.trim();if(!s&&!window._xlsx)return;window._sheet=s;$('#ab').disabled=true;
+  const xl=window._xlsx&&s.startsWith('(Excel file:')?window._xlsx:null;
+  try{const {job}=await j('/api/audit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({run:run.id,sheet:xl?'':s,xlsx:xl,planted})});
+    const x=await wait(job,'Auditing the sheet against every directive');if(x.state==='error')throw new Error(x.error);run=await j('/api/run/'+run.id);tab='audit';render()}
+  catch(e){toast(`<span class="bad">${esc(e.message)}</span>`);setTimeout(()=>toast('',false),8000);if($('#ab'))$('#ab').disabled=false}}
+async function ask(){const qq=$('#qq').value.trim();if(!qq)return;$('#qb').disabled=true;
+  try{const {job}=await j('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({run:run.id,question:qq})});
+    const x=await wait(job,'Reading the cached history');if(x.state==='error')throw new Error(x.error);run=await j('/api/run/'+run.id);tab='ask';render()}
+  catch(e){toast(`<span class="bad">${esc(e.message)}</span>`);setTimeout(()=>toast('',false),8000);if($('#qb'))$('#qb').disabled=false}}
+async function diff(){const o=info.runs.find(x=>x.id===$('#dsel').value);if(!o)return;const [a,b]=o.date<run.date?[o.id,run.id]:[run.id,o.id];let d;
+  try{d=await j(`/api/diff?a=${encodeURIComponent(a)}&b=${encodeURIComponent(b)}`)}catch(e){$('#dout').innerHTML=`<div class="empty">${esc(e.message)}</div>`;return}
+  const rows=(L,w)=>L.length?`<div class="list glass">${L.map(x=>`<div class="row" style="cursor:default"><span class="ad">${esc(x.ad)}<small>${esc(fmtDate(x.date))}</small></span><span class="sub">${esc((x.title||'').replace(/^Boeing /,''))}${w(x)}</span><span></span></div>`).join('')}</div>`:'<div class="empty">None.</div>';
+  $('#dout').innerHTML=`<div class="kpis"><div class="kpi glass"><b>${d.became_in_force.length}</b><span>became in force</span></div><div class="kpi glass"><b>${d.no_longer_in_force.length}</b><span>no longer in force</span></div><div class="kpi glass"><b>${d.new_links.length}</b><span>new links</span></div><div class="kpi glass"><b>${d.unchanged}</b><span>unchanged</span></div></div>
+   <h4 class="eyebrow" style="margin:24px 0 10px">Became in force</h4>${rows(d.became_in_force,x=>'')}<h4 class="eyebrow" style="margin:24px 0 10px">No longer in force</h4>${rows(d.no_longer_in_force,x=>x.replaced_by?' &middot; replaced by '+esc(x.replaced_by):'')}`}
+
+function csvOut(){const D=run.ad_dates||{},qq=s=>'"'+String(s??'').replace(/"/g,'""')+'"',rows=[['kind','ad','date','label','agreement','invisible_to_128K_search','detail','faa_quote','quote_found_in_text','url']];
+  const ent=(x,k,d)=>[k,x.ad,x.date||D[x.ad]||'',x.tier||'',x.votes?x.votes+'/'+(run.runs||3):'',hidden(x)?'yes':'no',d,x.quote||'',x.quote_ok===undefined?'':x.quote_ok?'yes':'no',x.url||''];
+  run.report.in_force.forEach(x=>rows.push(ent(x,'in_force',x.why)));
+  run.report.links.forEach(l=>rows.push(['link',l.newer+' -> '+l.older,D[l.newer]||'',l.tier||'',l.votes?l.votes+'/'+(run.runs||3):'',hidden(l)?'yes':'no',l.kind+' ('+l.source+'): '+l.reason,l.quote||'',l.quote_ok===undefined?'':l.quote_ok?'yes':'no','']));
+  const A=(run.audits||[]).slice(-1)[0];(A?A.findings:[]).forEach(f=>rows.push(ent(f,'audit_'+f.issue,(f.replaced_by?'replaced by '+f.replaced_by+'. ':'')+(f.reason||''))));
+  const blob=new Blob(['﻿'+rows.map(r=>r.map(qq).join(',')).join('\r\n')],{type:'text/csv'}),a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download=`inforce_${run.model}_${run.date}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+
+const setTop=()=>document.documentElement.style.setProperty('--toph',$('.top').offsetHeight-1+'px');setTop();addEventListener('resize',setTop);
+$$('.dock button').forEach(b=>b.onclick=async()=>{const k=b.dataset.dock;if(k==='new')return $('#newbtn').click();
+  if(k==='story'){dockOn('story');const id=(info.runs.find(r=>r.id.includes('replay'))||{}).id;if(!id)return;if(!run||run.id!==id)await openRun(id);tourStart();return}
+  if(typeof tourEnd==='function'&&tourI>=0)tourEnd();go(k)});
+(async()=>{if(document.readyState==='loading')await new Promise(r=>addEventListener('DOMContentLoaded',r,{once:true}));   // the later script blocks must exist first
+  info=await j('/api/info');$('#home').href=REVIEW?'#':STATIC?'index.html':'/';
+  const p=new URLSearchParams(location.search);if(REVIEW&&!p.get('run')&&!p.get('view')){p.set('run',REVIEW);p.set('tab','audit')}const want=p.get('run');
+  if(want&&info.runs.some(x=>x.id===want)){run=await j('/api/run/'+want);view='run'}else if(['proof','mine'].includes(p.get('view')))view=p.get('view');
+  const T=['overview','force','audit','links','watch','diff','ask'];if(run&&T.includes(p.get('tab')))tab=p.get('tab');
+  if(['time','ctx','air'].includes(p.get('ov')))ov=p.get('ov');const ad=p.get('ad');if(run&&ad){q=ad;if(!p.get('tab'))tab='force'}            // ?run=..&ad=2004-18-06 opens that directive's evidence: a link a planner can send
+  go(view,false);if(run&&ad){const i=list.findIndex(x=>x.ad===ad||x.newer===ad);if(i>=0)openDrawer(i)}
+  if(run&&p.get('tour'))tourStart();
+  if(run&&['sketch','brief','report'].includes(p.get('sheet')))brief();})();
+</script>
+<script>
+/* ---------- your work: review marks, stars and notes, kept in this browser only ---------- */
+const WS_KEY='inforce-work-v1';
+let WS=(()=>{try{const w=JSON.parse(localStorage.getItem(WS_KEY)||'null');if(w&&w.v===1)return w}catch(e){}return{v:1,recent:[],marks:{},stars:{},notes:{},reviewer:'',autoNext:true}})();
+function wsSave(){try{localStorage.setItem(WS_KEY,JSON.stringify(WS));return true}catch(e){toast('Your browser would not save this (storage is full or blocked).');setTimeout(()=>toast('',false),3500);return false}}
+const wsKey=x=>x.issue?'f:'+x.ad+':'+x.issue:x.newer?'l:'+x.newer+'>'+x.older:'d:'+x.ad;
+const wsKind=x=>x.issue?'audit finding':x.newer?'link':'directive';
+const wsGet=(o,k)=>((WS[o]||{})[run.id]||{})[k];
+function wsPut(o,x,val){const r=(WS[o][run.id]=WS[o][run.id]||{}),k=wsKey(x);
+  if(val===null||val===''||val===false)delete r[k];else r[k]=o==='stars'?{ad:x.ad||x.newer,kind:wsKind(x),at:Date.now()}:o==='notes'?{text:val,ad:x.ad||x.newer,kind:wsKind(x),at:Date.now()}
+    :{v:val,ad:x.ad||x.newer,older:x.older||'',issue:x.issue||'',tier:x.tier||'',kind:wsKind(x),at:Date.now()};
+  if(!Object.keys(r).length)delete WS[o][run.id];wsSave()}
+function wsSeen(){if(!run)return;const c=cardOf(run.id);WS.recent=[{id:run.id,title:c.title||`${run.model} on ${run.date}`,model:run.model,date:run.date,at:Date.now()},...WS.recent.filter(r=>r.id!==run.id)].slice(0,20);wsSave()}
+function wsBadge(x){if(!run)return'';const m=wsGet('marks',wsKey(x)),s=wsGet('stars',wsKey(x)),n=wsGet('notes',wsKey(x));
+  return(s?'<span class="wsb star" title="Starred">&#9733;</span>':'')+(n?'<span class="wsb" title="You wrote a note">&#9998;</span>':'')+(m?`<span class="wsb m-${m.v}" title="You marked this ${m.v}">${m.v==='right'?'&#10003;':m.v==='wrong'?'&#10007;':'?'}</span>`:'')}
+function reviewBlock(x){const k=wsKey(x),m=wsGet('marks',k),s=wsGet('stars',k),n=wsGet('notes',k);
+  return `<div class="review"><div class="rvhead"><h4 style="margin:0">Your review</h4><button class="iconbtn sm ${s?'on':''}" id="rvstar" aria-pressed="${!!s}" title="Star this">&#9733;</button></div>
+   <p class="small muted">Is this right? Your marks stay in this browser and add up on <a href="#" data-v="mine">My work</a>.</p>
+   <div class="rvbtns" role="group" aria-label="Your verdict">${[['right','&#10003; Right'],['wrong','&#10007; Wrong'],['unsure','? Not sure']].map(([v,l])=>`<button class="rv rv-${v} ${m&&m.v===v?'on':''}" data-rv="${v}" aria-pressed="${!!(m&&m.v===v)}">${l}</button>`).join('')}</div>
+   <label class="rvauto small muted"><input type="checkbox" id="rvnext" ${WS.autoNext?'checked':''}> Move to the next one after marking</label>
+   <textarea id="rvnote" placeholder="A note for yourself, for example what the records show">${esc(n?n.text:'')}</textarea></div>`}
+function wireReview(x){const i=cur;
+  $$('[data-rv]').forEach(b=>b.onclick=()=>{const m=wsGet('marks',wsKey(x)),v=b.dataset.rv;wsPut('marks',x,m&&m.v===v?null:v);refreshRow(i);
+    if(m&&m.v===v||!WS.autoNext)return openDrawer(i);const nx=list.findIndex((y,j)=>j>i&&!wsGet('marks',wsKey(y)));setTimeout(()=>openDrawer(nx>=0?nx:i),nx>=0?260:0)});
+  $('#rvstar').onclick=()=>{wsPut('stars',x,!wsGet('stars',wsKey(x)));refreshRow(i);openDrawer(i)};
+  $('#rvnext').onchange=e=>{WS.autoNext=e.target.checked;wsSave()};
+  let tm;$('#rvnote').oninput=e=>{clearTimeout(tm);tm=setTimeout(()=>{wsPut('notes',x,e.target.value.trim());refreshRow(i)},400)};
+  $$('#dbody [data-v]').forEach(a=>a.onclick=e=>{e.preventDefault();closeDrawer();go(a.dataset.v)})}
+function refreshRow(i){const r=document.querySelector(`.row[data-i="${i}"] .tg`);if(r&&list[i]){const old=r.querySelectorAll('.wsb');old.forEach(e=>e.remove());r.insertAdjacentHTML('afterbegin',wsBadge(list[i]))}}
+function wsRunChip(){if(!run)return'';const m=Object.values(WS.marks[run.id]||{}),r=m.filter(x=>x.v==='right').length,w=m.filter(x=>x.v==='wrong').length;
+  return m.length?`<a class="btn ghost sm" data-v="mine" href="#" title="Your review of this check">Your review: ${m.length} marked &middot; ${r} right, ${w} wrong</a>`:`<button class="btn ghost sm" id="rvstart" title="Open the first item and mark each one right or wrong">Review this check</button>`}
+function wsStats(id){const m=Object.values(WS.marks[id]||{}),by={};m.forEach(x=>{const t=x.tier||'none';by[t]=by[t]||{right:0,wrong:0,unsure:0};by[t][x.v]++});
+  const r=m.filter(x=>x.v==='right').length,w=m.filter(x=>x.v==='wrong').length;return{n:m.length,r,w,u:m.length-r-w,by,stars:Object.keys(WS.stars[id]||{}).length,notes:Object.keys(WS.notes[id]||{}).length}}
+function mineView(){const ids=[...new Set([...WS.recent.map(r=>r.id),...Object.keys(WS.marks),...Object.keys(WS.stars),...Object.keys(WS.notes)])].filter(id=>info.runs.some(r=>r.id===id));
+  const card=id=>{const c=cardOf(id),s=wsStats(id),rec=WS.recent.find(r=>r.id===id),pct=s.r+s.w?Math.round(100*s.r/(s.r+s.w)):null;
+    return `<div class="glass box wscard"><p class="eyebrow">${rec?'Opened '+esc(new Date(rec.at).toLocaleDateString('en-GB',{day:'numeric',month:'short'})):'Saved'}</p>
+     <h3 class="serif" style="font-size:28px;margin-top:6px">${esc(c.title||id)}</h3>
+     <div class="tlstats" style="grid-template-columns:repeat(4,1fr)"><div><b>${s.n}</b><span>marked</span></div><div><b>${pct===null?'&ndash;':pct+'%'}</b><span>right, of ${s.r+s.w} you judged</span></div><div><b>${s.stars}</b><span>starred</span></div><div><b>${s.notes}</b><span>notes</span></div></div>
+     ${s.n?`<table class="wstab"><tr><th>Label</th><th>Right</th><th>Wrong</th><th>Not sure</th></tr>${['certain','trust','check','doubt'].filter(t=>s.by[t]).map(t=>`<tr><td>${tag('t-'+t,t)}</td><td>${s.by[t].right}</td><td>${s.by[t].wrong}</td><td>${s.by[t].unsure}</td></tr>`).join('')}</table>
+       <p class="note">This is your own test of InForce's labels. If they work, <i>trust</i> should be right far more often than <i>doubt</i>.</p>`:''}
+     <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap"><a class="btn sm" data-run="${esc(id)}" href="#">Open</a>${(WS.stars[id]?Object.values(WS.stars[id]):[]).slice(0,8).map(x=>`<a class="btn ghost sm" href="?run=${esc(id)}&ad=${esc(x.ad)}">&#9733; ${esc(x.ad)}</a>`).join('')}</div></div>`};
+  return `<section class="panel"><p class="eyebrow">Saved in this browser only</p><h1 class="serif hero-h glow" style="margin-top:14px">My work.</h1>
+   <p class="muted" style="margin-top:16px;max-width:64ch">Checks you opened, what you marked right or wrong, what you starred and the notes you wrote. Nothing is sent anywhere. To keep a copy or move to another computer, export it and import it there.</p>
+   <div class="wsbar"><label class="field" style="margin:0;min-width:240px"><span>Your name or role, for exports (optional)</span><input id="wsname" value="${esc(WS.reviewer||'')}" placeholder="for example: maintenance planner"></label>
+    <button class="btn ghost sm" id="wsexp">Export my work</button><label class="btn ghost sm" for="wsimp" style="cursor:pointer">Import</label><input type="file" id="wsimp" accept=".json" hidden>
+    <button class="btn ghost sm" id="wscsv" ${Object.keys(WS.marks).length?'':'disabled'}>Download marks as CSV</button><button class="btn ghost sm" id="wsclr">Clear</button></div>
+   ${ids.length?`<div class="wsgrid">${ids.map(card).join('')}</div>`:`<div class="empty glass" style="margin-top:24px">Nothing here yet. Open a check, tap a row and mark it right or wrong, and it'll show up here. <a href="#" data-v="checks">Choose a check</a></div>`}</section>`}
+function wireMine(){if(!$('#wsexp'))return;$('#wsname').oninput=e=>{WS.reviewer=e.target.value.slice(0,80);wsSave()};
+  const dl=(name,text,type)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+  $('#wsexp').onclick=()=>dl(`inforce_my_work_${new Date().toISOString().slice(0,10)}.json`,JSON.stringify(WS,null,1),'application/json');
+  $('#wsimp').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const w=JSON.parse(await f.text());if(!w||w.v!==1)throw 0;
+      for(const o of['marks','stars','notes'])for(const id in w[o]||{})WS[o][id]={...(WS[o][id]||{}),...w[o][id]};
+      WS.recent=[...(w.recent||[]),...WS.recent].filter((r,i,a)=>a.findIndex(y=>y.id===r.id)===i).slice(0,20);if(!WS.reviewer&&w.reviewer)WS.reviewer=w.reviewer;wsSave();render()}
+    catch(_){toast('That file is not an InForce export.');setTimeout(()=>toast('',false),3000)}};
+  $('#wscsv').onclick=()=>{const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"',rows=[['reviewer','check','kind','ad','older_ad','issue','inforce_label','your_mark','your_note','marked_at']];
+    for(const id in WS.marks)for(const k in WS.marks[id]){const m=WS.marks[id][k],n=(WS.notes[id]||{})[k];rows.push([WS.reviewer,id,m.kind,m.ad,m.older,m.issue,m.tier,m.v,n?n.text:'',new Date(m.at).toISOString()])}
+    dl(`inforce_review_${new Date().toISOString().slice(0,10)}.csv`,'﻿'+rows.map(r=>r.map(q).join(',')).join('\r\n'),'text/csv')};
+  $('#wsclr').onclick=()=>{if(!confirm('Remove your marks, stars, notes and history from this browser? Export first if you want to keep them.'))return;WS={v:1,recent:[],marks:{},stars:{},notes:{},reviewer:'',autoNext:true};wsSave();render()}}
+</script>
+<script>
+/* ---------- Overview: time slider, context map + dial, aircraft map; findings brief; hand-drawn summary ---------- */
+let ov='time',P=null,dialAt=null,zoneMode='force',zoneSel=null,tlDate=null,tlTimer=null;
+const day=s=>Date.parse(s+'T00:00:00Z')/864e5;
+const kfmt=n=>n>=1e6?(n/1e6).toFixed(2).replace(/\.?0+$/,'')+'M':Math.round(n/1e3)+'K';
+function prep(){if(P&&P.id===run.id)return P;const R=run.report,T=run.timeline||[],F={},repl={},applied=new Set();
+  R.in_force.forEach(i=>F[i.ad]=i);const at={};T.forEach((t,i)=>at[t[0]]=i);
+  R.links.forEach(l=>{if(l.kind!=='replaced'||!(l.newer in at)||!(l.older in at))return;const d=T[at[l.newer]][1];
+    if(!repl[l.older]||d<repl[l.older].date)repl[l.older]={by:l.newer,date:d,link:l}});
+  const walk=ad=>{for(const o in repl)if(repl[o].by===ad&&!applied.has(o)){applied.add(o);walk(o)}};Object.keys(F).forEach(walk);
+  P={id:run.id,T,F,repl,applied,at,total:(T.length?T[T.length-1][4]+T[T.length-1][5]:run.tokens)};return P}
+function status(ad,d){const p=P,t=p.T[p.at[ad]];if(!t||t[1]>d)return null;
+  if((p.F[ad]||p.applied.has(ad))&&p.repl[ad]&&p.repl[ad].date<=d&&!p.F[ad])return'rep';
+  if(p.F[ad]||p.applied.has(ad))return'in';return'oth'}
+function openAd(ad){const R=run.report;let i=R.in_force.findIndex(x=>x.ad===ad);if(i>=0){list=R.in_force;return openDrawer(i)}
+  i=R.links.findIndex(l=>l.older===ad||l.newer===ad);if(i>=0){list=R.links;openDrawer(i)}}
+
+function overView(){prep();if(!P.T.length)return'<div class="empty glass">This check is older than the overview, so there is nothing to show here.</div>';
+  const seg=[['time','Time slider'],['ctx','Context map'],['air','Aircraft']].map(([k,n])=>`<button class="chip ${ov===k?'on':''}" data-ov="${k}">${n}</button>`).join('');
+  return `<div class="tools" style="justify-content:space-between"><div class="chips" role="group" aria-label="Overview">${seg}</div>
+   <button class="btn ghost sm" id="briefbtn">${ico('report')}Report</button></div>
+   <div id="ovbody">${ov==='time'?timeView():ov==='ctx'?ctxView():airView()}</div>`}
+
+/* ---- 1. time slider ---- */
+function timeView(){const p=P,T=p.T,d0=day(T[0][1]),d1=day(run.date),W=1000,x=d=>20+(day(d)-d0)/(d1-d0)*(W-40);tlDate=tlDate&&tlDate<=run.date?tlDate:run.date;
+  let ticks='';T.forEach(t=>{const ad=t[0],F=p.F[ad],ap=F||p.applied.has(ad),X=x(t[1]).toFixed(1),
+    tierc=F?({certain:'var(--certain)',trust:'var(--trust)',check:'var(--check)',doubt:'var(--doubt)'}[F.tier]||'var(--trust)'):'var(--check)';
+    ticks+=ap?`<line class="tk ap" data-ad="${esc(ad)}" x1="${X}" x2="${X}" y1="${F?34:58}" y2="118" stroke="${tierc}"><title>${esc(ad)} · ${esc(t[1])}</title></line>`
+             :`<line class="tk" data-ad="${esc(ad)}" x1="${X}" x2="${X}" y1="140" y2="168" stroke="rgba(255,255,255,.35)"><title>${esc(ad)} · ${esc(t[1])} · not listed for this aircraft</title></line>`});
+  let yrs='';for(let y=+T[0][1].slice(0,4)+1;y<=+run.date.slice(0,4);y++)if(y%5===0)yrs+=`<text x="${x(y+'-01-01')}" y="196" class="ax" text-anchor="middle">${y}</text><line x1="${x(y+'-01-01')}" x2="${x(y+'-01-01')}" y1="176" y2="182" stroke="rgba(255,255,255,.3)"/>`;
+  const range=Math.round(d1-d0);
+  return `<div class="glass box viz">
+   <div class="vizhead"><div><p class="eyebrow">Drag through time</p><h3 class="serif" id="tlh"></h3><p class="muted small" id="tls"></p></div>
+    <button class="btn sm" id="tlplay">&#9654; Play ${esc(T[0][1].slice(0,4))} to ${esc(run.date.slice(0,4))}</button></div>
+   <div class="hscroll"><svg viewBox="0 0 ${W} 204" class="tl" role="img" aria-label="Every directive issued up to the check date, by date">
+    <text x="20" y="24" class="ax" text-anchor="start">Applies to this aircraft. Tall: still in force. Short: replaced later.</text>
+    <text x="20" y="134" class="ax" text-anchor="start">Issued, but not for this aircraft</text>${ticks}${yrs}
+    <line id="tlcur" x1="0" x2="0" y1="28" y2="172" stroke="#fff" stroke-width="1.5"/></svg></div>
+   <input type="range" id="tlr" min="0" max="${range}" value="${Math.round(day(tlDate)-d0)}" aria-label="Date" style="width:100%">
+   <div class="tlstats"><div><b id="tln1"></b><span>in force on that date</span></div><div><b id="tln2"></b><span>already replaced by a later directive</span></div><div><b id="tln3"></b><span>directives issued by then</span></div></div>
+   <div id="tlnew" class="tlnew"></div>
+   <p class="note">Replacements come from the Links tab, both the ones the FAA states and the ones Savant found. Tap a tick to see its evidence.</p></div>`}
+function tlUpdate(){const p=P,T=p.T,d0=day(T[0][1]),d1=day(run.date),v=+$('#tlr').value,d=new Date(Math.round(d0+v)*864e5).toISOString().slice(0,10);tlDate=d;
+  const X=20+v/(d1-d0)*960;$('#tlcur').setAttribute('x1',X);$('#tlcur').setAttribute('x2',X);let n=[0,0,0],fresh=[];
+  $$('.tl .tk').forEach(e=>{const s=status(e.dataset.ad,d);e.setAttribute('class','tk'+(e.classList.contains('ap')?' ap':'')+(s?' '+s:' fut'));if(s){n[2]++;if(s==='in'){n[0]++;fresh.push(e.dataset.ad)}if(s==='rep')n[1]++}});
+  $('#tlh').textContent=fmtDate(d);$('#tls').textContent=d===run.date?'The date of this check.':'Move to the right end to see the date of this check.';
+  $('#tln1').textContent=n[0];$('#tln2').textContent=n[1];$('#tln3').textContent=n[2];
+  const last=fresh.sort((a,b)=>T[p.at[b]][1].localeCompare(T[p.at[a]][1])).slice(0,4);
+  $('#tlnew').innerHTML=last.length?`<span class="eyebrow">Newest in force by then</span>${last.map(ad=>{const F=p.F[ad];return`<button class="tlpill" data-ad="${esc(ad)}"><b>${esc(ad)}</b> ${esc(((F&&F.title)||'').replace(/^Requires /,'').slice(0,70))}${F?'':' <span class="muted">(later replaced)</span>'}</button>`}).join('')}`:'';
+  $$('.tlpill').forEach(b=>b.onclick=()=>openAd(b.dataset.ad))}
+function tlWire(){if(!$('#tlr'))return;$('#tlr').oninput=tlUpdate;tlUpdate();
+  $$('.tl .tk').forEach(e=>e.onclick=()=>openAd(e.dataset.ad));
+  $('#tlplay').onclick=()=>{if(tlTimer){cancelAnimationFrame(tlTimer);tlTimer=null;return}const r=$('#tlr'),max=+r.max,t0=performance.now();
+    const step=t=>{if(!$('#tlr')){tlTimer=null;return}r.value=Math.min(max,(t-t0)/9000*max);tlUpdate();if(+r.value<max)tlTimer=requestAnimationFrame(step);else tlTimer=null};tlTimer=requestAnimationFrame(step)}}
+
+/* ---- 2. context map + dial ---- */
+function ctxView(){const p=P,D=run.dial||[];if(dialAt===null)dialAt=D.findIndex(x=>x.tokens===128000);
+  const seg=D.map((x,i)=>`<button class="chip ${dialAt===i?'on':''}" data-dial="${i}">${x.whole?'Whole history: one request':kfmt(x.tokens)+' search'}</button>`).join('');
+  return `<div class="glass box viz"><div class="vizhead"><div><p class="eyebrow">What breaks when the history is split</p><h3 class="serif" id="cxh"></h3><p class="muted small" id="cxs"></p></div></div>
+   <div class="chips" style="margin:6px 0 4px" role="group" aria-label="Context size">${seg}</div>
+   <div id="cxsvg" class="hscroll"></div>
+   <div class="tlstats"><div><b id="cx1"></b><span>answers whose evidence is in view</span></div><div><b id="cx2"></b><span>answers lost</span></div><div><b id="cx3"></b><span>links joining directives more than 128K tokens apart</span></div></div>
+   <p class="note">Each thin bar is one directive, in the order it sits in the request, oldest on the left. Lit bars are what a search of this size would hand the model (the same search as our benchmark). Arcs join directives that replace or change each other. Red means the search can't see both ends. Tap an arc to read the evidence.</p></div>`}
+function ctxDraw(){const p=P,T=p.T,D=run.dial,cur=D[dialAt],W=1000,H=250,base=210,tot=p.total,X=t=>20+t/tot*(W-40),lit=new Set(cur.idx||T.map((_,i)=>i)),whole=!!cur.whole,L=run.report.links;
+  let s='';T.forEach((t,i)=>{const on=lit.has(i),ans=p.F[t[0]];s+=`<rect x="${X(t[4]).toFixed(1)}" y="${base}" width="${Math.max(.7,t[5]/tot*(W-40)).toFixed(2)}" height="22" fill="${on?(whole?'rgba(168,200,255,.85)':'var(--hid)'):ans?'rgba(255,255,255,.28)':'rgba(255,255,255,.1)'}"><title>${esc(t[0])} · ${esc(t[1])}</title></rect>`});
+  let arcs='',far=0,ok=0;L.forEach((l,i)=>{const a=p.at[l.newer],b=p.at[l.older];if(a===undefined||b===undefined)return;const xa=X(T[a][4]+T[a][5]/2),xb=X(T[b][4]+T[b][5]/2),dx=Math.abs(xa-xb),
+    vis=whole||(lit.has(a)&&lit.has(b));if(Math.abs(T[a][4]-T[b][4])>128000)far++;if(vis)ok++;
+    const h=Math.min(185,12+dx*.42);arcs+=`<path class="arc" data-i="${i}" d="M${xa.toFixed(1)},${base} Q${((xa+xb)/2).toFixed(1)},${base-h} ${xb.toFixed(1)},${base}" stroke="${vis?(whole?'rgba(168,200,255,.75)':'var(--hid)'):'var(--doubt)'}" stroke-opacity="${vis?.8:.55}"><title>${esc(l.newer)} ${esc(l.kind)} ${esc(l.older)}</title></path>`});
+  const k=128000/tot*(W-40);let mark='';if(tourAd&&p.at[tourAd]!==undefined){const ti=p.at[tourAd],mx=X(T[ti][4]+T[ti][5]/2),inv=!lit.has(ti);
+    mark=`<path d="M${mx-8},${base-30} L${mx+8},${base-30} L${mx},${base-16}Z" fill="${inv?'var(--doubt)':'#fff'}"/><text x="${mx}" y="${base-38}" text-anchor="middle" style="fill:#fff;font:600 13px var(--sans)">AD ${esc(tourAd)}${inv?' · not shown':' · in view'}</text>`}
+  $('#cxsvg').innerHTML=`<svg viewBox="0 0 ${W} ${H}" class="cx" role="img" aria-label="Directives in prompt order with links as arcs">${arcs}${s}${mark}
+    <line x1="20" x2="${20+k}" y1="${base+30}" y2="${base+30}" stroke="var(--doubt)" stroke-width="3"/><text x="${24+k}" y="${base+34}" class="ax" text-anchor="start">128K tokens, to scale</text>
+    <text x="${W-20}" y="${base+34}" class="ax" text-anchor="end">${kfmt(tot)} tokens, ${T.length} directives</text></svg>`;
+  const total=D[D.length-1].answers;$('#cx1').textContent=`${cur.answers} of ${total}`;$('#cx2').textContent=total-cur.answers;$('#cx3').textContent=`${far} of ${L.length}`;
+  $('#cxh').textContent=whole?`One request: all ${T.length} directives in view, so every answer can be given.`:`A ${kfmt(cur.tokens)} search shows ${cur.directives} of ${T.length} directives. ${total-cur.answers} of ${total} answers lose their evidence.`;
+  $('#cxs').textContent=whole?`Savant read ${kfmt(tot)} tokens in each request. The lit strip is everything it saw.`:`It cannot keep both ends of ${L.length-ok} of the ${L.length} links in view, so those links cannot be found from what it shows.`;
+  $$('.arc').forEach(a=>a.onclick=()=>{list=run.report.links;openDrawer(+a.dataset.i)})}
+function ctxWire(){if(!$('#cxsvg'))return;ctxDraw();$$('[data-dial]').forEach(b=>b.onclick=()=>{dialAt=+b.dataset.dial;$$('[data-dial]').forEach(c=>c.classList.toggle('on',c===b));ctxDraw()})}
+
+/* ---- 3. aircraft map ---- */
+const ZONE_SHAPES={
+ 'fuselage':'<path d="M120,198 L790,198 C850,198 900,208 925,220 C900,232 850,242 790,242 L120,242 C95,242 80,232 80,220 C80,208 95,198 120,198Z"/>',
+ 'cabin':'<rect x="240" y="205" width="520" height="30" rx="12"/>',
+ 'flight deck':'<path d="M800,202 C850,203 893,211 918,220 C893,229 850,237 800,238Z"/>',
+ 'doors':'<rect x="770" y="192" width="14" height="10" rx="2"/><rect x="770" y="238" width="14" height="10" rx="2"/><rect x="180" y="192" width="14" height="10" rx="2"/><rect x="180" y="238" width="14" height="10" rx="2"/><rect x="455" y="192" width="10" height="9" rx="2"/><rect x="455" y="239" width="10" height="9" rx="2"/>',
+ 'wings':'<path d="M610,198 L500,198 L395,40 L432,40Z"/><path d="M610,242 L500,242 L395,400 L432,400Z"/>',
+ 'fuel':'<path d="M590,198 L515,198 L470,128 L522,128Z"/><path d="M590,242 L515,242 L470,312 L522,312Z"/>',
+ 'engines':'<ellipse cx="600" cy="140" rx="46" ry="17"/><ellipse cx="600" cy="300" rx="46" ry="17"/>',
+ 'landing gear':'<circle cx="520" cy="185" r="9"/><circle cx="520" cy="255" r="9"/><circle cx="830" cy="220" r="6"/>',
+ 'tail':'<path d="M200,198 L150,198 L95,130 L118,130Z"/><path d="M200,242 L150,242 L95,310 L118,310Z"/><rect x="85" y="216" width="110" height="8" rx="3"/>'};
+const ZONE_LABEL={fuselage:[300,186],cabin:[500,224],'flight deck':[862,190],doors:[777,262],wings:[430,30],fuel:[505,118],engines:[600,172],'landing gear':[520,280],tail:[110,120]};
+function zoneItems(z){const R=run.report,Z=ad=>(P.T[P.at[ad]]||[])[3];
+  if(zoneMode==='audit'){const A=(run.audits||[]).slice(-1)[0];return A?A.findings.filter(f=>Z(f.ad)===z):[]}
+  return R.in_force.filter(i=>Z(i.ad)===z&&(zoneMode!=='hidden'||hidden(i)))}
+function airView(){const A=(run.audits||[]).slice(-1)[0];const modes=[['force','Directives in force'],['hidden','Invisible to search'],...(A?[['audit','Audit findings']]:[])];
+  return `<div class="split" style="grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)"><div class="glass box viz">
+   <div class="vizhead"><div><p class="eyebrow">Where on the aircraft</p><h3 class="serif">${esc(run.model)}, ${esc(fmtDate(run.date))}</h3></div></div>
+   <div class="chips" role="group" aria-label="Count">${modes.map(([k,n])=>`<button class="chip ${zoneMode===k?'on':''}" data-zm="${k}">${n}</button>`).join('')}</div>
+   <div id="airsvg" class="hscroll"></div><div id="sysz" class="chips" style="margin-top:8px"></div>
+   <p class="note">Areas come from keywords in each directive's FAA summary ("lap joint" means fuselage, "flap track" means wings). Use it to find your way around, not as an engineering reference.</p></div>
+   <div class="glass box" id="zpanel"></div></div>`}
+function airDraw(){const zones=Object.keys(ZONE_SHAPES),others=['electrical','hydraulics','other systems'],cnt={};[...zones,...others].forEach(z=>cnt[z]=zoneItems(z).length);
+  const mx=Math.max(1,...Object.values(cnt)),col=zoneMode==='audit'?'255,157,146':zoneMode==='hidden'?'205,176,255':'168,200,255';
+  const fill=z=>`rgba(${col},${(.08+.8*cnt[z]/mx).toFixed(2)})`;
+  $('#airsvg').innerHTML=`<svg viewBox="40 20 920 400" class="air" role="img" aria-label="Aircraft map coloured by count per zone">
+   ${zones.map(z=>`<g class="zone ${zoneSel===z?'sel':''}" data-z="${z}" fill="${fill(z)}" tabindex="0"><title>${z}: ${cnt[z]}</title>${ZONE_SHAPES[z]}</g>`).join('')}
+   ${zones.map(z=>{const[x,y]=ZONE_LABEL[z];return`<text x="${x}" y="${y}" class="zl" text-anchor="middle">${z} <tspan class="zn">${cnt[z]}</tspan></text>`}).join('')}</svg>`;
+  $('#sysz').innerHTML=others.map(z=>`<button class="chip ${zoneSel===z?'on':''}" data-z="${z}"><span class="d" style="background:${fill(z)}"></span>${z} <span style="opacity:.55">${cnt[z]}</span></button>`).join('');
+  $$('[data-z]').forEach(g=>{g.onclick=()=>{zoneSel=g.dataset.z;airDraw()};g.onkeydown=e=>{if(e.key==='Enter'){zoneSel=g.dataset.z;airDraw()}}});
+  if(!zoneSel)zoneSel=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];const items=zoneItems(zoneSel);
+  $('#zpanel').innerHTML=`<p class="eyebrow">${esc(zoneSel)}</p><h3 class="serif" style="font-size:30px;margin-top:6px">${items.length} ${zoneMode==='audit'?'audit finding':'directive'}${items.length===1?'':'s'}</h3>
+   <div class="zlist">${items.slice(0,60).map((x,i)=>`<button class="row" data-zi="${i}"><span class="ad">${esc(x.ad)}<small>${esc(fmtDate(x.date||(run.ad_dates||{})[x.ad]))}</small></span><span class="tg">${tier(x)}${x.issue?tag('t-bad',x.issue.replace(/_/g,' ')):''}</span></button>`).join('')||'<div class="empty">None.</div>'}</div>`;
+  $$('[data-zi]').forEach(b=>b.onclick=()=>{list=items;openDrawer(+b.dataset.zi)})}
+function airWire(){if(!$('#airsvg'))return;airDraw();$$('[data-zm]').forEach(b=>b.onclick=()=>{zoneMode=b.dataset.zm;zoneSel=null;$$('[data-zm]').forEach(c=>c.classList.toggle('on',c===b));airDraw()})}
+
+function ovWire(){$$('[data-ov]').forEach(b=>b.onclick=()=>{ov=b.dataset.ov;if(tlTimer){cancelAnimationFrame(tlTimer);tlTimer=null}rerenderTab()});
+  $('#briefbtn').onclick=brief;tlWire();ctxWire();airWire()}
+
+/* ---- 4. findings brief: one page a records manager can hand to an auditor ---- */
+function brief(){const R=run.report,A=(run.audits||[]).slice(-1)[0],S=run.search||{},cd=cardOf(run.id);prep();
+  const byZ={};let unk=0;R.in_force.forEach(i=>{const z=(P.T[P.at[i.ad]]||[])[3];if(!z){unk++;return}byZ[z]=(byZ[z]||0)+1});
+  const tiers=['certain','trust','check','doubt'].map(t=>[t,R.in_force.filter(i=>i.tier===t).length]);
+  const grp=k=>A?A.findings.filter(f=>f.issue===k).sort((a,b)=>({certain:0,trust:1,check:2,doubt:3}[a.tier]||2)-({certain:0,trust:1,check:2,doubt:3}[b.tier]||2)):[];
+  const frow=f=>`<tr><td><b>${esc(f.ad)}</b></td><td><span class="bt ${esc(f.tier)}">${esc(f.tier)}</span></td><td>${esc(f.reason||'')}${f.replaced_by&&f.issue==='superseded'?` Replaced by <b>${esc(f.replaced_by)}</b>.`:''}${f.quote?`<div class="bq">&ldquo;${esc(f.quote.slice(0,220))}&rdquo; ${f.quote_ok?'<span class="bok">&#10003; found in FAA text</span>':'<span class="bno">&#10007; not found: verify</span>'}</div>`:''}</td></tr>`;
+  const sec=(k,h,d)=>{const g=grp(k);return g.length?`<h3>${h} <span>${g.length}</span></h3><p class="bd">${d}</p><table>${g.map(frow).join('')}</table>`:''};
+  const top=R.in_force.filter(i=>hidden(i)&&['trust','certain'].includes(i.tier)).slice(-6).reverse();
+  $('#brief-doc').innerHTML=`<header><img src="inforce-horizontal-dark.png" alt="InForce" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'InForce'}))"><span>Report &middot; ${esc(fmtDate(new Date().toISOString().slice(0,10)))}</span></header>
+   <h1>${esc(run.model)}${run.engine?' with '+esc(run.engine)+' engines':''}, ${esc(fmtDate(run.date))}</h1><p class="lead">${esc(cd.title||'')}</p><figure class="bsk"><img id="sketchimg" alt="Sketch of this check: what went in, what applies, where on the aircraft, and what is easy to miss"><figcaption>The check on one page, sketched from the saved results.</figcaption></figure>
+   <div class="bk"><div><b>${R.in_force.length}</b>directives may apply</div><div><b>${S.in_force_hidden??'–'}</b>of them invisible to a 128K search</div><div><b>${(run.tokens/1e6).toFixed(2)}M</b>tokens read in each request (${S.held||''} directives)</div><div><b>$${Number(run.usd).toFixed(2)}</b>${run.requests||''} requests</div></div>
+   <p class="bd">Trust: ${tiers.map(([t,n])=>`<span class="bt ${t}">${t}</span> ${n}`).join(' &nbsp; ')}. By area: ${Object.entries(byZ).sort((a,b)=>b[1]-a[1]).map(([z,n])=>`${esc(z)} ${n}`).join(', ')}.${unk?` ${unk} more are AD numbers code could not find among the FAA directives we hold; they are flagged in the app and should be checked or discarded.`:''}</p>
+   ${A?`<h2>Audit of the status sheet</h2><p class="bd">${A.findings.length} findings on a ${Array.isArray(A.sheet)?A.sheet.length:String(A.sheet||'').split('\n').filter(Boolean).length}-row sheet. ${(A.rejected_by_code||[]).length?A.rejected_by_code.length+' more were rejected by code because their quotes or dates did not check out.':''}</p>
+     ${sec('missing','Missing from the sheet','Directives that appear to apply to this aircraft but are not tracked. Highest priority.')}
+     ${sec('superseded','Superseded but still tracked','Directives a later one replaced. Track the replacement instead.')}
+     ${sec('not_applicable','Not applicable','Tracked, but the FAA text does not cover this aircraft or configuration.')}`:`<h2>No status sheet audited yet</h2>`}
+   ${top.length?`<h2>Easy to miss</h2><p class="bd">Directives all three runs agreed on that a 128K search would never have found.</p><table>${top.map(i=>`<tr><td><b>${esc(i.ad)}</b></td><td>${esc(fmtDate(i.date))}</td><td>${esc((i.title||'').replace(/^Requires /,''))}</td></tr>`).join('')}</table>`:''}
+   ${R.watch.length?`<h2>Check first</h2><ol>${R.watch.map(w=>`<li>${esc(w)}</li>`).join('')}</ol>`:''}
+   <footer>Method: every directive issued up to the date was read in one request per question, three runs each, by SubQ Savant. Labels: <i>certain</i> stated by the FAA; <i>trust</i> 3 of 3 runs; <i>check</i> 2 of 3; <i>doubt</i> 1 of 3. Quotes were checked by code against the FAA text. InForce is a checking aid; a qualified person must verify each finding against the directive before acting on it.</footer>`;
+  openSheet('#brief');drawSketch(document.createElement('canvas')).then(c=>{const u=c.toDataURL('image/png');if($('#sketchimg'))$('#sketchimg').src=u;
+    $('#sketchdl').onclick=()=>{const a=document.createElement('a');a.href=u;a.download=`inforce_${run.model}_${run.date}.png`;a.click()}})}
+
+/* ---- 5. hand-drawn summary ---- */
+function rough(c,seed){let s=seed||7;const rnd=()=>((s=(s*16807)%2147483647)/2147483647-.5)*2;
+  const wob=(pts,a)=>{const o=[];for(let k=0;k<pts.length-1;k++){const[x0,y0]=pts[k],[x1,y1]=pts[k+1],n=Math.max(2,Math.hypot(x1-x0,y1-y0)/18|0),b=rnd()*a,nx=-(y1-y0),ny=x1-x0,L=Math.hypot(nx,ny)||1;
+    for(let i=0;i<=n;i++){const t=i/n,off=b*Math.sin(Math.PI*t)+rnd()*a*.25;o.push([x0+(x1-x0)*t+nx/L*off,y0+(y1-y0)*t+ny/L*off])}}return o};
+  const R={line(pts,col='#221f26',w=2.2,a=1.6){c.strokeStyle=col;c.lineWidth=w;c.lineJoin=c.lineCap='round';for(let p=0;p<2;p++){c.beginPath();wob(pts,a).forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke()}},
+    box(x,y,w,h,col,tint){if(tint){c.fillStyle=tint;c.fillRect(x+2,y+2,w-4,h-4);c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.strokeStyle=col;c.globalAlpha=.28;c.lineWidth=1;
+        for(let k=-h;k<w;k+=12){c.beginPath();c.moveTo(x+k,y+h);c.lineTo(x+k+h,y);c.stroke()}c.restore()}R.line([[x,y],[x+w,y],[x+w,y+h],[x,y+h],[x,y+1]],col)},
+    circle(cx,cy,r,col,tint){if(tint){c.fillStyle=tint;c.beginPath();c.arc(cx,cy,r,0,7);c.fill()}c.strokeStyle=col;c.lineWidth=2.4;for(let p=0;p<2;p++){c.beginPath();const st=rnd()*3;for(let i=0;i<=40;i++){const a=st+i/40*6.5,rr=r+rnd()*1.3;c.lineTo(cx+rr*Math.cos(a),cy+rr*Math.sin(a))}c.stroke()}},
+    text(x,y,t,size=24,col='#221f26',al='left'){c.font=`${size}px Caveat, 'Segoe Print', cursive`;c.fillStyle=col;c.textAlign=al;c.fillText(t,x,y)},
+    arrow(a,b,col){R.line([a,b],col,2.2,.8);const g=Math.atan2(b[1]-a[1],b[0]-a[0]);[-1,1].forEach(s=>R.line([b,[b[0]-12*Math.cos(g+s*.45),b[1]-12*Math.sin(g+s*.45)]],col,2.2,.3))}};return R}
+async function drawSketch(cv){const c=cv.getContext('2d'),W=1600,H=1000;cv.width=W;cv.height=H;
+  try{await document.fonts.load('30px Caveat')}catch(e){}
+  const R=run.report,S=run.search||{},A=(run.audits||[]).slice(-1)[0],k=rough(c,run.id.length*97);prep();
+  const INK='#221f26',BLUE='#3668d2',GREEN='#2e9660',AMBER='#ce8c16',RED='#d04e46',PURPLE='#7c58ce',GREY='#969298',T={[BLUE]:'#e0e9fa',[GREEN]:'#def2e4',[AMBER]:'#faeed2',[RED]:'#fae1de',[PURPLE]:'#ece4fa',[GREY]:'#eceaec'};
+  c.fillStyle='#faf7f0';c.fillRect(0,0,W,H);
+  k.text(60,80,`${run.model}${run.engine?' with '+run.engine:''}  ·  ${fmtDate(run.date)}`,58);k.line([[60,98],[60+Math.min(1100,c.measureText(`${run.model} ${run.engine} ${fmtDate(run.date)}`).width*1.08),100]],RED,3);
+  k.text(60,140,'What InForce found, drawn by hand from the saved check',28,GREY);
+  // what went in
+  k.text(60,210,'What went in',36);const tot=P.total,bw=640;k.box(60,235,bw,46,BLUE,T[BLUE]);k.text(75,268,`every directive: ${S.held||P.T.length} of them, ${kfmt(tot)} tokens, in one request`,25);
+  k.box(60,300,Math.max(16,128000/tot*bw),30,RED,T[RED]);k.text(80+Math.max(16,128000/tot*bw),324,'what a 128K model can hold',25,RED);
+  // in force
+  k.circle(900,265,92,BLUE,T[BLUE]);k.text(900,262,String(R.in_force.length),74,INK,'center');k.text(900,300,'may apply',26,INK,'center');
+  const tiers=[['certain',GREEN],['trust',BLUE],['check',AMBER],['doubt',RED]];let ty=190;
+  tiers.forEach(([t,col])=>{const n=R.in_force.filter(i=>i.tier===t).length;k.text(1030,ty+22,t,28,col);k.box(1130,ty,Math.max(6,n/R.in_force.length*360),28,col,T[col]);k.text(1140+Math.max(6,n/R.in_force.length*360),ty+23,String(n),26,col);ty+=46});
+  // invisible
+  k.box(60,380,700,150,PURPLE,T[PURPLE]);const hn=(S.in_force_hidden||0)+(S.links_hidden||0),ht=(S.in_force||0)+(S.links||0);
+  k.text(80,430,`${hn} of ${ht} answers`,48,PURPLE);k.text(80,470,'rest on a directive a 128K search would never',28);k.text(80,504,'have put in front of the model.',28);
+  // zones
+  k.text(820,420,'Where on the aircraft',36);const byZ={};R.in_force.forEach(i=>{const z=(P.T[P.at[i.ad]]||[])[3];if(z)byZ[z]=(byZ[z]||0)+1});
+  const zs=Object.entries(byZ).sort((a,b)=>b[1]-a[1]).slice(0,5),zm=zs.length?zs[0][1]:1;zs.forEach(([z,n],i)=>{const y=445+i*40;k.text(820,y+26,z,26);k.box(980,y+4,Math.max(6,n/zm*420),26,BLUE,T[BLUE]);k.text(990+Math.max(6,n/zm*420),y+26,String(n),24,BLUE)});
+  // audit or easy to miss
+  if(A){k.text(60,600,'Status sheet audit',36);[['missing','Missing',RED],['superseded','Superseded',AMBER],['not_applicable','Not applicable',PURPLE]].forEach(([key,lab,col],i)=>{
+      const n=A.findings.filter(f=>f.issue===key).length,x=60+i*240;k.box(x,625,220,110,col,T[col]);k.text(x+110,680,String(n),54,INK,'center');k.text(x+110,718,lab,26,INK,'center')})}
+  const top=R.in_force.filter(i=>hidden(i)&&['trust','certain'].includes(i.tier)).slice(-4).reverse(),ex=A?800:60;
+  const subj=i=>{const s=(i.title||'').replace(/^Requires /,'');return(!s||/^The Boeing|Airplanes$/i.test(s)?(i.why||''):s)};
+  k.text(ex,A?700:600,'Easy to miss (trusted, and invisible to search)',32,RED);top.forEach((i,n)=>{const y=(A?718:625)+n*44;k.circle(ex+14,y+18,12,RED);k.text(ex+40,y+28,`${i.ad}  ${subj(i).slice(0,A?50:80)}`,25)});
+  k.line([[60,900],[W-60,902]],GREY,1.5);k.text(60,940,'InForce · every quote checked by code against the FAA text · a checking aid for a qualified planner, not a replacement',24,GREY);
+  k.text(W-60,940,`${run.requests||''} requests · $${Number(run.usd).toFixed(2)}`,24,GREY,'right');
+  return cv}
+
+function openSheet(sel){document.body.classList.add('sheet-on');$$('.sheet').forEach(s=>s.classList.toggle('on',s.matches(sel)));$(sel+' .sclose').focus()}
+function closeSheet(){document.body.classList.remove('sheet-on');$$('.sheet').forEach(s=>s.classList.remove('on'))}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('sheet-on'))closeSheet()});
+</script>
+<script>
+/* ---------- guided replay: the Southwest case told by the app itself ---------- */
+let tourAd=null,tourI=-1,tourId=0,tourPaused=false,tourTimer=null;
+const TOUR_AD='2004-18-06',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,calm?0:ms));
+function tourSet(t,o){tab=t;if(o)ov=o;flt='all';q='';limit=25;$$('.tabs a').forEach(b=>{b.classList.toggle('on',b.dataset.t===tab);b.setAttribute('aria-selected',b.dataset.t===tab)});rerenderTab()}
+function spot(el,on=true){$$('.spot').forEach(e=>e!==el&&e.classList.remove('spot'));if(el){el.classList.toggle('spot',on);if(on){const box=el.closest('.viz')||el,top=box.getBoundingClientRect().top+scrollY-(($('.top').offsetHeight||70)+($('.tabs')?$('.tabs').offsetHeight+12:0));window.scrollTo({top:Math.max(0,top),behavior:calm?'auto':'smooth'})}}}
+function tlTo(date,ms,id){return new Promise(res=>{const r=$('#tlr');if(!r)return res();const d0=day(P.T[0][1]),target=Math.round(day(date)-d0),from=+r.value,t0=performance.now();
+  if(calm||ms<=0){r.value=target;tlUpdate();return res()}
+  const f=t=>{if(id!==tourId||!$('#tlr'))return res();const k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;r.value=from+(target-from)*e;tlUpdate();k<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)})}
+function tlMark(ad){const e=document.querySelector(`.tl .tk[data-ad="${ad}"]`);if(!e)return;$$('.tl .hlmark').forEach(m=>m.remove());const x=e.getAttribute('x1'),ns='http://www.w3.org/2000/svg';
+  const c=document.createElementNS(ns,'circle');c.setAttribute('class','hlmark');c.setAttribute('cx',x);c.setAttribute('cy',76);c.setAttribute('r',16);e.parentNode.appendChild(c);
+  const t=document.createElementNS(ns,'text');t.setAttribute('class','hlmark hltext');t.setAttribute('x',x);t.setAttribute('y',30);t.setAttribute('text-anchor','middle');t.textContent='AD '+ad;e.parentNode.appendChild(t)}
+function need(o){if(tab!=='overview'||ov!==o||!$(o==='time'?'#tlr':'#cxsvg'))tourSet('overview',o)}
+const dialIx=tokens=>run.dial.findIndex(d=>tokens==='whole'?d.whole:d.tokens===tokens);
+function dialTo(tokens){const i=dialIx(tokens);if(i<0)return;dialAt=i;$$('[data-dial]').forEach(c=>c.classList.toggle('on',+c.dataset.dial===i));ctxDraw()}
+
+function tourScenes(){const S=run.search||{},R=run.report,ad=R.in_force.find(i=>i.ad===TOUR_AD),D128=run.dial[dialIx(128000)]||{},tot=(S.in_force||0)+(S.links||0);
+  return[
+  {t:'A real case',h:'In 2006 and 2007, one airline flew 46 older Boeing 737s on nearly 60,000 flights without the fuselage crack inspections the FAA had ordered in 2004.',s:'Associated Press, March 2008. The FAA proposed a record penalty; six of the aircraft were later found to have cracks.',ms:8500,
+   go:async id=>{closeDrawer();tourSet('overview','time');window.scrollTo({top:0,behavior:calm?'auto':'smooth'});spot($('.runhead h1'))}},
+  {t:'The question',h:`We asked InForce about a ${run.model} on the first day: ${fmtDate(run.date)}. Which directives were in force?`,s:'The answer depends on how thirty years of directives replace one another, so it cannot be looked up in one document.',ms:7000,
+   go:async id=>{closeDrawer();need('time');spot($('.runhead h1'))}},
+  {t:'One request',h:`InForce sent every directive issued by that date, all ${S.held}, about ${kfmt(run.tokens)} tokens, to Savant in each request.`,s:'The red sliver is how much a 128K-context model can hold. The rest is what it would never see.',ms:8000,
+   go:async id=>{closeDrawer();need('time');spot($('.tok'))}},
+  {t:'Thirty years',h:'Watch the directives arrive. Tall marks apply to this aircraft; dashed ones were applied, then replaced.',s:`By the day of the check, ${R.in_force.length} directives may apply.`,ms:9500,
+   go:async id=>{spot(null);tourSet('overview','time');await sleep(200);spot($('.tl'));const r=$('#tlr');if(r){r.value=0;tlUpdate()}await sleep(600);await tlTo(run.date,7000,id)}},
+  {t:'September 2004',h:`The FAA issues AD ${TOUR_AD}: repeat inspections for fatigue cracks in the fuselage skin, every 4,500 cycles.`,s:'We matched it to the news report by date and inspection interval. The report does not name the number.',ms:8500,
+   go:async id=>{closeDrawer();need('time');spot($('.tl'));await tlTo('2004-09-08',1800,id);if(id===tourId)tlMark(TOUR_AD)}},
+  {t:'The answer',h:ad?`InForce lists AD ${TOUR_AD} as in force on ${fmtDate(run.date)}. All ${ad.votes} runs agreed.`:`AD ${TOUR_AD} is not in this check.`,s:'And code found the FAA\'s own words inside the directive, so this is not a guess that sounds right.',ms:9000,
+   go:async id=>{need('time');spot(null);await tlTo(run.date,900,id);if(id!==tourId)return;tlMark(TOUR_AD);await sleep(500);if(id===tourId)openAd(TOUR_AD)}},
+  {t:'What breaks',h:`Now split it. A 128K search for this aircraft shows the model ${D128.directives} of ${S.held} directives. AD ${TOUR_AD} is not one of them.`,s:`Red arcs are links the search cannot see both ends of. ${tot-(D128.answers||0)} of ${tot} answers lose their evidence.`,ms:9500,
+   go:async id=>{closeDrawer();tourAd=TOUR_AD;need('ctx');dialTo(128000);await sleep(150);spot($('.cx'))}},
+  {t:'Bigger windows',h:'Give the search more room, and it still misses answers.',s:'Only the whole history, read at once, keeps every answer and every link in view.',ms:9500,
+   go:async id=>{closeDrawer();tourAd=TOUR_AD;need('ctx');for(const k of[32000,64000,128000,256000,512000,1000000,'whole']){if(id!==tourId)return;if(dialIx(k)<0)continue;dialTo(k);spot($('.cx'));await sleep(1150)}}},
+  {t:'What we claim',h:'InForce shows what the FAA\'s text required of such an aircraft on that day. It does not know what the airline did.',s:'We do not have the airline\'s records. InForce is a checking aid for a qualified planner, not a replacement for one.',ms:0,end:true,
+   go:async id=>{closeDrawer();tourAd=null;need('ctx');dialTo('whole');spot(null)}}]}
+function tourShow(){const sc=tourScenes(),x=sc[tourI];
+  $('#tour').innerHTML=`<div class="tourtop"><span class="eyebrow">${tourI+1} of ${sc.length} &middot; ${esc(x.t)}</span><button class="tx" id="tourx" aria-label="Leave the story">&times;</button></div>
+   <p class="tourh serif">${esc(x.h)}</p><p class="tours">${esc(x.s)}</p>
+   <div class="tourbar">${sc.map((_,i)=>`<i class="${i<tourI?'done':i===tourI?'now':''}" style="${i===tourI&&!x.end&&!tourPaused?`animation-duration:${x.ms}ms`:''}"></i>`).join('')}</div>
+   <div class="tourbtns">${x.end?`<button class="btn sm" id="tourre">&#8634; Watch again</button><button class="btn ghost sm" id="tourexp">Explore this check</button><a class="btn ghost sm" data-run="demo-737-800-cfm56-7b-v2" href="#">Today&#8217;s fleet &rarr;</a>`
+     :`<button class="btn ghost sm" id="tourprev" ${tourI?'':'disabled'} aria-label="Previous">&larr;</button><button class="btn ghost sm" id="tourpause">${tourPaused?'&#9654; Play':'&#10074;&#10074; Pause'}</button><button class="btn sm" id="tournext">Next &rarr;</button>`}</div>`;
+  $('#tour').classList.toggle('paused',tourPaused);
+  $('#tourx').onclick=tourEnd;if($('#tourprev'))$('#tourprev').onclick=()=>tourGo(tourI-1);if($('#tournext'))$('#tournext').onclick=()=>tourGo(tourI+1);
+  if($('#tourpause'))$('#tourpause').onclick=()=>{tourPaused=!tourPaused;tourShow();tourArm()};
+  if($('#tourre'))$('#tourre').onclick=()=>tourGo(0);if($('#tourexp'))$('#tourexp').onclick=tourEnd;
+  const a=$('#tour [data-run]');if(a)a.onclick=e=>{e.preventDefault();tourEnd();openRun(a.dataset.run)}}
+function tourArm(){clearTimeout(tourTimer);const x=tourScenes()[tourI];if(!tourPaused&&x&&!x.end)tourTimer=setTimeout(()=>tourGo(tourI+1),x.ms)}
+async function tourGo(i){const sc=tourScenes();if(i<0||i>=sc.length)return;tourI=i;const id=++tourId;spot(null);tourShow();tourArm();try{await sc[i].go(id)}catch(e){console.warn(e)}}
+function tourStart(){if(!run||!run.timeline)return;document.body.classList.add('touring');$('#tour').classList.add('on');tourPaused=false;
+  const u=new URL(location);u.searchParams.set('tour','1');history.replaceState(history.state,'',u);tourGo(0)}
+function tourEnd(){clearTimeout(tourTimer);tourId++;tourI=-1;tourAd=null;spot(null);document.body.classList.remove('touring');$('#tour').classList.remove('on');
+  const u=new URL(location);u.searchParams.delete('tour');history.replaceState(history.state,'',u)}
+addEventListener('keydown',e=>{if(tourI<0||e.target.closest('input,textarea,select'))return;
+  if(e.key==='ArrowRight'){e.preventDefault();tourGo(tourI+1)}else if(e.key==='ArrowLeft'){e.preventDefault();tourGo(tourI-1)}
+  else if(e.key===' '){e.preventDefault();tourPaused=!tourPaused;tourShow();tourArm()}else if(e.key==='Escape'&&!$('#drawer').classList.contains('on'))tourEnd()},true);
+</script>
+</body>
+</html>

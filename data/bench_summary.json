@@ -1,0 +1,30 @@
+{
+ "note": "Same model (Savant), same directives with every stated link removed, 5 aircraft x 3 runs. Score: links between directives found (F1).",
+ "arms": [
+  {
+   "name": "Savant",
+   "how": "every directive in one request",
+   "calls": "1 call",
+   "f1": 75,
+   "minutes": 6,
+   "usd": 0.05
+  },
+  {
+   "name": "Summarise loop",
+   "how": "one summary per directive, then compare summaries in 128K (time shown is the compare step only)",
+   "calls": "448 calls",
+   "f1": 73,
+   "minutes": 6,
+   "usd": 0.33
+  },
+  {
+   "name": "Search",
+   "how": "best matches that fit in 128K",
+   "calls": "1 call",
+   "f1": 15,
+   "minutes": 4,
+   "usd": 0.02
+  }
+ ],
+ "caveat": "Honest result: a well-built summarise-and-compare pipeline comes close (2 points behind), but it needs a call per directive, more time and about six times the cost, and has to be redesigned for each new kind of question. Its first version failed silently on 106 of 683 directives, which wrote titles instead of summaries."
+}

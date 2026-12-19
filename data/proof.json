@@ -1,0 +1,46 @@
+{
+ "A_agreement": [
+  {
+   "runs": 3,
+   "links_ok": 158,
+   "links_n": 178,
+   "force_ok": 708,
+   "force_n": 739
+  },
+  {
+   "runs": 2,
+   "links_ok": 29,
+   "links_n": 42,
+   "force_ok": 52,
+   "force_n": 65
+  },
+  {
+   "runs": 1,
+   "links_ok": 11,
+   "links_n": 39,
+   "force_ok": 16,
+   "force_n": 84
+  }
+ ],
+ "B_disagreement": {
+  "both_n": 196,
+  "both_ok": 169,
+  "savant_only_n": 24,
+  "savant_only_ok": 18,
+  "loop_only_n": 30,
+  "loop_only_ok": 10
+ },
+ "C_search_sees_both": {
+  "both_seen": 24,
+  "links": 267
+ },
+ "D_distance_tokens": {
+  "links": 139,
+  "median": 119114,
+  "over_128k": 67,
+  "over_500k": 7,
+  "max": 690806
+ },
+ "E_audit": "45 answers; runs per method: {'savant': 3, 'search': 3, 'loop': 3}\n\nmethod      caught precision    F1 |        missing |     superseded | not_applicable | correct rows flagged | USD/answer\nsavant    103/130        66%   72% |         36/50  |         28/40  |         39/40  |   25 of 740 (3.4%) | $0.044\nsearch     31/130        61%   34% |         19/50  |          5/40  |          7/40  |    2 of 740 (0.3%) | $0.011\nloop       93/130        67%   69% |         31/50  |         25/40  |         37/40  |   20 of 740 (2.7%) | $0.328\n\nStrongest rival: loop. Savant's F1 lead: +3 points. Lead in findings caught, 95% range: +1 to +15 points\nRule 1 (lead of 10+ points, range above zero): FAIL\nRule 2 (flags correct rows no more than 5 points more often): PASS\nVERDICT: no clear advantage\n",
+ "note": "A and B were analysed after the pre-registered test; C and D need no model; E has its rule fixed before any run."
+}

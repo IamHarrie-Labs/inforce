@@ -1,0 +1,3340 @@
+{
+ "id": "demo-737-800-2026",
+ "model": "737-800",
+ "date": "2026-11-24",
+ "details": "line number 2500; blended winglets installed",
+ "questions": [
+  {
+   "question": "Which of the directives that apply to this aircraft concern the aft pressure bulkhead or nearby structure, and could reasonably be planned into the same heavy check?",
+   "answer": "Line 2500 is a 737-800. In the provided set, the aft-pressure-bulkhead-related directives that can reach a 737-800 and are reasonable to group into one heavy check are:\n\n- **AD 2005-21-06 (2005-10-21)**. Applies to \u201call Boeing Model 737-600, -700, -800, and -900 series airplanes.\u201d It requires \u201crepetitive inspections of the aft pressure bulkhead web for fatigue cracks, crack indications, discrepant holes, and corrosion; and repair if necessary.\u201d\n- **AD 2017-10-22 (2017-05-23)**. Applies to Model 737-800 airplanes \u201cas identified in Boeing Alert Service Bulletin 737-53A1353.\u201d It addresses the determination that \u201cthe web lap splices in the aft pressure bulkhead are subject to widespread fatigue damage (WFD)\u201d and requires repetitive inspections for cracking of the fastener holes, with repair if necessary. Verify line 2500 is in that service-bulletin effectivity.\n- **AD 2021-21-09 (2021-11-08)**. Applies to Model 737-800 airplanes \u201cas identified in Boeing Alert Service Bulletin 737-53A1251, Revision 2.\u201d It concerns cracking of the aft pressure bulkhead webs at body station 1016 and adds an inspection for existing repairs on newly added airplanes. Verify line 2500 is in that effectivity.\n- **AD 2022-18-13 (2022-09-26)**. Applies to Model 737-800 airplanes \u201cas identified in Boeing Alert Requirements Bulletin 737-53A1403 RB.\u201d It addresses \u201ccertain web lap splices in the center dome apex of the aft pressure bulkhead are subject to widespread fatigue damage (WFD)\u201d and requires a general visual inspection for existing repairs, repetitive detailed/HFEC/LFEC inspections, and repair if necessary. Verify line 2500 is in that effectivity.\n\nThese can reasonably be planned into the same heavy check because they all involve access to the aft pressure bulkhead/dome and adjacent structure, but each retains its own compliance time and effectivity.\n\nNot included: **AD 2016-18-15 (2016-09-08)** is also aft-pressure-bulkhead-related, but its applicability is \u201cline number 1 through 1755\u201d; line 2500 is outside that range. The aft-pressure-bulkhead ADs limited to the -100/-200/-200C/-300/-400/-500 do not apply to a 737-800.",
+   "seconds": 101,
+   "usd": 0.0152,
+   "cached": 1095936,
+   "tokens": 1096064,
+   "citations": [
+    {
+     "ad": "2005-21-06",
+     "quote": "all Boeing Model 737-600, -700, -800, and -900 series airplanes",
+     "quote_ok": false
+    },
+    {
+     "ad": "2005-21-06",
+     "quote": "repetitive inspections of the aft pressure bulkhead web for fatigue cracks, crack indications, discrepant holes, and corrosion; and repair if necessary",
+     "quote_ok": true
+    },
+    {
+     "ad": "2017-10-22",
+     "quote": "the web lap splices in the aft pressure bulkhead are subject to widespread fatigue damage (WFD)",
+     "quote_ok": true
+    },
+    {
+     "ad": "2021-21-09",
+     "quote": "as identified in Boeing Alert Service Bulletin 737-53A1251, Revision 2",
+     "quote_ok": true
+    },
+    {
+     "ad": "2022-18-13",
+     "quote": "certain web lap splices in the center dome apex of the aft pressure bulkhead are subject to widespread fatigue damage (WFD)",
+     "quote_ok": true
+    },
+    {
+     "ad": "2016-18-15",
+     "quote": "line number 1 through 1755",
+     "quote_ok": true
+    }
+   ]
+  }
+ ],
+ "report": {
+  "in_force": [
+   {
+    "ad": "1995-23-10",
+    "why": "All Model 737 series applicability; line 2500 not excluded.",
+    "quote": "All Model 737 series airplanes, certificated in any category.",
+    "date": "1995-11-13",
+    "title": "Requires revising the FAA-approved Airplane Flight Manual (AFM) to provide the flightcrew with additional procedures for shutting down the auxiliary power unit (APU) when an APU fire is indicated",
+    "url": "https://www.federalregister.gov/documents/1995/11/13/95-27914/airworthiness-directives-boeing-model-737-series-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "1997-04-01",
+    "why": "737 series applicability; line 2500 not excluded.",
+    "quote": "Model 737 series airplanes; as listed in Boeing Service Bulletin 737-27-1155",
+    "date": "1997-02-14",
+    "title": "Requires modification of the aileron centering spring and trim mechanism",
+    "url": "https://www.federalregister.gov/documents/1997/02/14/97-3267/airworthiness-directives-boeing-model-737-series-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "1997-18-06",
+    "why": "All Model 737 series applicability.",
+    "quote": "All Model 737 series airplanes, certificated in any category.",
+    "date": "1997-10-08",
+    "title": "Requires prior approval of an appropriate FAA Principal Maintenance Inspector (PMI)",
+    "url": "https://www.federalregister.gov/documents/1997/10/08/97-24334/airworthiness-directives-boeing-model-737-series-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "1998-03-10",
+    "why": "737 line positions 1 through 2836 include line 2500.",
+    "quote": "737............................... 1 through 2836 inclusive.",
+    "date": "1998-02-04",
+    "title": "Requires a one-time operational test of the pilots' seat locks and the seat tracks to ensure that the seats lock in position and the seat tracks are aligned correctly",
+    "url": "https://www.federalregister.gov/documents/1998/02/04/98-2529/airworthiness-directives-boeing-model-737-747-757-and-767-series-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "1998-13-12R1",
+    "why": "737 included; rudder pedal fastener configuration conditional.",
+    "quote": "Model 737, 747, 757, 767, and 777 series airplanes",
+    "date": "1998-12-10",
+    "title": "Requires a one-time inspection to detect discrepancies of the fasteners that connect the pushrods to the rudder pedal assemblies",
+    "url": "https://www.federalregister.gov/documents/1998/12/10/98-32360/airworthiness-directives-boeing-model-737-747-757-767-and-777-series-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "1998-18-20",
+    "why": "Model 737 series included; fuel valve actuator configuration conditional.",
+    "quote": "Model 727 and Model 737 series airplanes, equipped with J.C. Carter Company fuel valve actuators",
+    "date": "1998-09-16",
+    "title": "Requires replacement of the actuator of the engine fuel shutoff valve and the fuel system crossfeed valve with an improved actuator",
+    "url": "https://www.federalregister.gov/documents/1998/09/16/98-24245/airworthiness-directives-boeing-model-727-and-model-737-series-airplanes-equipped-with-jc-carter",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "1999-04-10",
+    "why": "737 series included; Day-Ray ballast configuration conditional.",
+    "quote": "Boeing Model 707, 727, and 737 series airplanes; certificated in any category",
+    "date": "1999-02-11",
+    "title": "Requires a visual inspection to determine the type of fluorescent light ballasts installed in the cabin sidewall, and the replacement of suspect ballasts with new or serviceable ballasts",
+    "url": "https://www.federalregister.gov/documents/1999/02/11/99-3189/airworthiness-directives-transport-category-airplanes-equipped-with-day-ray-products-inc-fluorescent",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "1999-10-13",
+    "why": "737-600 through -900ER group includes -800.",
+    "quote": "Model 737-300, -400, -500, -600, -700, and -800 series airplanes",
+    "date": "1999-05-12",
+    "title": "Requires repetitive inspections and functional tests of a trailing edge flap limit switch to verify proper operation",
+    "url": "https://www.federalregister.gov/documents/1999/05/12/99-11783/airworthiness-directives-boeing-model-737-300--400--500--600--700-and--800-series-airplanes-equipped",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "1999-22-16",
+    "why": "737 series applicability; line 2500 not ruled out.",
+    "quote": "Model 737 series airplanes, as listed in Boeing Service Bulletin 737-52-1128",
+    "date": "1999-11-02",
+    "title": "Requires a one-time detailed visual inspection of the upper decompression panel on the flight deck door to verify that a minimum overlap dimension exists",
+    "url": "https://www.federalregister.gov/documents/1999/11/02/99-28246/airworthiness-directives-boeing-model-737-series-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "1999-26-21",
+    "why": "737-600/-700/-800 applicability; line 2500 not excluded.",
+    "quote": "Model 737-300, -400, and -500 series airplanes, as listed in Boeing Alert Service Bulletin 737-29A1076",
+    "date": "2000-01-14",
+    "title": "Boeing Model 737-300, -400, -500, -600, -700, and -800 Series Airplanes",
+    "url": "https://www.federalregister.gov/documents/2000/01/14/00-876/airworthiness-directives-boeing-model-737-300--400--500--600--700-and--800-series-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2000-07-09",
+    "why": "737-600/-700/-800 line numbers 1 through 477 include line 2500? No, line 2500 is outside 1-477, so excluded.",
+    "quote": "",
+    "date": "2000-04-10",
+    "title": "Requires a one-time inspection to detect loose nuts installed on the bolts at each end of the input rods connected to each elevator power control unit (PCU)",
+    "url": "https://www.federalregister.gov/documents/2000/04/10/00-8392/airworthiness-directives-boeing-model-737-600--700-and-800-series-airplanes",
+    "quote_ok": false,
+    "flags": []
+   },
+   {
+    "ad": "2000-14-02",
+    "why": "737-600/-700/-800 applicability; line 2500 not ruled out.",
+    "quote": "Model 737-600, -700, and -800 series airplanes, as listed in Boeing Alert Service Bulletin 737-23A1170",
+    "date": "2000-07-13",
+    "title": "Requires installation of placards on the P3-1 panel",
+    "url": "https://www.federalregister.gov/documents/2000/07/13/00-17301/airworthiness-directives-boeing-model-737-600--700-and--800-series-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2000-15-16",
+    "why": "737 line numbers 1 through 2984 include line 2500.",
+    "quote": "Model 737 series airplanes, line numbers 1 through 2984 inclusive",
+    "date": "2000-08-08",
+    "title": "Requires a one-time general visual inspection to determine the vendor and manufacturing date of all oxygen masks in the passenger cabin",
+    "url": "https://www.federalregister.gov/documents/2000/08/08/00-19815/airworthiness-directives-boeing-model-737-757-767-and-777-series-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2000-22-02",
+    "why": "All Model 737 series applicability.",
+    "quote": "All Model 737 series airplanes, certificated in any category.",
+    "date": "2000-10-26",
+    "title": "Requires revising the FAA-approved Airplane Flight Manual (AFM)",
+    "url": "https://www.federalregister.gov/documents/2000/10/26/00-27508/airworthiness-directives-boeing-model-737-series-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2001-08-09",
+    "why": "737-600/-700/-800/-700C applicability; supersedes AD 2001-04-08.",
+    "quote": "Model 737-600, -700, -800, and -700C series airplanes",
+    "date": "2001-04-20",
+    "title": "Requires initial and repetitive inspections of the elevator tab assembly to detect any damage or discrepancy",
+    "url": "https://www.federalregister.gov/documents/2001/04/20/01-9764/airworthiness-directives-boeing-model-737-600--700--800-and--700c-series-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2001-10-14",
+    "why": "737 included; chemical oxygen generator configuration conditional.",
+    "quote": "Model 737, 747, 757, 767, and 777 series airplanes equipped with chemical oxygen generators",
+    "date": "2001-05-24",
+    "title": "Boeing Model 737, 747, 757, 767, and 777 Series Airplanes",
+    "url": "https://www.federalregister.gov/documents/2001/05/24/01-12987/airworthiness-directives-boeing-model-737-747-757-767-and-777-series-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2001-11-07",
+    "why": "737-600/-700/-800 applicability via service bulletins.",
+    "quote": "Model 737-600, -700, and -800 series airplanes",
+    "date": "2001-06-11",
+    "title": "Requires repetitive operational checks of certain motor- operated hydraulic shutoff valves to detect malfunctioning",
+    "url": "https://www.federalregister.gov/documents/2001/06/11/01-14000/airworthiness-directives-boeing-model-737-757-and-767-series-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2001-11-11",
+    "why": "737 included; passenger seat configuration conditional.",
+    "quote": "Model 737, 747, and 777 series airplanes",
+    "date": "2001-06-11",
+    "title": "Requires replacement of the seat track fittings on all passenger seats with new, improved fittings",
+    "url": "https://www.federalregister.gov/documents/2001/06/11/01-13998/airworthiness-directives-boeing-model-737-747-and-777-series-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2001-12-51",
+    "why": "All Model 737-800 series applicability.",
+    "quote": "All Model 737-800 series airplanes, certificated in any category.",
+    "date": "2001-06-27",
+    "title": "Requires revising the Airplane Flight Manual (AFM) to prohibit operating the airplane at speeds in excess of 300 knots indicated airspeed (KIAS) with speedbrakes extended",
+    "url": "https://www.federalregister.gov/documents/2001/06/27/01-16051/airworthiness-directives-boeing-model-737-800-series-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2001-13-07",
+    "why": "737-600/-700/-800 included in table.",
+    "quote": "737-600, 737-700, 737-800",
+    "date": "2001-06-27",
+    "title": "Requires a test of the two electrical circuits that close the fuel shutoff valve on the wing spar",
+    "url": "https://www.federalregister.gov/documents/2001/06/27/01-15934/airworthiness-directives-boeing-model-737-300-737-400-737-500-737-600-737-700-737-800-757-200",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2001-14-05",
+    "why": "All Model 737-600/-700/-700C/-800 applicability.",
+    "quote": "All Model 737-600, -700, -700C, and -800 series airplanes",
+    "date": "2001-07-11",
+    "title": "Boeing Model 737-600, -700, -700C, and -800 Series Airplanes",
+    "url": "https://www.federalregister.gov/documents/2001/07/11/01-17121/airworthiness-directives-boeing-model-737-600--700--700c-and--800-series-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2001-22-11",
+    "why": "737-600/-700/-800 PDP applicability; supersedes AD 99-08-03.",
+    "quote": "Model 737-600, -700, and -800 series airplanes",
+    "date": "2001-11-01",
+    "title": "Requires an inspection of the power distribution panels (PDP) to verify proper installation of the power feeder terminals and associated hardware",
+    "url": "https://www.federalregister.gov/documents/2001/11/01/01-27187/airworthiness-directives-boeing-model-737-600--700-and--800-series-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2002-08-20",
+    "why": "All Model 737-600/-700/-700C/-800 applicability.",
+    "quote": "All Model 737-600, -700, -700C, and -800 series airplanes",
+    "date": "2002-04-26",
+    "title": "Requires inspecting the airplane following any suspected limit cycle oscillation (LCO) of the elevator tab",
+    "url": "https://www.federalregister.gov/documents/2002/04/26/02-10244/airworthiness-directives-boeing-model-737-600--700--700c-and--800-series-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2002-08-52",
+    "why": "737-600/-700/-700C applicability; -800 not excluded? Actually applicability is -600/-700/-700C, so exclude.",
+    "quote": "",
+    "date": "2002-04-26",
+    "title": "Requires revising the Airplane Flight Manual (AFM) to prohibit operating the airplane at speeds in excess of 300 knots indicated airspeed (KIAS) with speedbrakes extended",
+    "url": "https://www.federalregister.gov/documents/2002/04/26/02-10249/airworthiness-directives-boeing-model-737-600-700-and-700c-series-airplanes",
+    "quote_ok": false,
+    "flags": []
+   },
+   {
+    "ad": "2002-14-20",
+    "why": "737-600/-700/-800/-900 included.",
+    "quote": "Model 737-600, -700, -800, and -900 series airplanes",
+    "date": "2002-07-16",
+    "title": "Boeing Model 737-600, -700, -800, and -900 Series Airplanes",
+    "url": "https://www.federalregister.gov/documents/2002/07/16/02-17548/airworthiness-directives-boeing-model-737-600--700--800-and--900-series-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2002-14-21",
+    "why": "737-600/-700/-800 Group I/II applicability.",
+    "quote": "Model 737-600, -700, and -800 series airplanes",
+    "date": "2002-07-17",
+    "title": "Requires repetitive inspections to detect discrepancies of the quick-disconnect coupling on the fuel hose located at the fan case firewall",
+    "url": "https://www.federalregister.gov/documents/2002/07/17/02-17550/airworthiness-directives-boeing-model-737-600--700-and--800-series-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2002-19-52",
+    "why": "737-600/-700/-700C/-800/-900 included; fuel pump AFM.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes",
+    "date": "2002-09-30",
+    "title": "Requires revision of the FAA-approved airplane flight manual (AFM) to advise the flight crew of certain operating restrictions for maintaining minimum fuel levels",
+    "url": "https://www.federalregister.gov/documents/2002/09/30/02-24810/airworthiness-directives-boeing-model-737-600--700--700c--800-and--900-series-airplanes-model-747",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2002-24-51",
+    "why": "737-600/-700/-700C/-800/-900 included; fuel pump AFM.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes",
+    "date": "2003-01-02",
+    "title": "Boeing Model 737-600, -700, -700C, -800, and -900 Series Airplanes; Model 747 Series Airplanes; and Model 757 Series Airplanes",
+    "url": "https://www.federalregister.gov/documents/2003/01/02/02-32883/airworthiness-directives-boeing-model-737-600--700--700c--800-and--900-series-airplanes-model-747",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2002-26-18",
+    "why": "737-600/-700/-700C/-800/-900 included.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes",
+    "date": "2003-01-06",
+    "title": "Requires replacement of the existing fueling float switch and conduit assemblies in the main and center fuel tanks with new, improved assemblies",
+    "url": "https://www.federalregister.gov/documents/2003/01/06/03-17/airworthiness-directives-boeing-model-737-600--700--700c--800-and--900-series-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2003-03-22",
+    "why": "737-600/-700/-700C/-800/-900 line numbers 1 through 1174 include line 2500? No, 2500 > 1174, so exclude.",
+    "quote": "",
+    "date": "2003-02-05",
+    "title": "Requires modifying the elevator and elevator tab assembly",
+    "url": "https://www.federalregister.gov/documents/2003/02/05/03-2496/airworthiness-directives-boeing-model-737-600--700--700c--800-and--900-series-airplanes",
+    "quote_ok": false,
+    "flags": []
+   },
+   {
+    "ad": "2003-14-08",
+    "why": "737-600/-700/-700C/-800/-900 included; AFM oxygen.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, 757, and 767 series airplanes",
+    "date": "2003-07-14",
+    "title": "Requires revising the Airplane Flight Manual (AFM) to advise the flightcrew to don oxygen masks as a first and immediate step when a cabin altitude warning occurs",
+    "url": "https://www.federalregister.gov/documents/2003/07/14/03-17675/airworthiness-directives-boeing-model-737-600-737-700-737-700c-737-800-737-900-757-and-767-series",
+    "quote_ok": false,
+    "flags": []
+   },
+   {
+    "ad": "2003-20-13",
+    "why": "737-400/-500/-600/-700/-800 included; wiper motors.",
+    "quote": "737-400 and -500 series airplanes, as listed in Boeing Alert Service Bulletin 737-30A1052",
+    "date": "2003-10-09",
+    "title": "Requires either modification of the wiring to the windshield wiper motors in the flight compartment or replacement of those windshield wiper motor/converters with new motor/converters",
+    "url": "https://www.federalregister.gov/documents/2003/10/09/03-25491/airworthiness-directives-boeing-model-737-400--500--600--700-and--800-series-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2003-26-12",
+    "why": "737-600/-700/-800 included; VDU connectors.",
+    "quote": "Model 737-600, -700, and -800 series airplanes",
+    "date": "2004-01-07",
+    "title": "Requires replacing existing video distribution unit (VDU) connectors with new, improved connectors or new wire assemblies (jumpers), and performing related actions, as applicable",
+    "url": "https://www.federalregister.gov/documents/2004/01/07/04-33/airworthiness-directives-boeing-model-737-600-737-700-737-800-757-200-and-757-300-series-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2004-05-19",
+    "why": "737-600/-700/-800/-900 included; horizontal stabilizer attach pins.",
+    "quote": "Model 737-600, -700, -800, and -900 series airplanes",
+    "date": "2004-03-09",
+    "title": "Requires an inspection of the rear spar attach pins and front spar attach bolts that attach the horizontal stabilizers to the horizontal stabilizer center section for damage",
+    "url": "https://www.federalregister.gov/documents/2004/03/09/04-4898/airworthiness-directives-boeing-model-737-600--700--700c--800-and--900-series-airplanes",
+    "quote_ok": false,
+    "flags": []
+   },
+   {
+    "ad": "2004-07-10",
+    "why": "737-600/-700/-700C/-800/-900 included; proximty switch electronics unit.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes",
+    "date": "2004-04-06",
+    "title": "Requires replacement of the proximity switch electronics unit with a new, improved unit",
+    "url": "https://www.federalregister.gov/documents/2004/04/06/04-7127/airworthiness-directives-boeing-model-737-600--700--700c--800-and--900-series-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2004-10-10",
+    "why": "737-600/-700/-700C/-800/-900 included; APU SCU.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes",
+    "date": "2004-05-20",
+    "title": "Requires replacement of the SCU of the auxiliary power unit (APU) located in the electrical and electronics (E/E) compartment with a new or modified SCU",
+    "url": "https://www.federalregister.gov/documents/2004/05/20/04-11287/airworthiness-directives-boeing-model-737-600--700--700c--800-and--900-series-airplanes-equipped",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2004-11-11",
+    "why": "737-600/-700/-700C/-800/-900 included; fuel boost pump wire bundles.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes",
+    "date": "2004-06-08",
+    "title": "Requires a general visual inspection of the wire bundles to determine if the wire bundles are clamped, and/or if they are damaged",
+    "url": "https://www.federalregister.gov/documents/2004/06/08/04-12571/airworthiness-directives-boeing-model-737-600-737-700-737-700c-737-800-and-737-900-series-airplanes",
+    "quote_ok": false,
+    "flags": []
+   },
+   {
+    "ad": "2004-18-02",
+    "why": "737-600/-700/-700C/-800/-900 included; fire extinguisher bottle grounding.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes",
+    "date": "2004-09-02",
+    "title": "Boeing Model 737-600, 737-700, 737-700C, 737-800, and 737-900 Series Airplanes",
+    "url": "https://www.federalregister.gov/documents/2004/09/02/04-19855/airworthiness-directives-boeing-model-737-600-737-700-737-700c-737-800-and-737-900-series-airplanes",
+    "quote_ok": false,
+    "flags": []
+   },
+   {
+    "ad": "2004-22-27",
+    "why": "737-600/-700/-700C/-800/-900 line numbers 1 through 946 include line 2500? No, 2500 > 946, so exclude.",
+    "quote": "",
+    "date": "2004-11-09",
+    "title": "Requires a general visual inspection for sealant at the interface between the diagonal brace fitting and the aft bulkhead and at the four bolts common to the interface",
+    "url": "https://www.federalregister.gov/documents/2004/11/09/04-24626/airworthiness-directives-boeing-model-737-600--700--700c--800-and--900-series-airplanes",
+    "quote_ok": false,
+    "flags": []
+   },
+   {
+    "ad": "2004-24-07",
+    "why": "737-600/-700/-700C/-800/-900 included; FQIS bracket.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes",
+    "date": "2004-11-29",
+    "title": "Requires removal or opening of access panels or doors",
+    "url": "https://www.federalregister.gov/documents/2004/11/29/04-26190/airworthiness-directives-boeing-model-737-600--700--700c--800-and--900-series-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2005-08-10",
+    "why": "737-600/-700/-800 included; strut sealant.",
+    "quote": "Model 737-600, -700, and -800 series airplanes",
+    "date": "2005-04-19",
+    "title": "Requires doing a general visual inspection for sealant at the interface of the upper spar fittings, strut side skins, and the fittings of the thrust reverser strut fairing on the engine struts",
+    "url": "https://www.federalregister.gov/documents/2005/04/19/05-7685/airworthiness-directives-boeing-model-737-600--700-and--800-series-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2005-18-23",
+    "why": "737-600/-700/-700C/-800/-900 included; supersedes AD 2002-16-03.",
+    "quote": "All Model 737-600, -700, -700C, -800, and -900 series airplanes",
+    "date": "2005-09-14",
+    "title": "Boeing Model 737-600, -700, -700C, -800, and -900 Series Airplanes",
+    "url": "https://www.federalregister.gov/documents/2005/09/14/05-17984/airworthiness-directives-boeing-model-737-600--700--700c--800-and--900-series-airplanes",
+    "quote_ok": false,
+    "flags": []
+   },
+   {
+    "ad": "2005-19-19",
+    "why": "737-300 through -900 included; FMC software.",
+    "quote": "Model 737-300, -400, -500, -600, -700, -700C, -800 and -900 series airplanes",
+    "date": "2005-09-21",
+    "title": "Requires installing an updated version of the operational program software (OPS) and certain other software in the flight management computers (FMCs)",
+    "url": "https://www.federalregister.gov/documents/2005/09/21/05-18523/airworthiness-directives-boeing-model-737-300--400--500--600--700--700c--800-and--900-series",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2005-21-06",
+    "why": "737-600/-700/-700C/-800/-900 included; aft pressure bulkhead.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes",
+    "date": "2005-10-21",
+    "title": "Requires repetitive inspections of the aft pressure bulkhead web for fatigue cracks, crack indications, discrepant holes, and corrosion",
+    "url": "https://www.federalregister.gov/documents/2005/10/21/05-20966/airworthiness-directives-boeing-model-737-600--700--700c--800-and--900-series-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2005-23-16",
+    "why": "737-600/-700/-700C/-800/-900 included; center tank wiring.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes",
+    "date": "2005-11-16",
+    "title": "Requires modification of certain wire bundles located above the center fuel tank",
+    "url": "https://www.federalregister.gov/documents/2005/11/16/05-22593/airworthiness-directives-boeing-model-737-600--700--700c--800-and--900-series-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2005-26-03",
+    "why": "All Model 737 series applicability; elevator torque tube.",
+    "quote": "All Model 737 series airplanes",
+    "date": "2005-12-16",
+    "title": "Requires modifying the elevator input torque tube assembly",
+    "url": "https://www.federalregister.gov/documents/2005/12/16/05-24151/airworthiness-directives-boeing-model-737-airplanes",
+    "quote_ok": false,
+    "flags": []
+   },
+   {
+    "ad": "2006-07-04",
+    "why": "737-600/-700/-700C/-800/-900 included; strut aft fairing drains.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes",
+    "date": "2006-03-30",
+    "title": "Requires repetitive general visual inspections for dirt, debris, and drain blockage and cleaning of the aft fairing cavities of the engine struts",
+    "url": "https://www.federalregister.gov/documents/2006/03/30/06-2958/airworthiness-directives-boeing-model-737-600--700--700c--800-and--900-series-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2006-12-06",
+    "why": "737-700/-800 included among galley models; conditional on installed galleys.",
+    "quote": "Model 737-300, -400, -500, -700, and -800 series airplanes",
+    "date": "2006-06-07",
+    "title": "Boeing Model 737-300, -400, -500, -700, and -800 Series Airplanes; Model 747-400 and -400F Series Airplanes; Model 757-200 Series Airplanes; Model 767-300 Series Airplanes; and Model 777-300 Series Airplanes Equipped With Certain Driessen or Showa Galleys or Driessen Closets",
+    "url": "https://www.federalregister.gov/documents/2006/06/07/06-5120/airworthiness-directives-boeing-model-737-300--400--500--700-and--800-series-airplanes-model-747-400",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2006-12-11",
+    "why": "737-600/-700/-700C/-800/-900 included; fuel shutoff valve wires.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes",
+    "date": "2006-06-12",
+    "title": "Requires replacing the fuel shutoff valve wires and conduit assemblies in the left and right engine strut aft fairing areas",
+    "url": "https://www.federalregister.gov/documents/2006/06/12/06-5205/airworthiness-directives-boeing-model-737-600--700--700c--800-and--900-series-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2006-13-13",
+    "why": "All Model 737 series applicability; cabin altitude procedures.",
+    "quote": "All Model 737-100, -200, -200C, -300, -400, -500, -600, -700, -700C, -800 and -900 series airplanes",
+    "date": "2006-06-22",
+    "title": "Boeing Model 737 Airplanes",
+    "url": "https://www.federalregister.gov/documents/2006/06/22/06-5585/airworthiness-directives-boeing-model-737-airplanes",
+    "quote_ok": false,
+    "flags": []
+   },
+   {
+    "ad": "2006-15-18",
+    "why": "737-300 through -900 included; master dim/test wiring.",
+    "quote": "Model 737-300, -400, -500, -600, -700, -700C, -800, and -900 series airplanes",
+    "date": "2006-07-31",
+    "title": "Requires modifying the wiring for the master dim and test system",
+    "url": "https://www.federalregister.gov/documents/2006/07/31/E6-12099/airworthiness-directives-boeing-model-737-300--400--500--600--700--700c--800-and--900-series",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2006-16-11",
+    "why": "737-700/-800 included; backup intercostals.",
+    "quote": "Model 737-700 and 737-800 series airplanes",
+    "date": "2006-08-09",
+    "title": "Requires performing a one-time high frequency eddy current inspection for cracking of the backup intercostals located above the cutout for the forward airstair door",
+    "url": "https://www.federalregister.gov/documents/2006/08/09/E6-12825/airworthiness-directives-boeing-model-737-700-and-737-800-series-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2006-21-01",
+    "why": "All Model 737 series applicability; aileron balance tab freeplay.",
+    "quote": "All Model 737-100, -200, -200C, -300, -400, -500, -600, -700, -700C, -800, and -900 series airplanes",
+    "date": "2006-10-10",
+    "title": "Requires repetitive measurement of the freeplay of both aileron balance tabs",
+    "url": "https://www.federalregister.gov/documents/2006/10/10/E6-16553/airworthiness-directives-boeing-model-737-airplanes",
+    "quote_ok": false,
+    "flags": []
+   },
+   {
+    "ad": "2007-02-14",
+    "why": "737-600/-700/-700C/-800/-900 included; fuel feed bonding.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes",
+    "date": "2007-01-25",
+    "title": "Boeing Model 737-600, -700, -700C, -800, and -900 Series Airplanes",
+    "url": "https://www.federalregister.gov/documents/2007/01/25/E7-898/airworthiness-directives-boeing-model-737-600--700--700c--800-and--900-series-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2007-03-07",
+    "why": "All Model 737 series applicability; rudder control system.",
+    "quote": "All Model 737-100, -200, -200C, -300, -400, -500, -600, -700, -700C, -800 and -900 series airplanes",
+    "date": "2007-02-01",
+    "title": "Requires installation of a new rudder control system and changes to the adjacent systems to accommodate that new rudder control system",
+    "url": "https://www.federalregister.gov/documents/2007/02/01/E7-1496/airworthiness-directives-boeing-model-737-airplanes",
+    "quote_ok": false,
+    "flags": []
+   },
+   {
+    "ad": "2007-06-09",
+    "why": "737-600/-700/-700C/-800 included; splice fitting.",
+    "quote": "Model 737-600, -700, -700C, and -800 series airplanes",
+    "date": "2007-03-15",
+    "title": "Boeing Model 737-600, -700, -700C, and -800 Series Airplanes",
+    "url": "https://www.federalregister.gov/documents/2007/03/15/E7-4540/airworthiness-directives-boeing-model-737-600--700--700c-and--800-series-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2007-07-02",
+    "why": "737-300 through -900 included; oxygen generator activation.",
+    "quote": "Model 737-300, -400, -500, -600, -700, -800 and -900 series airplanes",
+    "date": "2007-03-28",
+    "title": "Requires modifying the activation mechanism in the chemical oxygen generator of each passenger service unit (PSU)",
+    "url": "https://www.federalregister.gov/documents/2007/03/28/E7-5556/airworthiness-directives-boeing-model-737-300--400--500--600--700--800-and--900-series-airplanes-and",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2007-10-12",
+    "why": "737-800 included in flight deck door applicability; supersedes AD 2005-12-05.",
+    "quote": "737-200, -300, -400, -500, -600, -700, -800, and -900 series airplanes",
+    "date": "2007-05-23",
+    "title": "Requires modification of the reinforced flight deck door and other actions related to the reinforced flight deck door",
+    "url": "https://www.federalregister.gov/documents/2007/05/23/E7-9842/airworthiness-directives-boeing-model-737-200--300--400--500--600--700--800-and--900-series",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2007-15-04",
+    "why": "737-800 series applicability; specific serials not ruled out by details.",
+    "quote": "Model 737-800 series airplanes, certificated in any category",
+    "date": "2007-07-24",
+    "title": "Requires inspecting flight spoilers to determine spoiler position after every landing and after any rejected takeoff maneuver",
+    "url": "https://www.federalregister.gov/documents/2007/07/24/E7-13979/airworthiness-directives-boeing-model-737-800-series-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2007-23-10",
+    "why": "737-600/-700/-700C/-800/-900 included; MLG wheel well sealant.",
+    "quote": "Model 737-600, -700, -700C, -800 and -900 series airplanes",
+    "date": "2007-11-15",
+    "title": "Requires an inspection of the fillet sealant at the inboard and outboard sides of the receptacles in the wheel wells of the main landing gear, and related investigative/corrective actions if necessary",
+    "url": "https://www.federalregister.gov/documents/2007/11/15/E7-22000/airworthiness-directives-boeing-model-737-600--700--700c--800-and--900-series-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2007-25-03",
+    "why": "737-600/-700/-700C/-800/-900 included; aft pressure bulkhead.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes",
+    "date": "2007-12-10",
+    "title": "Requires accomplishing the applicable inspection at the later of those compliance times",
+    "url": "https://www.federalregister.gov/documents/2007/12/10/E7-23458/airworthiness-directives-boeing-model-737-600--700--700c--800-and--900-series-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2008-05-05",
+    "why": "737-600/-700/-700C/-800/-900 included; section 48 sealant.",
+    "quote": "Model 737-600, 737-700, 737-700C, 737-800, and 737-900 series airplanes",
+    "date": "2008-03-04",
+    "title": "Requires an inspection of the vertical fin lugs, skin, and skin edges for discrepancies",
+    "url": "https://www.federalregister.gov/documents/2008/03/04/E8-3821/airworthiness-directives-boeing-model-737-600-737-700-737-700c-737-800-and-737-900-series-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2008-06-03",
+    "why": "737-600/-700/-700C/-800/-900 included; fuel tank AWLs.",
+    "quote": "Model 737-600, -700, -700C, -800 and -900 series airplanes",
+    "date": "2008-03-12",
+    "title": "Requires inspecting to determine if certain motor-operated shutoff valve actuators for the fuel tanks are installed, and related investigative and corrective actions if necessary",
+    "url": "https://www.federalregister.gov/documents/2008/03/12/E8-4486/airworthiness-directives-boeing-model-737-600--700--700c--800-and--900-series-airplanes-and-model",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2008-08-22",
+    "why": "737-600/-700/-700C/-800/-900 included; gray water drain mast.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes",
+    "date": "2008-04-21",
+    "title": "Requires a one-time inspection to determine the material of the forward and aft gray water drain masts",
+    "url": "https://www.federalregister.gov/documents/2008/04/21/E8-8254/airworthiness-directives-boeing-model-737-600--700--700c--800-and--900-series-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2008-09-14",
+    "why": "737-600/-700/-700C/-800/-900 included; fuel boost pump ground blocks.",
+    "quote": "Model 737-600, -700, -700C, -800 and -900 series airplanes",
+    "date": "2008-05-02",
+    "title": "Boeing Model 737-600, -700, -700C, -800 and -900 Series Airplanes",
+    "url": "https://www.federalregister.gov/documents/2008/05/02/E8-9310/airworthiness-directives-boeing-model-737-600--700--700c--800-and--900-series-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2008-10-10R1",
+    "why": "737-600/-700/-700C/-800/-900 included; fuel tank AWLs.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes",
+    "date": "2010-01-12",
+    "title": "Requires an initial inspection to phase in certain repetitive AWL inspections",
+    "url": "https://www.federalregister.gov/documents/2010/01/12/E9-31031/airworthiness-directives-the-boeing-company-model-737-600--700--700c--800-and--900-series-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2008-11-08",
+    "why": "737-600/-700/-700C/-800/-900/-900ER included; flight deck windows.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes",
+    "date": "2008-05-29",
+    "title": "Requires repetitive inspections for any cracking of or damage to the left side and right side flight deck No",
+    "url": "https://www.federalregister.gov/documents/2008/05/29/E8-11336/airworthiness-directives-boeing-model-737-600--700--700c--800--900-and--900er-series-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2008-16-13",
+    "why": "737-600 through -900ER line numbers 1 through 2196 include line 2500? No, 2500 > 2196, so exclude.",
+    "quote": "",
+    "date": "2008-08-05",
+    "title": "Requires replacing the pushrods for the left and right elevator tab control mechanisms with new, improved pushrods",
+    "url": "https://www.federalregister.gov/documents/2008/08/05/E8-17748/airworthiness-directives-boeing-model-737-600--700--700c--800--900-and--900er-series-airplanes",
+    "quote_ok": false,
+    "flags": []
+   },
+   {
+    "ad": "2008-17-15",
+    "why": "737-600/-700/-700C/-800/-900 included; fuel densitometer HSP.",
+    "quote": "Model 737-600, -700, -800, and -900 series airplanes",
+    "date": "2008-08-28",
+    "title": "Requires installing hot short protector (HSP) support brackets and equipment for the fuel quantity indicating system (FQIS) fuel densitometer and other specified actions as applicable",
+    "url": "https://www.federalregister.gov/documents/2008/08/28/E8-19367/airworthiness-directives-boeing-model-737-600--700--800-and--900-series-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2008-21-02",
+    "why": "737-600/-700/-700C/-800/-900 included; strut heat insulation.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes",
+    "date": "2008-10-09",
+    "title": "Requires repetitive inspections to detect damage of the aft strut insulation blanket, and eventual replacement of the insulation blankets with new, improved blankets",
+    "url": "https://www.federalregister.gov/documents/2008/10/09/E8-23573/airworthiness-directives-boeing-model-737-600--700--700c--800-and--900-series-airplanes-equipped",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2008-22-01",
+    "why": "737-800 included when equipped with listed auxiliary tank STCs; configuration not ruled out.",
+    "quote": "Boeing Model 737-800 series airplanes",
+    "date": "2008-10-22",
+    "title": "Requires deactivation of PATS Aircraft, LLC, auxiliary fuel tanks",
+    "url": "https://www.federalregister.gov/documents/2008/10/22/E8-25055/airworthiness-directives-various-transport-category-airplanes-equipped-with-auxiliary-fuel-tanks",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2008-23-07",
+    "why": "All Model 737 series applicability; cabin altitude takeoff briefing.",
+    "quote": "All Boeing Model 737-100, -200, -200C, -300, -400, -500, -600, -700, -700C, -800, -900, and -900ER series airplanes",
+    "date": "2008-11-10",
+    "title": "Requires immediate action, beginning with the immediate donning of oxygen masks",
+    "url": "https://www.federalregister.gov/documents/2008/11/10/E8-26373/airworthiness-directives-boeing-model-737-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2008-24-05",
+    "why": "737-400/-500/-600/-700/-700C/-800/-900 included; windshield wiper motors.",
+    "quote": "Model 737-400, -500, -600, -700, -700C, -800, and -900 series airplanes",
+    "date": "2008-11-25",
+    "title": "Requires an inspection to determine the part and serial numbers of the windshield wiper motors for the pilot's and first officer's windshields, and doing applicable corrective actions",
+    "url": "https://www.federalregister.gov/documents/2008/11/25/E8-27527/airworthiness-directives-boeing-model-737-400--500--600--700--700c--800-and--900-series-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2008-24-08",
+    "why": "737-600/-700/-700C/-800/-900 included; escape slides.",
+    "quote": "Model 737-600, -700, -700C, -800 and -900 series airplanes",
+    "date": "2008-11-28",
+    "title": "Requires concurrent modification of the escape slide latch assemblies",
+    "url": "https://www.federalregister.gov/documents/2008/11/28/E8-27926/airworthiness-directives-boeing-model-737-600--700--700c--800-and--900-series-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2009-12-06",
+    "why": "737-300 through -900 included; IFE power switch.",
+    "quote": "Model 737-300, -400, -500, -600, -700, -700C, -800, and -900 series airplanes",
+    "date": "2009-06-11",
+    "title": "Boeing Model 737-300, -400, -500, -600, -700, -700C, -800, and -900 Series Airplanes",
+    "url": "https://www.federalregister.gov/documents/2009/06/11/E9-13305/airworthiness-directives-boeing-model-737-300--400--500--600--700--700c--800-and--900-series",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2009-16-07",
+    "why": "737-600/-700/-700C/-800/-900 included; P5 panel.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes",
+    "date": "2009-08-18",
+    "title": "Requires replacing brackets that hold the P5 panel to the airplane structure, the standby compass bracket assembly, the generator drive and standby power module, and the air conditioning module, as applicable",
+    "url": "https://www.federalregister.gov/documents/2009/08/18/E9-19180/airworthiness-directives-boeing-model-737-600--700--700c--800-and--900-series-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2009-19-02",
+    "why": "737-600/-700/-700C/-800/-900/-900ER included; rudder feel unit.",
+    "quote": "All Boeing Model 737-600, -700, -700C, -800, -900 and -900ER series airplanes",
+    "date": "2009-09-09",
+    "title": "Requires repetitive testing of the rudder pedal forces or repetitive detailed inspections of the inner spring of the rudder feel and centering unit",
+    "url": "https://www.federalregister.gov/documents/2009/09/09/E9-21412/airworthiness-directives-boeing-model-737-600--700--700c--800--900-and--900er-series-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2009-26-03",
+    "why": "737-300 through -900 included; static inverter.",
+    "quote": "Model 737-300, -400, -500, -600, -700, -700C, -800, and -900",
+    "date": "2009-12-28",
+    "title": "Requires modifying the static inverter by replacing resistor R170 with a new resistor and relocating the new resistor",
+    "url": "https://www.federalregister.gov/documents/2009/12/28/E9-29963/airworthiness-directives-boeing-model-737-300--400--500--600--700--700c--800-and--900-and-747-400",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2009-26-04",
+    "why": "737-600/-700/-700C/-800/-900 included; MLG trunnion pins.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes",
+    "date": "2009-12-28",
+    "title": "Requires repetitive lubrication of the left and right main landing gear (MLG) forward trunnion pins",
+    "url": "https://www.federalregister.gov/documents/2009/12/28/E9-29964/airworthiness-directives-boeing-model-737-600--700--700c--800-and--900-series-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2010-01-08",
+    "why": "737-600/-700/-800 included; wing center section drill starts.",
+    "quote": "Model 737-600, -700, and -800 series airplanes",
+    "date": "2010-01-12",
+    "title": "The Boeing Company Model 737-600, -700, and -800 Series Airplanes",
+    "url": "https://www.federalregister.gov/documents/2010/01/12/E9-31286/airworthiness-directives-the-boeing-company-model-737-600--700-and--800-series-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2010-02-04",
+    "why": "737-600 through -900ER included; fuel shutoff valves.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes",
+    "date": "2010-01-14",
+    "title": "Requires replacing the engine fuel shutoff valves for the left and right main tanks",
+    "url": "https://www.federalregister.gov/documents/2010/01/14/2010-398/airworthiness-directives-the-boeing-company-model-737-600--700--700c--800--900-and--900er-series",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2010-16-06",
+    "why": "737-600/-700/-800 included; crew oxygen hoses.",
+    "quote": "Model 737-300, -400, -500, -600, -700, and -800 series airplanes",
+    "date": "2010-08-05",
+    "title": "The Boeing Company Model 737-300, -400, -500, -600, -700, and -800 Series Airplanes",
+    "url": "https://www.federalregister.gov/documents/2010/08/05/2010-18624/airworthiness-directives-the-boeing-company-model-737-300--400--500--600--700-and--800-series",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2010-24-11",
+    "why": "737-600/-700/-700C/-800/-900 included; fuel tank fastener sealing.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes",
+    "date": "2010-12-01",
+    "title": "The Boeing Company Model 737-600, -700, -700C, -800, and -900 Series Airplanes",
+    "url": "https://www.federalregister.gov/documents/2010/12/01/2010-29792/airworthiness-directives-the-boeing-company-model-737-600--700--700c--800-and--900-series-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2010-26-06",
+    "why": "737-600/-700/-700C/-800/-900 included; fuselage skin scribe lines.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes",
+    "date": "2010-12-28",
+    "title": "Requires inspections for scribe lines in the fuselage skin at lap joints, the splice strap at certain butt joints, the skin or doubler at certain approved repair doublers, and the skin at decal locations",
+    "url": "https://www.federalregister.gov/documents/2010/12/28/2010-31899/airworthiness-directives-the-boeing-company-model-737-600--700--700c--800-and--900-series-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2011-06-05",
+    "why": "737-600 through -900ER included; supersedes AD 2007-18-52.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes",
+    "date": "2011-03-22",
+    "title": "Requires repetitive detailed inspections of the slat track downstop assemblies to verify that proper hardware is installed, one-time torquing of the nut and bolt",
+    "url": "https://www.federalregister.gov/documents/2011/03/22/2011-5301/airworthiness-directives-the-boeing-company-model-737-600--700--700c--800--900-and--900er-series",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2011-12-13",
+    "why": "737-600 through -900ER included; stabilizer takeoff warning switches.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes",
+    "date": "2011-06-17",
+    "title": "Requires repetitive testing of the stabilizer takeoff warning switches",
+    "url": "https://www.federalregister.gov/documents/2011/06/17/2011-14344/airworthiness-directives-the-boeing-company-model-737-600--700--700c--800--900-and--900er-series",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2011-14-08",
+    "why": "Oxygen mask assemblies on aircraft other than those in listed ADs; 737-800 not ruled out.",
+    "quote": "installed on any aircraft except for those Boeing airplanes specified in the ADs",
+    "date": "2011-07-15",
+    "title": "Requires replacement, no further action is required by this AD",
+    "url": "https://www.federalregister.gov/documents/2011/07/15/2011-17205/airworthiness-directives-be-aerospace-continuous-flow-passenger-oxygen-mask-assembly-part-numbers",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2011-18-03",
+    "why": "737-600/-700/-700C/-800/-900 included; center tank pumps.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes",
+    "date": "2011-08-26",
+    "title": "Requires installation of an automatic shutoff system for the center tank fuel boost pumps, and installation of a placard in the airplane flight deck if necessary",
+    "url": "https://www.federalregister.gov/documents/2011/08/26/2011-21617/airworthiness-directives-the-boeing-company-model-737-600--700--700c--800-and--900-series-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2011-18-10",
+    "why": "737-600 through -900ER included; supersedes AD 2003-03-01.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes",
+    "date": "2011-10-03",
+    "title": "Requires reviewing the airplane maintenance records to determine whether an engine has been removed from the airplane since the airplane was manufactured",
+    "url": "https://www.federalregister.gov/documents/2011/10/03/2011-24681/airworthiness-directives-the-boeing-company-model-737-600--700--700c--800--900-and--900er-series",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2011-20-07",
+    "why": "737-600 through -900ER included; supersedes AD 2010-17-05.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes",
+    "date": "2011-09-30",
+    "title": "Requires the actions of the existing AD and also specifies which relays may be replaced by GFIs or UFIs",
+    "url": "https://www.federalregister.gov/documents/2011/09/30/2011-24746/airworthiness-directives-the-boeing-company-model-737-600--700--700c--800-and--900-series-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2011-20-10",
+    "why": "737-600 through -900ER included; wire bundle W443.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes",
+    "date": "2011-10-05",
+    "title": "The Boeing Company Model 737-600, -700, -700C, -800, -900, and -900ER Series Airplanes",
+    "url": "https://www.federalregister.gov/documents/2011/10/05/2011-25313/airworthiness-directives-the-boeing-company-model-737-600--700--700c--800--900-and--900er-series",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2011-26-09",
+    "why": "737-600 through -900ER included; thumbnail fairing seals.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes",
+    "date": "2011-12-30",
+    "title": "Requires replacement of the thumbnail fairing edge seals on both sides of the engines with Nitronic 60 stainless steel alloy seals",
+    "url": "https://www.federalregister.gov/documents/2011/12/30/2011-32678/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2011-27-03",
+    "why": "All Model 737 series applicability; HSTA ballscrew.",
+    "quote": "All Model 737 airplanes; certificated in any category.",
+    "date": "2012-01-06",
+    "title": "Requires repetitive inspections, lubrications, and repetitive overhauls of the ball nut and ballscrew and attachment (Gimbal) fittings for the trim actuator of the horizontal stabilizer",
+    "url": "https://www.federalregister.gov/documents/2012/01/06/2011-33351/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2012-02-14",
+    "why": "737-600 through -900ER included; aero/fire seals.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes",
+    "date": "2012-02-13",
+    "title": "The Boeing Company Airplanes",
+    "url": "https://www.federalregister.gov/documents/2012/02/13/2012-2679/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2012-05-02",
+    "why": "737-600/-700/-700C/-800/-900 included; thrust reverser inner wall.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes",
+    "date": "2012-04-05",
+    "title": "Requires removing the affected compression pads and inspecting the underlying structures regardless whether a pad assembly is made of titanium or aluminum alloy",
+    "url": "https://www.federalregister.gov/documents/2012/04/05/2012-8038/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2012-23-08",
+    "why": "737-600 through -900ER included; supersedes AD 2008-08-24.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes",
+    "date": "2012-11-26",
+    "title": "Requires replacing the drain tube assemblies and support clamps on the aft fairing of the engine struts",
+    "url": "https://www.federalregister.gov/documents/2012/11/26/2012-28029/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2012-24-08",
+    "why": "737-600 through -900ER included; air data probe heat.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes",
+    "date": "2012-12-10",
+    "title": "Requires modifying the anti-icing system for the angle of attack sensor, the total air temperature, and the pitot probes",
+    "url": "https://www.federalregister.gov/documents/2012/12/10/2012-29469/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2012-25-05",
+    "why": "737-600 through -900ER included with specified Goodrich slides.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes",
+    "date": "2012-12-27",
+    "title": "Requires modifying the escape slide",
+    "url": "https://www.federalregister.gov/documents/2012/12/27/2012-29999/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2013-02-05",
+    "why": "737-600 through -900ER included; cabin altitude warning lights.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes",
+    "date": "2013-01-30",
+    "title": "Requires revising the airplane flight manual to remove certain requirements of previous AD actions, and to advise the flightcrew of certain changes",
+    "url": "https://www.federalregister.gov/documents/2013/01/30/2013-01720/airworthiness-directives-the-boeing-company",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2013-06-05",
+    "why": "737-600 through -900ER included; supersedes AD 2010-17-19.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes",
+    "date": "2013-04-04",
+    "title": "Requires repetitive inspections of the aft attach lugs of the elevator tab control mechanisms",
+    "url": "https://www.federalregister.gov/documents/2013/04/04/2013-07209/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2013-15-17",
+    "why": "737-600 through -900ER included; fuel tank AWLs.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes",
+    "date": "2013-08-27",
+    "title": "Requires repetitive operational tests of the engine fuel suction feed of the fuel system, and other related testing and corrective action if necessary",
+    "url": "https://www.federalregister.gov/documents/2013/08/27/2013-20730/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2013-19-23",
+    "why": "737-600 through -900ER included; MPD structural AWLs.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes",
+    "date": "2013-10-03",
+    "title": "Requires revising the maintenance program to update inspection requirements to detect fatigue cracking of principal structural elements (PSEs)",
+    "url": "https://www.federalregister.gov/documents/2013/10/03/2013-23462/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2014-05-30",
+    "why": "737-600 through -900ER included; supersedes AD 2013-07-07.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes",
+    "date": "2014-03-21",
+    "title": "The Boeing Company Airplanes",
+    "url": "https://www.federalregister.gov/documents/2014/03/21/2014-05415/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2014-08-11",
+    "why": "737-600/-700/-700C/-800/-900 included; supersedes AD 2009-24-07.",
+    "quote": "Model 737-600, -700, -700C, -800 and -900 series airplanes",
+    "date": "2014-04-29",
+    "title": "Requires compliance within the specified compliance time after the effective date of this AD",
+    "url": "https://www.federalregister.gov/documents/2014/04/29/2014-09309/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2015-21-10",
+    "why": "737-600 through -900ER included; fuel spar valve AWL.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes",
+    "date": "2015-10-26",
+    "title": "Requires a maintenance or inspection program revision, but with revised language",
+    "url": "https://www.federalregister.gov/documents/2015/10/26/2015-26992/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2016-04-06",
+    "why": "737-600 through -900ER included; equipment cooling repetitive test.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes",
+    "date": "2016-02-26",
+    "title": "Requires doing repetitive testing for correct operation of the equipment cooling system and low pressure environmental control system",
+    "url": "https://www.federalregister.gov/documents/2016/02/26/2016-03459/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2016-07-16",
+    "why": "737-600 through -900ER included; number 2 window coil cords.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes",
+    "date": "2016-04-07",
+    "title": "The Boeing Company Airplanes",
+    "url": "https://www.federalregister.gov/documents/2016/04/07/2016-07576/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2017-02-10",
+    "why": "737-600/-700/-700C/-800/-900 included; STA 540 bulkhead.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes",
+    "date": "2017-02-10",
+    "title": "Requires compliance within the specified compliance time after the effective date of this AD",
+    "url": "https://www.federalregister.gov/documents/2017/02/10/2017-01824/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2017-10-22",
+    "why": "737-600/-700/-700C/-800/-900 included; aft pressure bulkhead lap splices.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes",
+    "date": "2017-05-23",
+    "title": "Requires repetitive inspections of the web lap splices in the aft pressure bulkhead for cracking of the fastener holes",
+    "url": "https://www.federalregister.gov/documents/2017/05/23/2017-10263/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2018-01-01",
+    "why": "737-200 through -900 included for Jamco flight deck doors; STC configuration conditional.",
+    "quote": "737-200, -300, -400, -500, -600, -700, -800, and -900 series airplanes",
+    "date": null,
+    "title": null,
+    "url": null,
+    "quote_ok": false,
+    "flags": [
+     "not a known AD"
+    ]
+   },
+   {
+    "ad": "2018-20-13",
+    "why": "737-600 through -900ER included; fuel shutoff MOV actuators.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes",
+    "date": "2018-10-11",
+    "title": "The Boeing Company Airplanes",
+    "url": "https://www.federalregister.gov/documents/2018/10/11/2018-21460/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2018-20-24",
+    "why": "737-600 through -900ER included; fuel tank AWLs.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes",
+    "date": "2018-10-15",
+    "title": "Requires revision of the maintenance or inspection program, as applicable, to include the latest revision of the AWLs",
+    "url": "https://www.federalregister.gov/documents/2018/10/15/2018-21971/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2018-23-09",
+    "why": "737-600 through -900ER included; supersedes AD 2016-13-16.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and 900ER series airplanes",
+    "date": "2018-11-14",
+    "title": "Requires retaining the requirements of AD 2016-13-16, with revised service information that clarifies the inspection areas and serial number information of the horizontal stabilizer",
+    "url": "https://www.federalregister.gov/documents/2018/11/14/2018-24684/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2018-26-06",
+    "why": "737-600 through -900ER included; MLG center door attachments.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes",
+    "date": "2018-12-28",
+    "title": "The Boeing Company Airplanes",
+    "url": "https://www.federalregister.gov/documents/2018/12/28/2018-28077/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2019-01-03",
+    "why": "737-600 through -900ER included; supersedes AD 2016-18-01.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes",
+    "date": "2019-02-12",
+    "title": "Requires compliance within the specified compliance time after the effective date of this AD",
+    "url": "https://www.federalregister.gov/documents/2019/02/12/2019-01518/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2019-03-07",
+    "why": "737-600 through -900ER included; supersedes AD 2017-16-05.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes",
+    "date": "2019-02-22",
+    "title": "The Boeing Company Airplanes",
+    "url": "https://www.federalregister.gov/documents/2019/02/22/2019-02930/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2019-11-03",
+    "why": "737-700C/-800/-900ER applicability; line 2500 not ruled out.",
+    "quote": "Model 737-700C, -800, and -900ER series airplanes",
+    "date": "2019-06-10",
+    "title": "The Boeing Company Airplanes",
+    "url": "https://www.federalregister.gov/documents/2019/06/10/2019-12221/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2019-11-06",
+    "why": "737-600 through -900ER included; drag link skin inspections.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes",
+    "date": "2019-06-12",
+    "title": "Requires repetitive inspections of the skin under the drag link assembly for any cracks, and applicable on-condition actions",
+    "url": "https://www.federalregister.gov/documents/2019/06/12/2019-12322/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2019-14-02",
+    "why": "All Model 737 series applicability; hydraulic pressure module check valves.",
+    "quote": "All Model 737 series airplanes, certificated in any category.",
+    "date": "2019-07-23",
+    "title": "Requires an inspection to determine the part numbers of the four hydraulic systems A and B pressure module check valves and applicable on-condition actions",
+    "url": "https://www.federalregister.gov/documents/2019/07/23/2019-15518/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": false,
+    "flags": []
+   },
+   {
+    "ad": "2019-18-03",
+    "why": "737 series excluding classics includes -800; thrust reverser locking actuator.",
+    "quote": "all The Boeing Company Model 737 series airplanes, excluding Model 737-100, -200, -200C, -300, -400, and -500",
+    "date": "2019-09-18",
+    "title": "The Boeing Company Airplanes",
+    "url": "https://www.federalregister.gov/documents/2019/09/18/2019-20184/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2019-19-10",
+    "why": "737-300 through -900ER included; crossfeed valve AFM/MEL.",
+    "quote": "Model 737-300, -400, -500, -600, -700, -700C, -800, -900, and -900ER series airplanes",
+    "date": "2019-12-12",
+    "title": "The Boeing Company Airplanes",
+    "url": "https://www.federalregister.gov/documents/2019/12/12/2019-26736/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2019-20-03",
+    "why": "USB receptacle part installation on various models; 737-800 not ruled out by details.",
+    "quote": "having an affected part (defined in paragraph (g) of this AD) installed",
+    "date": "2019-10-15",
+    "title": "Requires modification of certain universal serial bus (USB) receptacles located in the flight deck",
+    "url": "https://www.federalregister.gov/documents/2019/10/15/2019-22389/airworthiness-directives-various-transport-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2020-03-10",
+    "why": "737 series excluding classics includes -800; fairing panel 194E.",
+    "quote": "all The Boeing Company Model 737 series airplanes, except for Model 737-100, -200, -200C, -300, -400, and -500",
+    "date": "2020-02-21",
+    "title": "Requires repetitive inspections for discrepancies of fairing panel 194E, wheel well panel 193D, and support structure, and related investigative and corrective actions if necessary",
+    "url": "https://www.federalregister.gov/documents/2020/02/21/2020-03427/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": false,
+    "flags": []
+   },
+   {
+    "ad": "2020-18-13",
+    "why": "737-600 through -900ER included; FQIS wiring.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes",
+    "date": "2020-09-24",
+    "title": "Requires modifying the fuel quantity indicating system (FQIS) to prevent development of an ignition source inside the center fuel tank due to electrical fault conditions",
+    "url": "https://www.federalregister.gov/documents/2020/09/24/2020-19809/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2020-21-02",
+    "why": "Cargo fire extinguisher halon bottles installed on 737 included; configuration conditional.",
+    "quote": "Model 737 series airplanes",
+    "date": "2020-10-15",
+    "title": "Requires an inspection to determine the part number and serial number of the cargo fire extinguisher halon bottles and replacement of affected parts with serviceable parts",
+    "url": "https://www.federalregister.gov/documents/2020/10/15/2020-22725/airworthiness-directives-kidde-aerospace-and-defense",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2021-18-17",
+    "why": "737-600 through -900ER included; supersedes AD 2012-21-08.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes",
+    "date": "2021-11-15",
+    "title": "The Boeing Company Airplanes",
+    "url": "https://www.federalregister.gov/documents/2021/11/15/2021-24864/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2021-21-09",
+    "why": "737-600/-700/-700C/-800/-900 included; supersedes AD 2005-05-18.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes",
+    "date": "2021-11-08",
+    "title": "Requires doing the repair, or doing the alternative inspections and applicable on- condition actions using a method approved in accordance with the procedures specified in paragraph (j) of this AD",
+    "url": "https://www.federalregister.gov/documents/2021/11/08/2021-24225/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2021-26-17",
+    "why": "737-600 through -900ER included; supersedes AD 2019-03-26.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes",
+    "date": "2022-01-11",
+    "title": "Requires an inspection to determine if the re-identified PSU part number is correct, and further re-identification if necessary",
+    "url": "https://www.federalregister.gov/documents/2022/01/11/2022-00031/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2022-06-06",
+    "why": "737-600 through -900ER included; supersedes AD 2017-14-13.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes",
+    "date": "2022-05-12",
+    "title": "Requires modifying the rudder pedal cover and shroud assemblies, and applies to all The Boeing Company Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes and Model 737-8 and 737-9 airplanes",
+    "url": "https://www.federalregister.gov/documents/2022/05/12/2022-10178/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2022-08-05",
+    "why": "737-800 series applicability; line 2500 not ruled out.",
+    "quote": "Model 737-800 series airplanes, certificated in any category",
+    "date": "2022-04-22",
+    "title": "Requires detailed inspections for the presence and condition of sealant at certain locations and applicable on-condition actions",
+    "url": "https://www.federalregister.gov/documents/2022/04/22/2022-08543/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2022-11-13",
+    "why": "737-700/-800/-900ER applicability; line 2500 not ruled out.",
+    "quote": "Model 737-700, -800, and -900ER series airplanes",
+    "date": "2022-06-29",
+    "title": "Requires a detailed inspection of a certain body station bulkhead, between certain stringers, for any incorrectly installed fastener common to fuselage skin, and applicable on-condition actions",
+    "url": "https://www.federalregister.gov/documents/2022/06/29/2022-13750/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2022-13-18",
+    "why": "Oxygen flex hoses on listed MSNs; airplane serial not given, so not ruled out.",
+    "quote": "Model 737-700, 737-800, 747-400, 747-8, 767-400ER, and 777-200 airplanes",
+    "date": "2022-08-11",
+    "title": "Requires replacing each conductive oxygen flex-hose installed on LP gaseous passenger oxygen systems with a serviceable non- conductive oxygen flex-hose",
+    "url": "https://www.federalregister.gov/documents/2022/08/11/2022-16612/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2022-18-13",
+    "why": "737-600/-700/-700C/-800/-900 included; aft pressure bulkhead.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes",
+    "date": "2022-09-26",
+    "title": "Requires a general visual inspection for existing repairs at the aft pressure bulkhead",
+    "url": "https://www.federalregister.gov/documents/2022/09/26/2022-20736/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2022-24-09",
+    "why": "All 737 models included; cabin altitude pressure switches.",
+    "quote": "all The Boeing Company Model 737-100, -200, -200C, -300, -400, -500, -600, -700, -700C, -800, -900, and -900ER",
+    "date": "2022-12-22",
+    "title": "The Boeing Company Airplanes",
+    "url": "https://www.federalregister.gov/documents/2022/12/22/2022-27805/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2023-04-17",
+    "why": "737-600 through -900ER included as identified; APU fuel line shroud.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes",
+    "date": "2023-03-27",
+    "title": "The Boeing Company Airplanes",
+    "url": "https://www.federalregister.gov/documents/2023/03/27/2023-06075/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2023-06-15",
+    "why": "737-600 through -900ER included; STA 727 frame inner chord.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes",
+    "date": "2023-04-24",
+    "title": "Requires inspecting for existing repairs, inspecting the area for cracking, and performing applicable on-condition actions",
+    "url": "https://www.federalregister.gov/documents/2023/04/24/2023-08477/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2023-12-13",
+    "why": "737-100 through -900ER included; 5G C-Band AFM.",
+    "quote": "737-100, -200, -200C, -300, -400, -500, -600, -700, -700C, -800, -900, and -900ER",
+    "date": "2023-06-21",
+    "title": "The Boeing Company Airplanes",
+    "url": "https://www.federalregister.gov/documents/2023/06/21/2023-13151/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2023-13-11",
+    "why": "AVOX oxygen assemblies installed on various airplanes; 737 not ruled out.",
+    "quote": "oxygen cylinder and valve assemblies having part number (P/N) 89794077",
+    "date": "2023-08-01",
+    "title": "Requires an inspection of the oxygen valve assemblies, and oxygen cylinder and valve assemblies, to determine the serial number of the valve, cylinder, and entire assembly",
+    "url": "https://www.federalregister.gov/documents/2023/08/01/2023-16192/airworthiness-directives-avox-systems-inc-formerly-scott-aviation-oxygen-cylinder-and-valve",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2023-13-12",
+    "why": "737-100 through -900ER included; passenger oxygen generators.",
+    "quote": "Model 737-100, 737-200, 737-200C, 737-300, 737-400, 737-500, 737-600, 737-700, 737-700C, 737-800, 737-900, and 737-900ER",
+    "date": "2023-07-31",
+    "title": "Requires repetitively replacing affected chemical oxygen generators with serviceable parts",
+    "url": "https://www.federalregister.gov/documents/2023/07/31/2023-16121/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": false,
+    "flags": []
+   },
+   {
+    "ad": "2023-13-05",
+    "why": "737-600 through -900ER included; fuselage skin lap splice.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes",
+    "date": "2023-09-22",
+    "title": "Requires doing the repair and doing the alternative inspections and applicable on-condition actions using a method approved in accordance with the procedures specified in paragraph (i) of this AD",
+    "url": "https://www.federalregister.gov/documents/2023/09/22/2023-20503/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2024-01-06",
+    "why": "737-600/-700/-800 applicability; line 2500 not ruled out.",
+    "quote": "Model 737-600, 737-700, and 737-800 series airplanes",
+    "date": "2024-02-01",
+    "title": "Requires repetitive inspections for cracks of skin repairs at Stringer S-17",
+    "url": "https://www.federalregister.gov/documents/2024/02/01/2024-01968/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2024-06-01",
+    "why": "737-600 through -900ER included; forward galley door bear strap.",
+    "quote": "Model 737-600, -700, -700C, -800, -900 and -900ER airplanes",
+    "date": "2024-04-17",
+    "title": "Requires an inspection of the fuselage skin and the bear strap at the forward galley door cutout forward upper corner for existing repairs, and applicable related investigative and corrective actions",
+    "url": "https://www.federalregister.gov/documents/2024/04/17/2024-08104/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2024-13-02",
+    "why": "737-700/-800/-900ER included; PSU oxygen generator retention.",
+    "quote": "Model 737-700, -800, and -900ER series airplanes",
+    "date": "2024-07-10",
+    "title": "Requires a general visual inspection of the PSU oxygen generator installation to determine the configuration of the thermal pads of the retention straps and applicable on-condition actions",
+    "url": "https://www.federalregister.gov/documents/2024/07/10/2024-15229/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2024-16-10",
+    "why": "737-600 through -900ER included; supersedes AD 2019-25-17.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes",
+    "date": "2024-09-23",
+    "title": "Requires installing the new software and performing a software configuration check, which terminates the AFM revision",
+    "url": "https://www.federalregister.gov/documents/2024/09/23/2024-21557/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2024-18-07",
+    "why": "737-600/-700/-700C/-800/-900 included; supersedes AD 2009-01-02.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes",
+    "date": "2024-10-08",
+    "title": "Requires installing new, improved fittings for all support brackets of the A/C outlet extrusions between BS 360 and BS 907",
+    "url": "https://www.federalregister.gov/documents/2024/10/08/2024-23116/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2024-18-08",
+    "why": "737-300/-400/-800 applicability; galley wire bundle spiral wrap.",
+    "quote": "Model 737-300, -400, and -800 series airplanes",
+    "date": "2024-10-11",
+    "title": "The Boeing Company Airplanes",
+    "url": "https://www.federalregister.gov/documents/2024/10/11/2024-23541/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2025-02-07",
+    "why": "737-600 through -900ER included; supersedes AD 2020-03-20.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes",
+    "date": "2025-02-10",
+    "title": "Requires less than 0.3 required navigational performance (RNP) within a specified area for airplanes having a certain multimode receiver (MMR) with certain software installed",
+    "url": "https://www.federalregister.gov/documents/2025/02/10/2025-02376/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2025-04-01",
+    "why": "737-600 through -900ER included; inlet cowl fasteners.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes",
+    "date": "2025-03-04",
+    "title": "Requires replacing specified inlet cowl aft bulkhead fasteners for certain airplanes",
+    "url": "https://www.federalregister.gov/documents/2025/03/04/2025-03401/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2025-04-02",
+    "why": "737-600 through -900ER included; fan cowl support beam.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes",
+    "date": "2025-03-04",
+    "title": "Requires modifying the radial restraint assembly and installing an external doubler at the starter vent, or as an option, installing a serviceable fan cowl",
+    "url": "https://www.federalregister.gov/documents/2025/03/04/2025-03395/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2025-04-03",
+    "why": "737-600 through -900ER included as identified; primary exhaust nozzle.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes",
+    "date": "2025-03-04",
+    "title": "Requires revising the existing maintenance or inspection program, as applicable, to incorporate new airworthiness limitations",
+    "url": "https://www.federalregister.gov/documents/2025/03/04/2025-03396/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2025-07-03",
+    "why": "737-600 through -900ER included; supersedes AD 2021-09-06.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes",
+    "date": "2025-04-08",
+    "title": "Requires repetitive detailed and ultrasonic inspections for cracking of the left- and right-hand sides of certain frame fittings and failsafe straps",
+    "url": "https://www.federalregister.gov/documents/2025/04/08/2025-06005/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2025-15-01",
+    "why": "737-600 through -900ER included; STA 328 frame web.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes",
+    "date": "2025-07-21",
+    "title": "Requires repetitive inspections for cracks of the frames and repair of cracks",
+    "url": "https://www.federalregister.gov/documents/2025/07/21/2025-13595/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2025-19-12",
+    "why": "737-600 through -900ER included; MLG outer cylinders.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes",
+    "date": "2025-10-02",
+    "title": "Requires a records check or inspection to determine if an affected outer cylinder is installed and replacing all affected outer cylinders",
+    "url": "https://www.federalregister.gov/documents/2025/10/02/2025-19392/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2025-24-02",
+    "why": "737-700/-800/-900/-900ER applicability; line 2500 not ruled out.",
+    "quote": "Model 737-700, -800, -900, and -900ER series airplanes",
+    "date": "2025-11-25",
+    "title": "Requires a general visual inspection (GVI) of the left and right MLG brake hydraulic hoses for any crossed installation, antiskid valve and transducer operational tests, and applicable on-condition actions",
+    "url": "https://www.federalregister.gov/documents/2025/11/25/2025-20951/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2025-25-04",
+    "why": "737-600 through -900ER included; supersedes AD 2023-09-04.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes",
+    "date": "2025-12-12",
+    "title": "Requires those actions for additional airplanes, including Model 737-8200 airplanes",
+    "url": "https://www.federalregister.gov/documents/2025/12/12/2025-22629/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2026-13-13",
+    "why": "737-100 through -900ER included except SP-77; 737-800 not excluded.",
+    "quote": "Model 737-100, -200, -200C, -300, -400, -500, -600, -700, -700C, -800, -900, and -900ER",
+    "date": "2026-06-30",
+    "title": "Requires revising the existing airplane flight manual (AFM) to incorporate limitations prohibiting certain operations requiring radio altimeter data when operating in Canadian airspace",
+    "url": "https://www.federalregister.gov/documents/2026/06/30/2026-13206/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2026-20-13",
+    "why": "737-600 through -900ER included; PSU video monitors.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes",
+    "date": "2026-10-19",
+    "title": "Requires replacing PSU-mounted video monitors that do not have secondary retention lanyards",
+    "url": "https://www.federalregister.gov/documents/2026/10/19/2026-21332/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   },
+   {
+    "ad": "2026-20-14",
+    "why": "737-600 through -900ER included; horizontal stabilizer freeplay.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes",
+    "date": "2026-10-19",
+    "title": "Requires measuring the freeplay of the horizontal stabilizer pivot hinges and the jackscrew and applicable on- condition actions",
+    "url": "https://www.federalregister.gov/documents/2026/10/19/2026-21333/airworthiness-directives-the-boeing-company-airplanes",
+    "quote_ok": true,
+    "flags": []
+   }
+  ],
+  "links": [
+   {
+    "newer": "2025-07-03",
+    "older": "2021-09-06",
+    "kind": "replaced",
+    "quote": "This AD replaces AD 2021-09-06, Amendment 39-21519 (86 FR 23595, May 4, 2021)",
+    "reason": "Latest lap splice AD supersedes the earlier inspection AD.",
+    "quote_ok": true,
+    "source": "stated by FAA",
+    "valid": true
+   },
+   {
+    "newer": "2021-09-06",
+    "older": "2019-22-10",
+    "kind": "replaced",
+    "quote": "This AD replaces AD 2019-22-10, Amendment 39-19789 (84 FR 61533, November 13, 2019)",
+    "reason": "Later revision replaces the earlier STA 663.75 frame fitting inspection.",
+    "quote_ok": true,
+    "source": "stated by FAA",
+    "valid": true
+   },
+   {
+    "newer": "2019-22-10",
+    "older": "2019-20-02",
+    "kind": "replaced",
+    "quote": "This AD replaces AD 2019-20-02, Amendment 39-19755 (84 FR 52754, October 3, 2019)",
+    "reason": "Later AD expands the inspection area and replaces the earlier requirement.",
+    "quote_ok": true,
+    "source": "stated by FAA",
+    "valid": true
+   },
+   {
+    "newer": "2024-16-10",
+    "older": "2019-25-17",
+    "kind": "replaced",
+    "quote": "This AD replaces AD 2019-25-17, Amendment 39-21016 (84 FR 71304, December 27, 2019)",
+    "reason": "New DEU software AD replaces the AFM-only limitation.",
+    "quote_ok": true,
+    "source": "stated by FAA",
+    "valid": true
+   },
+   {
+    "newer": "2025-02-07",
+    "older": "2020-03-20",
+    "kind": "replaced",
+    "quote": "This AD replaces AD 2020-03-20, Amendment 39-19844 (85 FR 8717, February 18, 2020)",
+    "reason": "Later MMR/5G AD replaces the earlier AFM revision.",
+    "quote_ok": true,
+    "source": "stated by FAA",
+    "valid": true
+   },
+   {
+    "newer": "2021-18-17",
+    "older": "2012-21-08",
+    "kind": "replaced",
+    "quote": "This AD replaces AD 2012-21-08, Amendment 39-17224 (77 FR 64711, October 23, 2012)",
+    "reason": "Later FCC OPS AD replaces the earlier software inspection.",
+    "quote_ok": true,
+    "source": "stated by FAA",
+    "valid": true
+   },
+   {
+    "newer": "2021-26-17",
+    "older": "2019-03-26",
+    "kind": "replaced",
+    "quote": "This AD replaces AD 2019-03-26, Amendment 39-19578 (84 FR 7266, March 4, 2019)",
+    "reason": "Later PSU lanyard AD replaces the earlier one.",
+    "quote_ok": true,
+    "source": "stated by FAA",
+    "valid": true
+   },
+   {
+    "newer": "2024-18-07",
+    "older": "2009-01-02",
+    "kind": "replaced",
+    "quote": "This AD replaces AD 2009-01-02, Amendment 39-15780 (74 FR 4117, January 23, 2009)",
+    "reason": "Later A/C outlet bracket AD replaces the earlier frame inspection.",
+    "quote_ok": true,
+    "source": "stated by FAA",
+    "valid": true
+   },
+   {
+    "newer": "1998-03-10",
+    "older": "1997-15-06",
+    "kind": "replaced",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "1998-13-12R1",
+    "older": "1998-13-12",
+    "kind": "replaced",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2001-08-09",
+    "older": "2001-04-08",
+    "kind": "replaced",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2001-22-11",
+    "older": "1999-08-03",
+    "kind": "replaced",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2002-07-08",
+    "older": "1997-22-07",
+    "kind": "replaced",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2002-14-21",
+    "older": "1999-03-08",
+    "kind": "replaced",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2002-20-07",
+    "older": "1995-06-53",
+    "kind": "replaced",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2002-20-07",
+    "older": "1997-05-10",
+    "kind": "replaced",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2002-20-07",
+    "older": "1999-11-05",
+    "kind": "replaced",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2002-20-07R1",
+    "older": "1995-06-53",
+    "kind": "replaced",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2002-20-07R1",
+    "older": "1997-05-10",
+    "kind": "replaced",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2003-03-22",
+    "older": "1999-15-09",
+    "kind": "affected",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2003-03-22",
+    "older": "1999-18-01",
+    "kind": "affected",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2003-03-22",
+    "older": "2001-08-09",
+    "kind": "affected",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2003-03-22",
+    "older": "2001-09-51",
+    "kind": "affected",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2003-03-22",
+    "older": "2001-12-51",
+    "kind": "affected",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2003-03-22",
+    "older": "2001-14-05",
+    "kind": "affected",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2003-03-22",
+    "older": "2002-08-20",
+    "kind": "affected",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2003-03-22",
+    "older": "2002-08-52",
+    "kind": "affected",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2005-18-23",
+    "older": "2002-16-03",
+    "kind": "replaced",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2007-03-07",
+    "older": "2002-20-07R1",
+    "kind": "replaced",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2007-06-09",
+    "older": "2005-25-03",
+    "kind": "replaced",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2007-10-12",
+    "older": "2005-12-05",
+    "kind": "replaced",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2007-15-04",
+    "older": "2007-06-52",
+    "kind": "replaced",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2008-10-10",
+    "older": "2008-06-03",
+    "kind": "affected",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2008-10-10R1",
+    "older": "2008-06-03",
+    "kind": "affected",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2008-10-11",
+    "older": "2008-06-03",
+    "kind": "affected",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2008-11-07",
+    "older": "2002-24-51",
+    "kind": "affected",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2008-21-02",
+    "older": "1999-04-11",
+    "kind": "replaced",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2008-24-08",
+    "older": "2001-15-01",
+    "kind": "affected",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2009-16-07",
+    "older": "2006-10-17",
+    "kind": "replaced",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2011-06-05",
+    "older": "2007-18-52",
+    "kind": "replaced",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2011-18-03",
+    "older": "2001-08-24",
+    "kind": "affected",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2011-18-03",
+    "older": "2002-24-51",
+    "kind": "affected",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2011-18-03",
+    "older": "2008-24-51",
+    "kind": "affected",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2011-18-10",
+    "older": "2003-03-01",
+    "kind": "replaced",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2011-20-07",
+    "older": "2010-17-05",
+    "kind": "replaced",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2012-23-08",
+    "older": "2008-08-24",
+    "kind": "replaced",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2012-25-05",
+    "older": "2008-24-08",
+    "kind": "affected",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2013-06-05",
+    "older": "2010-17-19",
+    "kind": "replaced",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2013-07-07",
+    "older": "2004-05-19",
+    "kind": "affected",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2014-05-30",
+    "older": "2004-05-19",
+    "kind": "affected",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2014-05-30",
+    "older": "2013-07-07",
+    "kind": "replaced",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2014-08-11",
+    "older": "2009-24-07",
+    "kind": "replaced",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2015-15-05",
+    "older": "1998-22-10",
+    "kind": "replaced",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2015-21-10",
+    "older": "2015-19-03",
+    "kind": "replaced",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2016-07-16",
+    "older": "2013-26-08",
+    "kind": "replaced",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2016-18-15",
+    "older": "2005-21-06",
+    "kind": "affected",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2017-02-10",
+    "older": "2013-19-04",
+    "kind": "replaced",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2018-20-13",
+    "older": "2015-21-10",
+    "kind": "affected",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2018-23-09",
+    "older": "2016-13-16",
+    "kind": "replaced",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2019-01-03",
+    "older": "2016-18-01",
+    "kind": "replaced",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2019-03-07",
+    "older": "2017-16-05",
+    "kind": "replaced",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2019-11-06",
+    "older": "2013-19-23",
+    "kind": "affected",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2021-01-07",
+    "older": "2016-04-06",
+    "kind": "affected",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2021-21-09",
+    "older": "2005-05-18",
+    "kind": "replaced",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2022-06-06",
+    "older": "2017-14-13",
+    "kind": "replaced",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2022-24-09",
+    "older": "2021-14-20",
+    "kind": "replaced",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2023-12-13",
+    "older": "2022-05-04",
+    "kind": "replaced",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2023-13-11",
+    "older": "2022-04-09",
+    "kind": "replaced",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2025-05-16",
+    "older": "2019-11-06",
+    "kind": "affected",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   },
+   {
+    "newer": "2025-25-04",
+    "older": "2023-09-04",
+    "kind": "replaced",
+    "quote": "",
+    "reason": "The FAA states this in the newer directive.",
+    "quote_ok": true,
+    "source": "stated by FAA, added by code",
+    "valid": true
+   }
+  ],
+  "watch": [
+   "AD 2025-07-03 / AD 2021-09-06 / AD 2019-22-10 / AD 2019-20-02: confirm which lap-splice revision is current and whether any terminating action has been recorded.",
+   "AD 2008-10-10R1 / AD 2011-18-03 / AD 2013-15-17 / AD 2018-20-24 / AD 2021-11-24: fuel-tank AWL revisions can terminate earlier duties; verify the maintenance-program revision actually incorporated.",
+   "AD 2004-05-19 / AD 2014-05-30: horizontal-stabilizer attach-pin inspections and the later replacing AD; check pin part numbers and prior terminating actions.",
+   "AD 2012-21-08 / AD 2021-18-17: FCC OPS software; confirm installed OPS version before accepting the earlier AD as closed.",
+   "AD 2019-03-26 / AD 2021-26-17: PSU/life-vest lanyard configuration and re-identification; check for the later AD's inspection requirement.",
+   "AD 2009-01-02 / AD 2024-18-07: air-conditioning outlet support-bracket frame inspections; confirm no open repetitive inspection.",
+   "AD 2020-03-20 / AD 2025-02-07: MMR/5G AFM limitations; verify the later AFM revision is in the airplane and MEL is aligned.",
+   "AD 2019-25-17 / AD 2024-16-10: DEU software and AFM limitation; confirm the software update terminates the AFM entry."
+  ],
+  "removed_by_code": [
+   {
+    "ad": "1995-06-53",
+    "why": "All Model 737 series applicability; no detail rules out line 2500.",
+    "quote": "All Model 737 series airplanes, certificated in any category.",
+    "date": "1995-04-14",
+    "title": "Requires identification of the part and serial numbers of the main rudder power control unit (PCU)",
+    "url": "https://www.federalregister.gov/documents/1995/04/14/95-8828/airworthiness-directives-boeing-model-737-series-airplanes",
+    "quote_ok": true,
+    "flags": [
+     "FAA states a later AD replaced it"
+    ],
+    "replaced_by": "2002-20-07R1"
+   },
+   {
+    "ad": "1997-05-10",
+    "why": "All Model 737 series applicability.",
+    "quote": "Model 737 series airplanes, having a main rudder power control unit",
+    "date": "1997-03-04",
+    "title": "Requires removal of the main rudder power control unit (PCU) and replacement with a serviceable unit",
+    "url": "https://www.federalregister.gov/documents/1997/03/04/97-5159/airworthiness-directives-boeing-model-737-series-airplanes",
+    "quote_ok": true,
+    "flags": [
+     "FAA states a later AD replaced it"
+    ],
+    "replaced_by": "2002-20-07R1"
+   },
+   {
+    "ad": "1997-15-06",
+    "why": "737 series included; IPECO seat configuration conditional.",
+    "quote": "Model 737, 747, 757, and 767 series airplanes equipped with IPECO pilots' seats",
+    "date": "1997-07-16",
+    "title": "Requires a one-time operational test of the pilots' seat locks and the seat tracks to ensure that the seats lock in position and the seat tracks are aligned correctly",
+    "url": "https://www.federalregister.gov/documents/1997/07/16/97-18502/airworthiness-directives-boeing-model-737-747-757-and-767-series-airplanes",
+    "quote_ok": true,
+    "flags": [
+     "FAA states a later AD replaced it"
+    ],
+    "replaced_by": "1998-03-10"
+   },
+   {
+    "ad": "1997-22-07",
+    "why": "Line numbers 292 through 2565 include line 2500.",
+    "quote": "Model Boeing 737 series airplanes having line numbers 292 through 2565 inclusive",
+    "date": "1997-10-28",
+    "title": "Requires repetitive inspections to detect cracking of the lower skin at the lower row of fasteners in the lap joints of the fuselage",
+    "url": "https://www.federalregister.gov/documents/1997/10/28/97-28347/airworthiness-directives-boeing-model-737-series-airplanes",
+    "quote_ok": true,
+    "flags": [
+     "FAA states a later AD replaced it"
+    ],
+    "replaced_by": "2002-07-08"
+   },
+   {
+    "ad": "1998-22-10",
+    "why": "Model 737 series applicability; line 2500 not ruled out.",
+    "quote": "Model 737 series airplanes, as listed in Boeing Service Bulletin 737-53A1108",
+    "date": "1998-10-27",
+    "title": "Requires repetitive inspections for cracking of the aft frame and frame support structure of the forward service doorway",
+    "url": "https://www.federalregister.gov/documents/1998/10/27/98-28540/airworthiness-directives-boeing-model-737-series-airplanes",
+    "quote_ok": true,
+    "flags": [
+     "FAA states a later AD replaced it"
+    ],
+    "replaced_by": "2015-15-05"
+   },
+   {
+    "ad": "1999-11-05",
+    "why": "All Model 737 series applicability.",
+    "quote": "All Model 737 series airplanes, certificated in any category.",
+    "date": "1999-05-24",
+    "title": "Requires repetitive displacement tests of the secondary slide in the dual concentric servo valve of the power control unit (PCU) for the rudder",
+    "url": "https://www.federalregister.gov/documents/1999/05/24/99-12690/airworthiness-directives-boeing-model-737-series-airplanes",
+    "quote_ok": true,
+    "flags": [
+     "FAA states a later AD replaced it"
+    ],
+    "replaced_by": "2002-20-07"
+   },
+   {
+    "ad": "2005-25-03",
+    "why": "737-600/-700/-700C/-800 included; splice fitting.",
+    "quote": "Model 737-600, -700, -700C, and -800 series airplanes",
+    "date": "2005-12-06",
+    "title": "Boeing Model 737-600, -700, -700C, and -800 Series Airplanes",
+    "url": "https://www.federalregister.gov/documents/2005/12/06/05-23601/airworthiness-directives-boeing-model-737-600--700--700c-and--800-series-airplanes",
+    "quote_ok": true,
+    "flags": [
+     "FAA states a later AD replaced it"
+    ],
+    "replaced_by": "2007-06-09"
+   }
+  ]
+ },
+ "docs": 683,
+ "tokens": 1096218,
+ "seconds": 343,
+ "usd": 0.1286,
+ "raw": {
+  "in_force": [
+   {
+    "ad": "1995-06-53",
+    "why": "All Model 737 series applicability; no detail rules out line 2500.",
+    "quote": "All Model 737 series airplanes, certificated in any category."
+   },
+   {
+    "ad": "1995-23-10",
+    "why": "All Model 737 series applicability; line 2500 not excluded.",
+    "quote": "All Model 737 series airplanes, certificated in any category."
+   },
+   {
+    "ad": "1997-04-01",
+    "why": "737 series applicability; line 2500 not excluded.",
+    "quote": "Model 737 series airplanes; as listed in Boeing Service Bulletin 737-27-1155"
+   },
+   {
+    "ad": "1997-05-10",
+    "why": "All Model 737 series applicability.",
+    "quote": "Model 737 series airplanes, having a main rudder power control unit"
+   },
+   {
+    "ad": "1997-15-06",
+    "why": "737 series included; IPECO seat configuration conditional.",
+    "quote": "Model 737, 747, 757, and 767 series airplanes equipped with IPECO pilots' seats"
+   },
+   {
+    "ad": "1997-18-06",
+    "why": "All Model 737 series applicability.",
+    "quote": "All Model 737 series airplanes, certificated in any category."
+   },
+   {
+    "ad": "1997-22-07",
+    "why": "Line numbers 292 through 2565 include line 2500.",
+    "quote": "Model Boeing 737 series airplanes having line numbers 292 through 2565 inclusive"
+   },
+   {
+    "ad": "1998-03-10",
+    "why": "737 line positions 1 through 2836 include line 2500.",
+    "quote": "737............................... 1 through 2836 inclusive."
+   },
+   {
+    "ad": "1998-13-12R1",
+    "why": "737 included; rudder pedal fastener configuration conditional.",
+    "quote": "Model 737, 747, 757, 767, and 777 series airplanes"
+   },
+   {
+    "ad": "1998-18-20",
+    "why": "Model 737 series included; fuel valve actuator configuration conditional.",
+    "quote": "Model 727 and Model 737 series airplanes, equipped with J.C. Carter Company fuel valve actuators"
+   },
+   {
+    "ad": "1998-22-10",
+    "why": "Model 737 series applicability; line 2500 not ruled out.",
+    "quote": "Model 737 series airplanes, as listed in Boeing Service Bulletin 737-53A1108"
+   },
+   {
+    "ad": "1999-04-10",
+    "why": "737 series included; Day-Ray ballast configuration conditional.",
+    "quote": "Boeing Model 707, 727, and 737 series airplanes; certificated in any category"
+   },
+   {
+    "ad": "1999-10-13",
+    "why": "737-600 through -900ER group includes -800.",
+    "quote": "Model 737-300, -400, -500, -600, -700, and -800 series airplanes"
+   },
+   {
+    "ad": "1999-11-05",
+    "why": "All Model 737 series applicability.",
+    "quote": "All Model 737 series airplanes, certificated in any category."
+   },
+   {
+    "ad": "1999-22-16",
+    "why": "737 series applicability; line 2500 not ruled out.",
+    "quote": "Model 737 series airplanes, as listed in Boeing Service Bulletin 737-52-1128"
+   },
+   {
+    "ad": "1999-26-21",
+    "why": "737-600/-700/-800 applicability; line 2500 not excluded.",
+    "quote": "Model 737-300, -400, and -500 series airplanes, as listed in Boeing Alert Service Bulletin 737-29A1076"
+   },
+   {
+    "ad": "2000-07-09",
+    "why": "737-600/-700/-800 line numbers 1 through 477 include line 2500? No, line 2500 is outside 1-477, so excluded.",
+    "quote": ""
+   },
+   {
+    "ad": "2000-14-02",
+    "why": "737-600/-700/-800 applicability; line 2500 not ruled out.",
+    "quote": "Model 737-600, -700, and -800 series airplanes, as listed in Boeing Alert Service Bulletin 737-23A1170"
+   },
+   {
+    "ad": "2000-15-16",
+    "why": "737 line numbers 1 through 2984 include line 2500.",
+    "quote": "Model 737 series airplanes, line numbers 1 through 2984 inclusive"
+   },
+   {
+    "ad": "2000-22-02",
+    "why": "All Model 737 series applicability.",
+    "quote": "All Model 737 series airplanes, certificated in any category."
+   },
+   {
+    "ad": "2001-08-09",
+    "why": "737-600/-700/-800/-700C applicability; supersedes AD 2001-04-08.",
+    "quote": "Model 737-600, -700, -800, and -700C series airplanes"
+   },
+   {
+    "ad": "2001-10-14",
+    "why": "737 included; chemical oxygen generator configuration conditional.",
+    "quote": "Model 737, 747, 757, 767, and 777 series airplanes equipped with chemical oxygen generators"
+   },
+   {
+    "ad": "2001-11-07",
+    "why": "737-600/-700/-800 applicability via service bulletins.",
+    "quote": "Model 737-600, -700, and -800 series airplanes"
+   },
+   {
+    "ad": "2001-11-11",
+    "why": "737 included; passenger seat configuration conditional.",
+    "quote": "Model 737, 747, and 777 series airplanes"
+   },
+   {
+    "ad": "2001-12-51",
+    "why": "All Model 737-800 series applicability.",
+    "quote": "All Model 737-800 series airplanes, certificated in any category."
+   },
+   {
+    "ad": "2001-13-07",
+    "why": "737-600/-700/-800 included in table.",
+    "quote": "737-600, 737-700, 737-800"
+   },
+   {
+    "ad": "2001-14-05",
+    "why": "All Model 737-600/-700/-700C/-800 applicability.",
+    "quote": "All Model 737-600, -700, -700C, and -800 series airplanes"
+   },
+   {
+    "ad": "2001-22-11",
+    "why": "737-600/-700/-800 PDP applicability; supersedes AD 99-08-03.",
+    "quote": "Model 737-600, -700, and -800 series airplanes"
+   },
+   {
+    "ad": "2002-08-20",
+    "why": "All Model 737-600/-700/-700C/-800 applicability.",
+    "quote": "All Model 737-600, -700, -700C, and -800 series airplanes"
+   },
+   {
+    "ad": "2002-08-52",
+    "why": "737-600/-700/-700C applicability; -800 not excluded? Actually applicability is -600/-700/-700C, so exclude.",
+    "quote": ""
+   },
+   {
+    "ad": "2002-14-20",
+    "why": "737-600/-700/-800/-900 included.",
+    "quote": "Model 737-600, -700, -800, and -900 series airplanes"
+   },
+   {
+    "ad": "2002-14-21",
+    "why": "737-600/-700/-800 Group I/II applicability.",
+    "quote": "Model 737-600, -700, and -800 series airplanes"
+   },
+   {
+    "ad": "2002-19-52",
+    "why": "737-600/-700/-700C/-800/-900 included; fuel pump AFM.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes"
+   },
+   {
+    "ad": "2002-24-51",
+    "why": "737-600/-700/-700C/-800/-900 included; fuel pump AFM.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes"
+   },
+   {
+    "ad": "2002-26-18",
+    "why": "737-600/-700/-700C/-800/-900 included.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes"
+   },
+   {
+    "ad": "2003-03-22",
+    "why": "737-600/-700/-700C/-800/-900 line numbers 1 through 1174 include line 2500? No, 2500 > 1174, so exclude.",
+    "quote": ""
+   },
+   {
+    "ad": "2003-14-08",
+    "why": "737-600/-700/-700C/-800/-900 included; AFM oxygen.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, 757, and 767 series airplanes"
+   },
+   {
+    "ad": "2003-20-13",
+    "why": "737-400/-500/-600/-700/-800 included; wiper motors.",
+    "quote": "737-400 and -500 series airplanes, as listed in Boeing Alert Service Bulletin 737-30A1052"
+   },
+   {
+    "ad": "2003-26-12",
+    "why": "737-600/-700/-800 included; VDU connectors.",
+    "quote": "Model 737-600, -700, and -800 series airplanes"
+   },
+   {
+    "ad": "2004-05-19",
+    "why": "737-600/-700/-800/-900 included; horizontal stabilizer attach pins.",
+    "quote": "Model 737-600, -700, -800, and -900 series airplanes"
+   },
+   {
+    "ad": "2004-07-10",
+    "why": "737-600/-700/-700C/-800/-900 included; proximty switch electronics unit.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes"
+   },
+   {
+    "ad": "2004-10-10",
+    "why": "737-600/-700/-700C/-800/-900 included; APU SCU.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes"
+   },
+   {
+    "ad": "2004-11-11",
+    "why": "737-600/-700/-700C/-800/-900 included; fuel boost pump wire bundles.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes"
+   },
+   {
+    "ad": "2004-18-02",
+    "why": "737-600/-700/-700C/-800/-900 included; fire extinguisher bottle grounding.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes"
+   },
+   {
+    "ad": "2004-22-27",
+    "why": "737-600/-700/-700C/-800/-900 line numbers 1 through 946 include line 2500? No, 2500 > 946, so exclude.",
+    "quote": ""
+   },
+   {
+    "ad": "2004-24-07",
+    "why": "737-600/-700/-700C/-800/-900 included; FQIS bracket.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes"
+   },
+   {
+    "ad": "2005-08-10",
+    "why": "737-600/-700/-800 included; strut sealant.",
+    "quote": "Model 737-600, -700, and -800 series airplanes"
+   },
+   {
+    "ad": "2005-18-23",
+    "why": "737-600/-700/-700C/-800/-900 included; supersedes AD 2002-16-03.",
+    "quote": "All Model 737-600, -700, -700C, -800, and -900 series airplanes"
+   },
+   {
+    "ad": "2005-19-19",
+    "why": "737-300 through -900 included; FMC software.",
+    "quote": "Model 737-300, -400, -500, -600, -700, -700C, -800 and -900 series airplanes"
+   },
+   {
+    "ad": "2005-21-06",
+    "why": "737-600/-700/-700C/-800/-900 included; aft pressure bulkhead.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes"
+   },
+   {
+    "ad": "2005-23-16",
+    "why": "737-600/-700/-700C/-800/-900 included; center tank wiring.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes"
+   },
+   {
+    "ad": "2005-25-03",
+    "why": "737-600/-700/-700C/-800 included; splice fitting.",
+    "quote": "Model 737-600, -700, -700C, and -800 series airplanes"
+   },
+   {
+    "ad": "2005-26-03",
+    "why": "All Model 737 series applicability; elevator torque tube.",
+    "quote": "All Model 737 series airplanes"
+   },
+   {
+    "ad": "2006-07-04",
+    "why": "737-600/-700/-700C/-800/-900 included; strut aft fairing drains.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes"
+   },
+   {
+    "ad": "2006-12-06",
+    "why": "737-700/-800 included among galley models; conditional on installed galleys.",
+    "quote": "Model 737-300, -400, -500, -700, and -800 series airplanes"
+   },
+   {
+    "ad": "2006-12-11",
+    "why": "737-600/-700/-700C/-800/-900 included; fuel shutoff valve wires.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes"
+   },
+   {
+    "ad": "2006-13-13",
+    "why": "All Model 737 series applicability; cabin altitude procedures.",
+    "quote": "All Model 737-100, -200, -200C, -300, -400, -500, -600, -700, -700C, -800 and -900 series airplanes"
+   },
+   {
+    "ad": "2006-15-18",
+    "why": "737-300 through -900 included; master dim/test wiring.",
+    "quote": "Model 737-300, -400, -500, -600, -700, -700C, -800, and -900 series airplanes"
+   },
+   {
+    "ad": "2006-16-11",
+    "why": "737-700/-800 included; backup intercostals.",
+    "quote": "Model 737-700 and 737-800 series airplanes"
+   },
+   {
+    "ad": "2006-21-01",
+    "why": "All Model 737 series applicability; aileron balance tab freeplay.",
+    "quote": "All Model 737-100, -200, -200C, -300, -400, -500, -600, -700, -700C, -800, and -900 series airplanes"
+   },
+   {
+    "ad": "2007-02-14",
+    "why": "737-600/-700/-700C/-800/-900 included; fuel feed bonding.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes"
+   },
+   {
+    "ad": "2007-03-07",
+    "why": "All Model 737 series applicability; rudder control system.",
+    "quote": "All Model 737-100, -200, -200C, -300, -400, -500, -600, -700, -700C, -800 and -900 series airplanes"
+   },
+   {
+    "ad": "2007-06-09",
+    "why": "737-600/-700/-700C/-800 included; splice fitting.",
+    "quote": "Model 737-600, -700, -700C, and -800 series airplanes"
+   },
+   {
+    "ad": "2007-07-02",
+    "why": "737-300 through -900 included; oxygen generator activation.",
+    "quote": "Model 737-300, -400, -500, -600, -700, -800 and -900 series airplanes"
+   },
+   {
+    "ad": "2007-10-12",
+    "why": "737-800 included in flight deck door applicability; supersedes AD 2005-12-05.",
+    "quote": "737-200, -300, -400, -500, -600, -700, -800, and -900 series airplanes"
+   },
+   {
+    "ad": "2007-15-04",
+    "why": "737-800 series applicability; specific serials not ruled out by details.",
+    "quote": "Model 737-800 series airplanes, certificated in any category"
+   },
+   {
+    "ad": "2007-23-10",
+    "why": "737-600/-700/-700C/-800/-900 included; MLG wheel well sealant.",
+    "quote": "Model 737-600, -700, -700C, -800 and -900 series airplanes"
+   },
+   {
+    "ad": "2007-25-03",
+    "why": "737-600/-700/-700C/-800/-900 included; aft pressure bulkhead.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes"
+   },
+   {
+    "ad": "2008-05-05",
+    "why": "737-600/-700/-700C/-800/-900 included; section 48 sealant.",
+    "quote": "Model 737-600, 737-700, 737-700C, 737-800, and 737-900 series airplanes"
+   },
+   {
+    "ad": "2008-06-03",
+    "why": "737-600/-700/-700C/-800/-900 included; fuel tank AWLs.",
+    "quote": "Model 737-600, -700, -700C, -800 and -900 series airplanes"
+   },
+   {
+    "ad": "2008-08-22",
+    "why": "737-600/-700/-700C/-800/-900 included; gray water drain mast.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes"
+   },
+   {
+    "ad": "2008-09-14",
+    "why": "737-600/-700/-700C/-800/-900 included; fuel boost pump ground blocks.",
+    "quote": "Model 737-600, -700, -700C, -800 and -900 series airplanes"
+   },
+   {
+    "ad": "2008-10-10R1",
+    "why": "737-600/-700/-700C/-800/-900 included; fuel tank AWLs.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes"
+   },
+   {
+    "ad": "2008-11-08",
+    "why": "737-600/-700/-700C/-800/-900/-900ER included; flight deck windows.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes"
+   },
+   {
+    "ad": "2008-16-13",
+    "why": "737-600 through -900ER line numbers 1 through 2196 include line 2500? No, 2500 > 2196, so exclude.",
+    "quote": ""
+   },
+   {
+    "ad": "2008-17-15",
+    "why": "737-600/-700/-700C/-800/-900 included; fuel densitometer HSP.",
+    "quote": "Model 737-600, -700, -800, and -900 series airplanes"
+   },
+   {
+    "ad": "2008-21-02",
+    "why": "737-600/-700/-700C/-800/-900 included; strut heat insulation.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes"
+   },
+   {
+    "ad": "2008-22-01",
+    "why": "737-800 included when equipped with listed auxiliary tank STCs; configuration not ruled out.",
+    "quote": "Boeing Model 737-800 series airplanes"
+   },
+   {
+    "ad": "2008-23-07",
+    "why": "All Model 737 series applicability; cabin altitude takeoff briefing.",
+    "quote": "All Boeing Model 737-100, -200, -200C, -300, -400, -500, -600, -700, -700C, -800, -900, and -900ER series airplanes"
+   },
+   {
+    "ad": "2008-24-05",
+    "why": "737-400/-500/-600/-700/-700C/-800/-900 included; windshield wiper motors.",
+    "quote": "Model 737-400, -500, -600, -700, -700C, -800, and -900 series airplanes"
+   },
+   {
+    "ad": "2008-24-08",
+    "why": "737-600/-700/-700C/-800/-900 included; escape slides.",
+    "quote": "Model 737-600, -700, -700C, -800 and -900 series airplanes"
+   },
+   {
+    "ad": "2009-12-06",
+    "why": "737-300 through -900 included; IFE power switch.",
+    "quote": "Model 737-300, -400, -500, -600, -700, -700C, -800, and -900 series airplanes"
+   },
+   {
+    "ad": "2009-16-07",
+    "why": "737-600/-700/-700C/-800/-900 included; P5 panel.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes"
+   },
+   {
+    "ad": "2009-19-02",
+    "why": "737-600/-700/-700C/-800/-900/-900ER included; rudder feel unit.",
+    "quote": "All Boeing Model 737-600, -700, -700C, -800, -900 and -900ER series airplanes"
+   },
+   {
+    "ad": "2009-26-03",
+    "why": "737-300 through -900 included; static inverter.",
+    "quote": "Model 737-300, -400, -500, -600, -700, -700C, -800, and -900"
+   },
+   {
+    "ad": "2009-26-04",
+    "why": "737-600/-700/-700C/-800/-900 included; MLG trunnion pins.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes"
+   },
+   {
+    "ad": "2010-01-08",
+    "why": "737-600/-700/-800 included; wing center section drill starts.",
+    "quote": "Model 737-600, -700, and -800 series airplanes"
+   },
+   {
+    "ad": "2010-02-04",
+    "why": "737-600 through -900ER included; fuel shutoff valves.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes"
+   },
+   {
+    "ad": "2010-16-06",
+    "why": "737-600/-700/-800 included; crew oxygen hoses.",
+    "quote": "Model 737-300, -400, -500, -600, -700, and -800 series airplanes"
+   },
+   {
+    "ad": "2010-24-11",
+    "why": "737-600/-700/-700C/-800/-900 included; fuel tank fastener sealing.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes"
+   },
+   {
+    "ad": "2010-26-06",
+    "why": "737-600/-700/-700C/-800/-900 included; fuselage skin scribe lines.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes"
+   },
+   {
+    "ad": "2011-06-05",
+    "why": "737-600 through -900ER included; supersedes AD 2007-18-52.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes"
+   },
+   {
+    "ad": "2011-12-13",
+    "why": "737-600 through -900ER included; stabilizer takeoff warning switches.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes"
+   },
+   {
+    "ad": "2011-14-08",
+    "why": "Oxygen mask assemblies on aircraft other than those in listed ADs; 737-800 not ruled out.",
+    "quote": "installed on any aircraft except for those Boeing airplanes specified in the ADs"
+   },
+   {
+    "ad": "2011-18-03",
+    "why": "737-600/-700/-700C/-800/-900 included; center tank pumps.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes"
+   },
+   {
+    "ad": "2011-18-10",
+    "why": "737-600 through -900ER included; supersedes AD 2003-03-01.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes"
+   },
+   {
+    "ad": "2011-20-07",
+    "why": "737-600 through -900ER included; supersedes AD 2010-17-05.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes"
+   },
+   {
+    "ad": "2011-20-10",
+    "why": "737-600 through -900ER included; wire bundle W443.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes"
+   },
+   {
+    "ad": "2011-26-09",
+    "why": "737-600 through -900ER included; thumbnail fairing seals.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes"
+   },
+   {
+    "ad": "2011-27-03",
+    "why": "All Model 737 series applicability; HSTA ballscrew.",
+    "quote": "All Model 737 airplanes; certificated in any category."
+   },
+   {
+    "ad": "2012-02-14",
+    "why": "737-600 through -900ER included; aero/fire seals.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes"
+   },
+   {
+    "ad": "2012-05-02",
+    "why": "737-600/-700/-700C/-800/-900 included; thrust reverser inner wall.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes"
+   },
+   {
+    "ad": "2012-23-08",
+    "why": "737-600 through -900ER included; supersedes AD 2008-08-24.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes"
+   },
+   {
+    "ad": "2012-24-08",
+    "why": "737-600 through -900ER included; air data probe heat.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes"
+   },
+   {
+    "ad": "2012-25-05",
+    "why": "737-600 through -900ER included with specified Goodrich slides.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes"
+   },
+   {
+    "ad": "2013-02-05",
+    "why": "737-600 through -900ER included; cabin altitude warning lights.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes"
+   },
+   {
+    "ad": "2013-06-05",
+    "why": "737-600 through -900ER included; supersedes AD 2010-17-19.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes"
+   },
+   {
+    "ad": "2013-15-17",
+    "why": "737-600 through -900ER included; fuel tank AWLs.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes"
+   },
+   {
+    "ad": "2013-19-23",
+    "why": "737-600 through -900ER included; MPD structural AWLs.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes"
+   },
+   {
+    "ad": "2014-05-30",
+    "why": "737-600 through -900ER included; supersedes AD 2013-07-07.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes"
+   },
+   {
+    "ad": "2014-08-11",
+    "why": "737-600/-700/-700C/-800/-900 included; supersedes AD 2009-24-07.",
+    "quote": "Model 737-600, -700, -700C, -800 and -900 series airplanes"
+   },
+   {
+    "ad": "2015-21-10",
+    "why": "737-600 through -900ER included; fuel spar valve AWL.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes"
+   },
+   {
+    "ad": "2016-04-06",
+    "why": "737-600 through -900ER included; equipment cooling repetitive test.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes"
+   },
+   {
+    "ad": "2016-07-16",
+    "why": "737-600 through -900ER included; number 2 window coil cords.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes"
+   },
+   {
+    "ad": "2017-02-10",
+    "why": "737-600/-700/-700C/-800/-900 included; STA 540 bulkhead.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes"
+   },
+   {
+    "ad": "2017-10-22",
+    "why": "737-600/-700/-700C/-800/-900 included; aft pressure bulkhead lap splices.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes"
+   },
+   {
+    "ad": "2018-01-01",
+    "why": "737-200 through -900 included for Jamco flight deck doors; STC configuration conditional.",
+    "quote": "737-200, -300, -400, -500, -600, -700, -800, and -900 series airplanes"
+   },
+   {
+    "ad": "2018-20-13",
+    "why": "737-600 through -900ER included; fuel shutoff MOV actuators.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes"
+   },
+   {
+    "ad": "2018-20-24",
+    "why": "737-600 through -900ER included; fuel tank AWLs.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes"
+   },
+   {
+    "ad": "2018-23-09",
+    "why": "737-600 through -900ER included; supersedes AD 2016-13-16.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and 900ER series airplanes"
+   },
+   {
+    "ad": "2018-26-06",
+    "why": "737-600 through -900ER included; MLG center door attachments.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes"
+   },
+   {
+    "ad": "2019-01-03",
+    "why": "737-600 through -900ER included; supersedes AD 2016-18-01.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes"
+   },
+   {
+    "ad": "2019-03-07",
+    "why": "737-600 through -900ER included; supersedes AD 2017-16-05.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes"
+   },
+   {
+    "ad": "2019-11-03",
+    "why": "737-700C/-800/-900ER applicability; line 2500 not ruled out.",
+    "quote": "Model 737-700C, -800, and -900ER series airplanes"
+   },
+   {
+    "ad": "2019-11-06",
+    "why": "737-600 through -900ER included; drag link skin inspections.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes"
+   },
+   {
+    "ad": "2019-14-02",
+    "why": "All Model 737 series applicability; hydraulic pressure module check valves.",
+    "quote": "All Model 737 series airplanes, certificated in any category."
+   },
+   {
+    "ad": "2019-18-03",
+    "why": "737 series excluding classics includes -800; thrust reverser locking actuator.",
+    "quote": "all The Boeing Company Model 737 series airplanes, excluding Model 737-100, -200, -200C, -300, -400, and -500"
+   },
+   {
+    "ad": "2019-19-10",
+    "why": "737-300 through -900ER included; crossfeed valve AFM/MEL.",
+    "quote": "Model 737-300, -400, -500, -600, -700, -700C, -800, -900, and -900ER series airplanes"
+   },
+   {
+    "ad": "2019-20-03",
+    "why": "USB receptacle part installation on various models; 737-800 not ruled out by details.",
+    "quote": "having an affected part (defined in paragraph (g) of this AD) installed"
+   },
+   {
+    "ad": "2020-03-10",
+    "why": "737 series excluding classics includes -800; fairing panel 194E.",
+    "quote": "all The Boeing Company Model 737 series airplanes, except for Model 737-100, -200, -200C, -300, -400, and -500"
+   },
+   {
+    "ad": "2020-18-13",
+    "why": "737-600 through -900ER included; FQIS wiring.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes"
+   },
+   {
+    "ad": "2020-21-02",
+    "why": "Cargo fire extinguisher halon bottles installed on 737 included; configuration conditional.",
+    "quote": "Model 737 series airplanes"
+   },
+   {
+    "ad": "2021-18-17",
+    "why": "737-600 through -900ER included; supersedes AD 2012-21-08.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes"
+   },
+   {
+    "ad": "2021-21-09",
+    "why": "737-600/-700/-700C/-800/-900 included; supersedes AD 2005-05-18.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes"
+   },
+   {
+    "ad": "2021-26-17",
+    "why": "737-600 through -900ER included; supersedes AD 2019-03-26.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes"
+   },
+   {
+    "ad": "2022-06-06",
+    "why": "737-600 through -900ER included; supersedes AD 2017-14-13.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes"
+   },
+   {
+    "ad": "2022-08-05",
+    "why": "737-800 series applicability; line 2500 not ruled out.",
+    "quote": "Model 737-800 series airplanes, certificated in any category"
+   },
+   {
+    "ad": "2022-11-13",
+    "why": "737-700/-800/-900ER applicability; line 2500 not ruled out.",
+    "quote": "Model 737-700, -800, and -900ER series airplanes"
+   },
+   {
+    "ad": "2022-13-18",
+    "why": "Oxygen flex hoses on listed MSNs; airplane serial not given, so not ruled out.",
+    "quote": "Model 737-700, 737-800, 747-400, 747-8, 767-400ER, and 777-200 airplanes"
+   },
+   {
+    "ad": "2022-18-13",
+    "why": "737-600/-700/-700C/-800/-900 included; aft pressure bulkhead.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes"
+   },
+   {
+    "ad": "2022-24-09",
+    "why": "All 737 models included; cabin altitude pressure switches.",
+    "quote": "all The Boeing Company Model 737-100, -200, -200C, -300, -400, -500, -600, -700, -700C, -800, -900, and -900ER"
+   },
+   {
+    "ad": "2023-04-17",
+    "why": "737-600 through -900ER included as identified; APU fuel line shroud.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes"
+   },
+   {
+    "ad": "2023-06-15",
+    "why": "737-600 through -900ER included; STA 727 frame inner chord.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes"
+   },
+   {
+    "ad": "2023-12-13",
+    "why": "737-100 through -900ER included; 5G C-Band AFM.",
+    "quote": "737-100, -200, -200C, -300, -400, -500, -600, -700, -700C, -800, -900, and -900ER"
+   },
+   {
+    "ad": "2023-13-11",
+    "why": "AVOX oxygen assemblies installed on various airplanes; 737 not ruled out.",
+    "quote": "oxygen cylinder and valve assemblies having part number (P/N) 89794077"
+   },
+   {
+    "ad": "2023-13-12",
+    "why": "737-100 through -900ER included; passenger oxygen generators.",
+    "quote": "Model 737-100, 737-200, 737-200C, 737-300, 737-400, 737-500, 737-600, 737-700, 737-700C, 737-800, 737-900, and 737-900ER"
+   },
+   {
+    "ad": "2023-13-05",
+    "why": "737-600 through -900ER included; fuselage skin lap splice.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes"
+   },
+   {
+    "ad": "2024-01-06",
+    "why": "737-600/-700/-800 applicability; line 2500 not ruled out.",
+    "quote": "Model 737-600, 737-700, and 737-800 series airplanes"
+   },
+   {
+    "ad": "2024-06-01",
+    "why": "737-600 through -900ER included; forward galley door bear strap.",
+    "quote": "Model 737-600, -700, -700C, -800, -900 and -900ER airplanes"
+   },
+   {
+    "ad": "2024-13-02",
+    "why": "737-700/-800/-900ER included; PSU oxygen generator retention.",
+    "quote": "Model 737-700, -800, and -900ER series airplanes"
+   },
+   {
+    "ad": "2024-16-10",
+    "why": "737-600 through -900ER included; supersedes AD 2019-25-17.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes"
+   },
+   {
+    "ad": "2024-18-07",
+    "why": "737-600/-700/-700C/-800/-900 included; supersedes AD 2009-01-02.",
+    "quote": "Model 737-600, -700, -700C, -800, and -900 series airplanes"
+   },
+   {
+    "ad": "2024-18-08",
+    "why": "737-300/-400/-800 applicability; galley wire bundle spiral wrap.",
+    "quote": "Model 737-300, -400, and -800 series airplanes"
+   },
+   {
+    "ad": "2025-02-07",
+    "why": "737-600 through -900ER included; supersedes AD 2020-03-20.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes"
+   },
+   {
+    "ad": "2025-04-01",
+    "why": "737-600 through -900ER included; inlet cowl fasteners.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes"
+   },
+   {
+    "ad": "2025-04-02",
+    "why": "737-600 through -900ER included; fan cowl support beam.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes"
+   },
+   {
+    "ad": "2025-04-03",
+    "why": "737-600 through -900ER included as identified; primary exhaust nozzle.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes"
+   },
+   {
+    "ad": "2025-07-03",
+    "why": "737-600 through -900ER included; supersedes AD 2021-09-06.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes"
+   },
+   {
+    "ad": "2025-15-01",
+    "why": "737-600 through -900ER included; STA 328 frame web.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes"
+   },
+   {
+    "ad": "2025-19-12",
+    "why": "737-600 through -900ER included; MLG outer cylinders.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes"
+   },
+   {
+    "ad": "2025-24-02",
+    "why": "737-700/-800/-900/-900ER applicability; line 2500 not ruled out.",
+    "quote": "Model 737-700, -800, -900, and -900ER series airplanes"
+   },
+   {
+    "ad": "2025-25-04",
+    "why": "737-600 through -900ER included; supersedes AD 2023-09-04.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes"
+   },
+   {
+    "ad": "2026-13-13",
+    "why": "737-100 through -900ER included except SP-77; 737-800 not excluded.",
+    "quote": "Model 737-100, -200, -200C, -300, -400, -500, -600, -700, -700C, -800, -900, and -900ER"
+   },
+   {
+    "ad": "2026-20-13",
+    "why": "737-600 through -900ER included; PSU video monitors.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes"
+   },
+   {
+    "ad": "2026-20-14",
+    "why": "737-600 through -900ER included; horizontal stabilizer freeplay.",
+    "quote": "Model 737-600, -700, -700C, -800, -900, and -900ER series airplanes"
+   }
+  ],
+  "links": [
+   {
+    "newer": "2025-07-03",
+    "older": "2021-09-06",
+    "kind": "replaced",
+    "quote": "This AD replaces AD 2021-09-06, Amendment 39-21519 (86 FR 23595, May 4, 2021)",
+    "reason": "Latest lap splice AD supersedes the earlier inspection AD."
+   },
+   {
+    "newer": "2021-09-06",
+    "older": "2019-22-10",
+    "kind": "replaced",
+    "quote": "This AD replaces AD 2019-22-10, Amendment 39-19789 (84 FR 61533, November 13, 2019)",
+    "reason": "Later revision replaces the earlier STA 663.75 frame fitting inspection."
+   },
+   {
+    "newer": "2019-22-10",
+    "older": "2019-20-02",
+    "kind": "replaced",
+    "quote": "This AD replaces AD 2019-20-02, Amendment 39-19755 (84 FR 52754, October 3, 2019)",
+    "reason": "Later AD expands the inspection area and replaces the earlier requirement."
+   },
+   {
+    "newer": "2024-16-10",
+    "older": "2019-25-17",
+    "kind": "replaced",
+    "quote": "This AD replaces AD 2019-25-17, Amendment 39-21016 (84 FR 71304, December 27, 2019)",
+    "reason": "New DEU software AD replaces the AFM-only limitation."
+   },
+   {
+    "newer": "2025-02-07",
+    "older": "2020-03-20",
+    "kind": "replaced",
+    "quote": "This AD replaces AD 2020-03-20, Amendment 39-19844 (85 FR 8717, February 18, 2020)",
+    "reason": "Later MMR/5G AD replaces the earlier AFM revision."
+   },
+   {
+    "newer": "2021-18-17",
+    "older": "2012-21-08",
+    "kind": "replaced",
+    "quote": "This AD replaces AD 2012-21-08, Amendment 39-17224 (77 FR 64711, October 23, 2012)",
+    "reason": "Later FCC OPS AD replaces the earlier software inspection."
+   },
+   {
+    "newer": "2021-26-17",
+    "older": "2019-03-26",
+    "kind": "replaced",
+    "quote": "This AD replaces AD 2019-03-26, Amendment 39-19578 (84 FR 7266, March 4, 2019)",
+    "reason": "Later PSU lanyard AD replaces the earlier one."
+   },
+   {
+    "newer": "2024-18-07",
+    "older": "2009-01-02",
+    "kind": "replaced",
+    "quote": "This AD replaces AD 2009-01-02, Amendment 39-15780 (74 FR 4117, January 23, 2009)",
+    "reason": "Later A/C outlet bracket AD replaces the earlier frame inspection."
+   }
+  ],
+  "watch": [
+   "AD 2025-07-03 / AD 2021-09-06 / AD 2019-22-10 / AD 2019-20-02: confirm which lap-splice revision is current and whether any terminating action has been recorded.",
+   "AD 2008-10-10R1 / AD 2011-18-03 / AD 2013-15-17 / AD 2018-20-24 / AD 2021-11-24: fuel-tank AWL revisions can terminate earlier duties; verify the maintenance-program revision actually incorporated.",
+   "AD 2004-05-19 / AD 2014-05-30: horizontal-stabilizer attach-pin inspections and the later replacing AD; check pin part numbers and prior terminating actions.",
+   "AD 2012-21-08 / AD 2021-18-17: FCC OPS software; confirm installed OPS version before accepting the earlier AD as closed.",
+   "AD 2019-03-26 / AD 2021-26-17: PSU/life-vest lanyard configuration and re-identification; check for the later AD's inspection requirement.",
+   "AD 2009-01-02 / AD 2024-18-07: air-conditioning outlet support-bracket frame inspections; confirm no open repetitive inspection.",
+   "AD 2020-03-20 / AD 2025-02-07: MMR/5G AFM limitations; verify the later AFM revision is in the airplane and MEL is aligned.",
+   "AD 2019-25-17 / AD 2024-16-10: DEU software and AFM limitation; confirm the software update terminates the AFM entry."
+  ]
+ }
+}
