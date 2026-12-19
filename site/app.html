@@ -282,8 +282,9 @@ async function j(u,o){if(STATIC&&o&&o.method==='POST')throw new Error('This host
 
 let info,run,view='checks',tab='overview',flt='all',q='',limit=25,planted=null,list=[],cur=-1;
 const TIP={certain:'Stated by the FAA or proven by code',trust:'All 3 runs agreed and code found the FAA quote',check:'2 of 3 runs agreed, or the quote was not found: worth a look',doubt:'Only 1 of 3 runs: probably wrong',single:'Only one run finished, so agreement could not be measured'};
+const tip=x=>x.tier==='check'&&x.votes===(run.runs||3)?'All 3 runs agreed, but code could not find the quote: check it yourself':TIP[x.tier];
 const tag=(cls,txt,tip)=>`<span class="tag ${cls}"${tip?` title="${esc(tip)}"`:''}><span class="d"></span>${esc(txt)}</span>`;
-const tier=x=>x.tier?tag('t-'+x.tier,x.tier+(x.votes&&!['single','certain'].includes(x.tier)?' '+x.votes+'/'+(run.runs||3):''),TIP[x.tier]):'';
+const tier=x=>x.tier?tag('t-'+x.tier,x.tier+(x.votes&&!['single','certain'].includes(x.tier)?' '+x.votes+'/'+(run.runs||3):''),tip(x)):'';
 const hidden=x=>(x.hidden_from_search||[]).length;
 const hid=x=>hidden(x)?tag('t-hid','invisible to 128K search','A 128K search for this aircraft would not have shown '+x.hidden_from_search.join(', ')):'';
 const verified=ok=>ok?'<span class="ok small">&#10003; Quote found word for word in the FAA text</span>':'<span class="bad small">&#10007; Quote not found in the FAA text: check before relying on it</span>';
@@ -441,7 +442,7 @@ function openDrawer(i){if(!list[i])return;cur=i;const x=list[i],isLink=!!x.newer
    <h2 class="serif" id="dtitle" style="margin-top:10px">${isLink?`${esc(x.newer)} <span class="muted">${esc(x.kind)}</span> ${esc(x.older)}`:esc(x.ad)}</h2>
    ${!isLink&&x.title?`<p style="color:var(--ink2);margin-top:8px">${esc(x.title.replace(/^Boeing /,''))}</p>`:''}
    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:14px">${tier(x)}${hid(x)}${x.issue?tag('t-bad',x.issue.replace(/_/g,' ')):''}${isLink?tag((x.source||'').startsWith('stated')?'t-certain':'t-check',x.source):''}${(x.flags||[]).map(g=>tag('t-bad',g)).join('')}</div>
-   ${x.tier?`<p class="small muted" style="margin-top:10px">${esc(TIP[x.tier])}.</p>`:''}
+   ${x.tier?`<p class="small muted" style="margin-top:10px">${esc(tip(x))}.</p>`:''}
    <h4>${x.issue?'What is wrong':isLink?'What changed':'Why it applies'}</h4><p style="color:var(--ink2)">${esc(x.why||x.reason||'')}${x.replaced_by&&x.issue!=='not_applicable'&&x.replaced_by!==x.ad?` Replaced by <b style="color:#fff">${esc(x.replaced_by)}</b>.`:''}</p>
    ${x.quote?`<h4>In the FAA's words</h4><div class="quote">&ldquo;${esc(x.quote)}&rdquo;</div><div style="margin-top:10px">${verified(x.quote_ok)}</div>`:''}
    ${hidden(x)?`<h4>Why a short-context tool would miss this</h4><p style="color:var(--ink2)">A 128K search for this aircraft shows ${run.search?run.search.window:'a few dozen'} of ${run.search?run.search.held:'the'} directives. It would not have shown ${x.hidden_from_search.map(a=>`<b style="color:#fff">${esc(a)}</b>`).join(', ')}, so it could not have given this answer.</p>`:''}`;
