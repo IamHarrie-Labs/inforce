@@ -1,5 +1,3 @@
-<p align="center"><img src="logos/inforce-logo-dark.png" alt="InForce" width="260"></p>
-
 # InForce
 
 *Which airworthiness directives are in force for this Boeing 737 or Airbus A320, on this date?*
