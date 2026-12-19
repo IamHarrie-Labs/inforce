@@ -277,7 +277,7 @@ Narrow questions cost more and take longer, and they are what the app uses. The 
 
 ### It works on a second fleet
 
-The same code, pointed at the Airbus A320 family, read 723 directives (about 1.0M tokens) in each request for an A320-214 with CFM56-5 engines on 18 December 2026. The saved check is in [app/runs/demo-a320-2026-12-18.json](app/runs/demo-a320-2026-12-18.json); run the app to open it.
+The same code, pointed at the Airbus A320 family, read 723 directives (about 1.0M tokens) in each request for an A320-214 with CFM56-5 engines on 18 December 2026. [Open the check](https://tryinforce.vercel.app/app.html?run=demo-a320-2026-12-18).
 
 <p align="center"><img src="docs/img/screens/a320.png" alt="The A320 check: AD 2025-24-51, the emergency flight-computer directive, listed in all three runs and invisible to a 128K search" width="900"></p>
 
