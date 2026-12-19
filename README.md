@@ -275,6 +275,19 @@ With the engine directives added (JT8D, CFM56-3, CFM56-7B and LEAP-1B: 778 direc
 
 Narrow questions cost more and take longer, and they are what the app uses. The benchmark tests above were run with one question per request, as published. The saved fleet check in the demo caught 4 of its 6 planted missing directives; runs vary, and we show the run we saved rather than the best one.
 
+### An outside AI check found a mistake
+
+We asked people to mark ten findings from the saved 737-800 audit on the [review page](https://tryinforce.vercel.app/review). One reviewer had Claude do it, checking against the Federal Register text. So this is an AI check, not the judgement of a licensed mechanic, and ten findings are too few to give a rate.
+
+| InForce's label | Right | Wrong | Not sure |
+|---|---|---|---|
+| *certain* | 2 | 0 | 0 |
+| *trust* | 4 | 1 | 2 |
+| *check* | 0 | 0 | 1 |
+
+- **The mistake is real, and we confirmed it in the FAA text.** InForce said AD 2001-22-11 does not apply to the 737-800, in all three runs, so it was labelled *trust*. The directive covers the 737-600, -700 and -800. Code had failed to find the model's quote in that directive, and the evidence panel says so. The lesson: a *trust* label whose quote was not found needs a person to look.
+- **All three "not sure" marks are fair.** Those directives depend on line numbers, part serial numbers or service bulletins that InForce was not given.
+
 ## Design
 
 The interface is built for someone who has to decide, not browse. Four principles shaped it:
