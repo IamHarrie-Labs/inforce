@@ -21,3 +21,14 @@ STRATEGY.md
 DEMO.md
 .claude/
 .vercel/
+# the film: source is kept, working files are not
+video/node_modules/
+video/frames/
+video/stills/
+video/*.npy
+video/*.wav
+video/*.jpg
+video/*.log
+video/l.txt
+video/probe.mjs
+video/*.mp4

@@ -1,0 +1,16 @@
+// Real screens of the live demo, for the video.
+import puppeteer from 'puppeteer-core'
+const b=await puppeteer.connect({browserURL:'http://127.0.0.1:9331',defaultViewport:null})
+const p=await b.newPage();await p.setViewport({width:1440,height:900,deviceScaleFactor:2})
+const S='https://tryinforce.vercel.app/',w=ms=>new Promise(r=>setTimeout(r,ms))
+await p.goto(S+'app.html?run=demo-737-300-2006-06-18-replay&ad=2004-18-06',{waitUntil:'networkidle0'});await w(1200)
+await p.screenshot({path:'shots/evidence.png'})
+await p.goto(S+'review.html',{waitUntil:'networkidle0'});await w(800)
+await p.evaluate(()=>{document.querySelectorAll('.row[data-i]')[6].click()});await w(900)
+await p.evaluate(()=>document.querySelector('.review').scrollIntoView({block:'end'}));await w(400)
+await p.screenshot({path:'shots/mark0.png'})
+console.log(JSON.stringify(await p.evaluate(()=>{const r=document.querySelector('[data-rv=right]').getBoundingClientRect();return[r.x,r.y,r.width,r.height,document.querySelector('#dbody').innerText.slice(0,160)]})))
+await p.evaluate(()=>{WS.autoNext=false;document.querySelector('[data-rv=right]').click()});await w(500)
+await p.evaluate(()=>document.querySelector('.review').scrollIntoView({block:'end'}));await w(300)
+await p.screenshot({path:'shots/mark1.png'})
+await p.close();await b.disconnect()

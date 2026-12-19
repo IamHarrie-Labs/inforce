@@ -1,0 +1,70 @@
+<!doctype html><html><head><meta charset="utf-8"><title>InForce film</title>
+<link href="fonts/fonts.css" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}
+:root{--bg:#0a0608;--ink:#f7f3ee;--mut:rgba(247,243,238,.56);--line:rgba(255,255,255,.13);--ok:#86e3ad;--blue:#a8c8ff;--amb:#f5c879;--red:#ff9d92;--vio:#cdb0ff}
+body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased}
+#bgl{position:absolute;inset:0;background:radial-gradient(1300px 800px at 50% -12%,#0b2a47 0%,rgba(1,10,23,.55) 45%,transparent 72%)}
+.s{position:absolute;inset:0;visibility:hidden}
+.c{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+h1{font:400 132px/1.12 "Instrument Serif",serif;letter-spacing:-.022em}
+h2{font:400 92px/1.12 "Instrument Serif",serif;letter-spacing:-.018em}
+p,.p{font-size:32px;line-height:1.45;color:var(--mut)}
+.src{position:absolute;left:150px;bottom:104px;font-size:24px;color:var(--mut)}
+.w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.06em .05em .16em;margin:-.06em -.05em -.16em}
+.w>i{display:inline-block;font-style:inherit;will-change:transform}
+/* a word that gives way to a picture */
+.sw{display:inline-block;position:relative;vertical-align:bottom;overflow:hidden;height:1.22em;margin:-.06em 0 -.04em;white-space:nowrap}
+.sw>span{display:inline-block;padding:.06em .05em 0}.sw>svg,.sw>img{position:absolute;left:0;top:.1em;height:.96em;width:auto}
+svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.b{position:absolute;border:1.5px solid var(--line);border-radius:36px;background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.02));padding:44px 48px;overflow:hidden}
+.b b{font:400 230px/.95 "Instrument Serif",serif;letter-spacing:-.03em;display:block;font-variant-numeric:tabular-nums}
+.b p{font-size:34px;margin-top:10px}
+.fr{position:absolute;border-radius:26px;overflow:hidden;border:1.5px solid rgba(255,255,255,.2);box-shadow:0 50px 130px rgba(0,0,0,.65);background:#0a0608}
+.fr .bar{height:52px;display:flex;align-items:center;gap:11px;padding:0 24px;background:#171216;color:var(--mut);font-size:20px}
+.fr .bar u{width:13px;height:13px;border-radius:50%;background:rgba(255,255,255,.2)}.fr .bar span{margin-left:16px}
+.fr .win{position:relative;overflow:hidden}.fr img{position:absolute;left:0;top:0;width:100%;transform-origin:0 0}
+.tag{display:inline-flex;align-items:center;gap:16px;border:1.5px solid var(--line);border-radius:99px;padding:14px 30px;font-size:34px;font-weight:500}
+.tag u{width:16px;height:16px;border-radius:50%;background:currentColor}
+#sub{position:absolute;left:0;right:0;bottom:30px;text-align:center;font-size:30px;font-weight:500;line-height:1.3;color:rgba(247,243,238,.5)}
+#sub span{display:inline-block;padding:3px 8px;border-radius:9px}#sub .past{color:rgba(247,243,238,.85)}#sub .now{color:#0a0608;background:#a8c8ff}
+</style></head><body><div id="bgl"></div>
+
+<section class="s c" data-s="0" data-e="5.4"><h1 data-in=".25" data-out="4.95">In 2004, the FAA told airlines<br>to check older 737s for <span class="sw" data-at="2.3" data-ic="crack">cracks.</span></h1></section>
+
+<section class="s" data-s="5.4" data-e="11.6"><div style="position:absolute;left:150px;top:170px;width:840px"><h1 data-in=".1" data-out="5.75">One airline kept flying without the checks.</h1></div>
+ <div id="planes" style="position:absolute;left:1090px;top:176px;width:690px"></div>
+ <div style="position:absolute;left:150px;top:690px"><div><h2 data-in="1.5" data-out="5.75"><span class="n" data-to="46" data-at="1.5" data-d="1.3">0</span> planes</h2></div><div><h2 data-in="2.5" data-out="5.75">nearly <span class="n" data-to="60000" data-at="2.5" data-d="1.3">0</span> flights</h2></div></div>
+ <p class="src" data-in="2.9" data-out="5.75">2006 and 2007. Associated Press, March 2008.</p></section>
+
+<section class="s c" data-s="11.6" data-e="16.4"><h1 data-in=".1" data-out="4.4">So which orders still count<br>for <i style="font-style:italic">this</i> <span class="sw" data-at="1.7" data-ic="plane">plane</span> on <i style="font-style:italic">this</i> <span class="sw" data-at="2.65" data-ic="cal">day?</span></h1></section>
+
+<section class="s" data-s="16.4" data-e="23.2" id="bento">
+ <div class="b" style="left:120px;top:110px;width:820px;height:420px"><b class="n" data-to="778" data-at=".3" data-d="1.4">0</b><p>FAA orders for the Boeing 737<br>since 1995</p></div>
+ <div class="b" style="left:970px;top:110px;width:830px;height:420px"><b>1.3M</b><p>tokens of small print,<br>airframe and engines</p></div>
+ <div class="b" style="left:120px;top:560px;width:1130px;height:410px"><p style="margin:0;color:var(--ink);font:400 62px/1.1 'Instrument Serif'">They keep cancelling each other.</p><svg id="chain" viewBox="0 0 1030 230" width="1030" height="230" style="position:absolute;left:48px;top:142px"></svg></div>
+ <div class="b" style="left:1280px;top:560px;width:520px;height:410px"><p style="margin:0;color:var(--ink);font:400 62px/1.12 'Instrument Serif'">No single page tells you which ones are left.</p></div></section>
+
+<section class="s" data-s="23.2" data-e="31" id="one"><div class="c" style="position:absolute;left:0;right:0;top:150px;height:300px;display:flex"><h1 data-in=".1" data-out="3.35" style="position:absolute">So we stopped cutting it up.</h1><h1 data-in="3.5" data-out="7.4" style="position:absolute">Everything goes in <span style="white-space:nowrap">one request.</span></h1></div>
+ <svg id="pour" viewBox="0 0 1920 480" width="1920" height="480" style="position:absolute;left:0;top:440px;stroke:none"></svg>
+ <div style="position:absolute;left:160px;right:160px;top:850px;display:flex;justify-content:space-between"><p data-in="4.1" data-out="7.4" style="font-size:36px;color:var(--ink)">289 orders, oldest first</p><p data-in="4.4" data-out="7.4" style="font-size:36px;color:var(--ink)">501,000 tokens, up to 18 June 2006</p></div></section>
+
+<section class="s c" data-s="31" data-e="35"><div style="position:relative;width:1700px;height:300px"><h1 data-in=".05" data-out="1.55" style="position:absolute;left:0;right:0;top:70px">One request. Every order.</h1><img id="logo1" src="../logos/inforce-horizontal-white.png" style="position:absolute;left:50%;top:92px;height:118px;margin-left:-100px"></div><p data-in="2.1" data-out="3.6" style="font-size:38px">Built on SubQ Savant, which can hold all of it at once.</p></section>
+
+<section class="s" data-s="35" data-e="43.2" id="ans"><div style="position:absolute;left:110px;top:200px;width:700px"><h2 data-in=".2" data-out="7.8">We asked about day one of the missed checks.</h2><div style="height:50px"></div><p data-in="2.2" data-out="7.8" style="color:var(--ink);font-size:38px">The 2004 order is there.</p><div style="height:14px"></div><p data-in="3.9" data-out="7.8" style="color:var(--ink);font-size:38px">All three runs listed it.</p><div style="height:14px"></div><p data-in="5.05" data-out="7.8" style="color:var(--ink);font-size:38px">Code found the FAA quote, word for word.</p></div>
+ <div class="fr" id="f1" style="left:880px;top:130px;width:930px"><div class="bar"><u></u><u></u><u></u><span>tryinforce.vercel.app</span></div><div class="win" style="height:768px"><img src="shots/evidence.png"></div></div></section>
+
+<section class="s" data-s="43.2" data-e="53.4" id="cut"><div class="c" style="position:absolute;left:0;right:0;top:120px;height:270px;display:flex"><h1 data-in=".1" data-out="2.3" style="position:absolute">Now <span class="sw" data-at="1.1" data-ic="sc">split</span> it.</h1><h2 data-in="2.5" data-out="5.7" style="position:absolute">A 128K search sees 62 of the 289.</h2><h2 data-in="5.9" data-out="9.8" style="position:absolute">The 2004 order isn&rsquo;t one of them.</h2></div>
+ <svg id="strip" viewBox="0 0 1920 330" width="1920" height="330" style="position:absolute;left:0;top:420px;stroke:none"></svg>
+ <div class="c" style="position:absolute;left:0;right:0;top:800px;display:flex"><h2 data-in="7.5" data-out="9.8" style="color:var(--red)">118 of 155 answers lose their evidence.</h2></div></section>
+
+<section class="s c" data-s="53.4" data-e="59.6"><h1 data-in=".1" data-out="5.8">And it tells you<br>when <span style="white-space:nowrap">it isn&rsquo;t sure.</span></h1><div id="tags" style="display:flex;gap:26px;margin-top:70px"><span class="tag" style="color:var(--ok)"><u></u>certain: the FAA says so</span><span class="tag" style="color:var(--blue)"><u></u>trust: 3 of 3</span><span class="tag" style="color:var(--amb)"><u></u>check: 2 of 3</span><span class="tag" style="color:var(--red)"><u></u>doubt: 1 of 3</span></div></section>
+
+<section class="s" data-s="59.6" data-e="67.6" id="use"><div style="position:absolute;left:110px;top:220px;width:700px"><h2 data-in=".2" data-out="3.7">Give it an aircraft&rsquo;s status sheet.</h2></div><div style="position:absolute;left:110px;top:220px;width:700px"><h2 data-in="3.9" data-out="7.6">Then you decide. Right or <span class="sw" data-at="5.6" data-ic="x">wrong.</span></h2></div>
+ <div style="position:absolute;left:110px;top:640px;width:680px"><p data-in="1.2" data-out="7.6" style="font-size:36px">It flags what&rsquo;s missing, replaced or never applied. A person has the last word.</p></div>
+ <div class="fr" id="f2" style="left:880px;top:130px;width:930px"><div class="bar"><u></u><u></u><u></u><span>tryinforce.vercel.app</span></div><div class="win" style="height:768px"><img src="shots/mark0.png"><img src="shots/mark1.png" id="m1"><svg id="cur" viewBox="0 0 24 24" width="62" height="62" style="position:absolute;left:0;top:0;fill:#fff;stroke:#0a0608;stroke-width:1.2"><path d="M5 3l14 8-6.2 1.6L9.5 19z"/></svg></div></div></section>
+
+<section class="s c" data-s="67.6" data-e="75"><div style="position:relative;width:1800px;height:330px"><h1 data-in=".1" data-out="2.9" style="position:absolute;left:0;right:0;top:20px">Every directive.<br>One request.</h1><img id="logo2" src="../logos/inforce-horizontal-white.png" style="position:absolute;left:50%;top:100px;height:150px"></div><p data-in="3.6" style="font-size:54px;color:var(--ink)">tryinforce.vercel.app</p><div style="height:22px"></div><p data-in="4.1">Open source. No key needed. Built with SubQ Savant.</p></section>
+
+<div id="sub"></div>
+<script src="data.js"></script><script src="sync.js"></script><script src="film.js"></script></body></html>

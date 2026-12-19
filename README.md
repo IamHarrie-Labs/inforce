@@ -6,6 +6,8 @@
 
 **Try it, no key needed: [tryinforce.vercel.app](https://tryinforce.vercel.app)**
 
+**Watch the 94-second film: [on X](https://x.com/IamHarrie/status/2134170988547920264)**
+
 InForce reads every airworthiness directive the FAA has issued since 1995 for a whole fleet, the Boeing 737 or the Airbus A320 family, airframe and engine, in a single request to SubQ's Savant model. It answers that question for one aircraft on one date. It audits the aircraft's status sheet against the answer, and it says, for every answer, how much it should be trusted.
 
 <p align="center"><img src="docs/img/screens/landing.png" alt="The InForce landing page: Every directive. One request." width="900"></p>
