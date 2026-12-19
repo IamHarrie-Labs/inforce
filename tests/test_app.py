@@ -82,13 +82,19 @@ class AppTest(unittest.TestCase):
         self.assertEqual(link["tier"], "certain", "a stated link is certain and direction comes from the dates")
         self.assertTrue((server.RUNS / f"{run['id']}.json").exists())
 
+    def test_agreement_without_a_found_quote_is_not_trust(self):
+        items = [{"tier": "check", "quote_ok": True}, {"tier": "trust", "quote_ok": False}, {"tier": "certain", "quote_ok": False}, {"tier": "trust", "quote_ok": True}]
+        server.cap_trust(items)
+        self.assertEqual([i["tier"] for i in items], ["certain", "trust", "check", "check"])
+
     def test_rate_limit_waits_and_retries(self):
         run, fake = self.report(["429", "429"])
         self.assertEqual(fake.n, 17)
         self.assertEqual(run["runs"], 3)
 
     def test_cut_off_answer_is_retried_then_dropped(self):
-        run, fake = self.report(["ok", "cut", "cut"])
+        with mock.patch.object(server, "PARALLEL", 1):      # in parallel, the two cut-offs can land on different requests
+            run, fake = self.report(["ok", "cut", "cut"])
         self.assertEqual(run["runs"], 2, "one run lost; labels come from the runs that finished")
         self.assertEqual(run["requests"], 14)
 

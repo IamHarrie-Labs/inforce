@@ -1,15 +1,31 @@
 {
- "cleanUrls": false,
- "redirects": [
+ "cleanUrls": true,
+ "trailingSlash": false,
+ "rewrites": [
   {
-   "source": "/review",
-   "destination": "/review.html",
-   "permanent": false
+   "source": "/why",
+   "destination": "/app"
+  },
+  {
+   "source": "/mywork",
+   "destination": "/app"
+  },
+  {
+   "source": "/southwest",
+   "destination": "/app"
+  },
+  {
+   "source": "/audit",
+   "destination": "/app"
+  },
+  {
+   "source": "/a320",
+   "destination": "/app"
   }
  ],
  "headers": [
   {
-   "source": "/review.html",
+   "source": "/review",
    "headers": [
     {
      "key": "X-Robots-Tag",

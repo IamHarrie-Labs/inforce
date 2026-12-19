@@ -710,8 +710,18 @@ ZONE_OF = {d["ad"]: zone(d) for d in BY_AD.values()}
 DIAL = [32_000, 64_000, 128_000, 256_000, 512_000, 1_000_000]   # context sizes, in tokens, for the context dial
 
 
+def cap_trust(items):
+    """Three runs can agree on the same mistake. If code can't find the quote in the FAA text, the label is check, not trust."""
+    for i in items:
+        if i.get("tier") == "trust" and not i.get("quote_ok"):
+            i["tier"] = "check"
+    items.sort(key=lambda i: {"certain": 0, "trust": 1, "doubt": 3}.get(i.get("tier"), 2))
+
+
 def annotate(run):
     """Mark every item whose evidence a 128K search would not have shown, so the page can say so item by item."""
+    for items in [(run.get("report") or {}).get(k, []) for k in ("in_force", "links")] + [a["findings"] for a in run.get("audits", [])]:
+        cap_trust(items)
     seen = search_window(run)
     hidden = lambda ads: [a for a in ads if a and a in BY_AD and a not in seen]
     rep, counts = run.get("report") or {}, collections.Counter()
@@ -785,11 +795,16 @@ FEATURED = {   # the saved runs a first-time visitor should open, in order
 }
 
 
+SLUGS = {"demo-737-300-2006-06-18-replay": "southwest", "demo-737-800-cfm56-7b-v2": "audit", "demo-a320-2026-12-18": "a320"}
+# every page of the app has its own address; app/index.html reads it to know what to open
+PAGES = ["app", "why", "mywork", *SLUGS.values()]
+
+
 def run_card(r):
     """What the run list shows: a plain title, so saved runs are never six copies of the same line."""
     title, blurb = FEATURED.get(r["id"], (f"{r['model']} on {r['date']}", ""))
     eng = r.get("engine") or ""
-    return {"id": r["id"], "model": r["model"], "date": r["date"], "details": r.get("details", ""), "engine": eng,
+    return {"id": r["id"], "slug": SLUGS.get(r["id"], ""), "model": r["model"], "date": r["date"], "details": r.get("details", ""), "engine": eng,
             "title": title, "blurb": blurb or " · ".join(x for x in (eng, r.get("details")) if x),
             "featured": r["id"] in FEATURED, "order": list(FEATURED).index(r["id"]) if r["id"] in FEATURED else 99,
             "requests": r.get("requests"), "audited": bool(r.get("audits"))}
@@ -834,7 +849,7 @@ class H(BaseHTTPRequestHandler):
         if p.startswith("/assets/") and (land / p[1:]).is_file() and ".." not in p:
             kind = {".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png"}.get(Path(p).suffix, "application/octet-stream")
             return self.send((land / p[1:]).read_bytes(), ctype=kind)
-        if p == "/app.html":
+        if p[1:] in PAGES or p == "/app.html":          # /app.html: links shared before the address was shortened
             return self.send((ROOT / "index.html").read_bytes(), ctype="text/html; charset=utf-8")
         if re.fullmatch(r"/inforce-[a-z-]+\.png", p) and (ROOT.parent / "logos" / p[1:]).exists():
             return self.send((ROOT.parent / "logos" / p[1:]).read_bytes(), ctype="image/png")

@@ -39,6 +39,8 @@ for f in (ROOT / "logos").glob("inforce-*.png"):
     shutil.copy(f, OUT / f.name)
 (OUT / ".nojekyll").write_text("", encoding="utf8")
 (OUT / "review.html").write_text(build_review.page(), encoding="utf8")       # the page a reviewer marks findings on
-(OUT / "vercel.json").write_text(json.dumps({"cleanUrls": False, "redirects": [{"source": "/review", "destination": "/review.html", "permanent": False}],
-    "headers": [{"source": "/review.html", "headers": [{"key": "X-Robots-Tag", "value": "noindex"}]}]}, indent=1), encoding="utf8")
+# every page has its own name, all served by the one app file. Old links (/app.html?run=..) still open the right page
+(OUT / "vercel.json").write_text(json.dumps({"cleanUrls": True, "trailingSlash": False,
+    "rewrites": [{"source": f"/{p}", "destination": "/app"} for p in server.PAGES if p != "app"],
+    "headers": [{"source": "/review", "headers": [{"key": "X-Robots-Tag", "value": "noindex"}]}]}, indent=1), encoding="utf8")
 print(f"site/ built: {len(runs)} saved runs, {sum(f.stat().st_size for f in OUT.rglob('*') if f.is_file()) // 1024} KB")

@@ -280,7 +280,7 @@ async function j(u,o){if(STATIC&&o&&o.method==='POST')throw new Error('This host
   const r=await fetch(route(u),o);const x=await r.json();if(!r.ok)throw new Error(x.error||r.status);return x}
 
 let info,run,view='checks',tab='overview',flt='all',q='',limit=25,planted=null,list=[],cur=-1;
-const TIP={certain:'Stated by the FAA or proven by code',trust:'All 3 runs agreed',check:'2 of 3 runs agreed: worth a look',doubt:'Only 1 of 3 runs: probably wrong',single:'Only one run finished, so agreement could not be measured'};
+const TIP={certain:'Stated by the FAA or proven by code',trust:'All 3 runs agreed and code found the FAA quote',check:'2 of 3 runs agreed, or the quote was not found: worth a look',doubt:'Only 1 of 3 runs: probably wrong',single:'Only one run finished, so agreement could not be measured'};
 const tag=(cls,txt,tip)=>`<span class="tag ${cls}"${tip?` title="${esc(tip)}"`:''}><span class="d"></span>${esc(txt)}</span>`;
 const tier=x=>x.tier?tag('t-'+x.tier,x.tier+(x.votes&&!['single','certain'].includes(x.tier)?' '+x.votes+'/'+(run.runs||3):''),TIP[x.tier]):'';
 const hidden=x=>(x.hidden_from_search||[]).length;
@@ -300,10 +300,17 @@ async function wait(id,label){for(;;){const x=await j('/api/job/'+id);if(x.state
 
 /* ---------- navigation ---------- */
 function dockOn(k){$$('.dock button').forEach(b=>b.classList.toggle('on',b.dataset.dock===k))}
+// every page has its own address: /app, /audit, /a320 and so on. Older ?run= and ?view= links still work.
+const NAMES={checks:'app',proof:'why',mine:'mywork'};
+function addr(v,keep=''){if(REVIEW){const u=new URL(location);u.search='';if(v==='run'&&run)u.searchParams.set('run',run.id);if(v==='proof'||v==='mine')u.searchParams.set('view',v);return u}
+  const slug=v==='run'?cardOf(run.id).slug:NAMES[v],p=new URLSearchParams(keep);p.delete('view');p.delete('run');if(!slug)p.set('run',run.id);const qs=p.toString();return '/'+(slug||'app')+(qs?'?'+qs:'')}
+function where(){const p=new URLSearchParams(location.search),name=location.pathname.split('/').pop(),c=info.runs.find(r=>r.slug&&r.slug===name);
+  return{run:p.get('run')||(c&&!p.get('view')?c.id:null),view:Object.keys(NAMES).find(k=>NAMES[k]===name&&k!=='checks')||(['proof','mine'].includes(p.get('view'))?p.get('view'):'checks')}}
 function go(v,push=true){view=v;dockOn(v==='run'?'checks':v);$$('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v||(v==='run'&&a.dataset.v==='checks')));
-  if(push){const u=new URL(location);u.searchParams.delete('run');u.searchParams.delete('view');if(v==='run'&&run)u.searchParams.set('run',run.id);if(v==='proof'||v==='mine')u.searchParams.set('view',v);history.pushState({v,id:run&&run.id},'',u)}
+  if(!REVIEW){document.title=(v==='run'&&run?cardOf(run.id).title||`${run.model} on ${fmtDate(run.date)}`:{proof:'Why one request',mine:'My work'}[v]||'Dashboard')+' · InForce'}
+  if(push)history.pushState({v,id:run&&run.id},'',addr(v));
   render();window.scrollTo({top:0})}
-addEventListener('popstate',async e=>{const p=new URLSearchParams(location.search);if(p.get('run')){if(!run||run.id!==p.get('run'))run=await j('/api/run/'+p.get('run'));view='run'}else view=['proof','mine'].includes(p.get('view'))?p.get('view'):'checks';go(view,false)});
+addEventListener('popstate',async e=>{const w=where();if(w.run&&(!run||run.id!==w.run))run=await j('/api/run/'+w.run);go(w.run?'run':w.view,false)});
 $$('.nav a').forEach(a=>a.onclick=()=>go(a.dataset.v));
 async function openRun(id){try{run=await j('/api/run/'+id)}catch(e){return}tab='overview';flt='all';q='';limit=25;planted=null;window._sheet='';go('run')}
 
@@ -321,7 +328,7 @@ function homeView(){const feat=info.runs.filter(r=>r.featured),more=info.runs.fi
   <div style="margin-top:56px"><p class="eyebrow">How to read a check</p>
    <div class="facts" style="grid-template-columns:repeat(3,1fr)">
     <div class="fact glass"><b>01</b><h3>Start with the headline</h3><p>What may apply, and how much of it a short-context tool would have missed.</p></div>
-    <div class="fact glass"><b>02</b><h3>Filter by how sure it is</h3><p>${tag('t-trust','trust')} all runs agreed. ${tag('t-check','check')} two of three. ${tag('t-doubt','doubt')} probably wrong. ${tag('t-certain','certain')} the FAA says so.</p></div>
+    <div class="fact glass"><b>02</b><h3>Filter by how sure it is</h3><p>${tag('t-trust','trust')} all runs agreed and the quote was found. ${tag('t-check','check')} two of three, or no quote found. ${tag('t-doubt','doubt')} probably wrong. ${tag('t-certain','certain')} the FAA says so.</p></div>
     <div class="fact glass"><b>03</b><h3>Open any row</h3><p>Why it applies, the FAA's exact words, and what it replaced or was replaced by.</p></div></div></div>
   ${more.length?`<details class="more"><summary>${more.length} other saved check${more.length>1?'s':''}</summary>${more.map(r=>`<a data-run="${esc(r.id)}">${esc(r.title)} <span class="muted small">&middot; ${esc(r.blurb||'')}</span></a>`).join('')}</details>`:''}
   </section>`}
@@ -535,9 +542,10 @@ $$('.dock button').forEach(b=>b.onclick=async()=>{const k=b.dataset.dock;if(k===
   if(k==='story'){dockOn('story');const id=(info.runs.find(r=>r.id.includes('replay'))||{}).id;if(!id)return;if(!run||run.id!==id)await openRun(id);tourStart();return}
   if(typeof tourEnd==='function'&&tourI>=0)tourEnd();go(k)});
 (async()=>{if(document.readyState==='loading')await new Promise(r=>addEventListener('DOMContentLoaded',r,{once:true}));   // the later script blocks must exist first
-  info=await j('/api/info');$('#home').href=REVIEW?'#':STATIC?'index.html':'/';
-  const p=new URLSearchParams(location.search);if(REVIEW&&!p.get('run')&&!p.get('view')){p.set('run',REVIEW);p.set('tab','audit')}const want=p.get('run');
-  if(want&&info.runs.some(x=>x.id===want)){run=await j('/api/run/'+want);view='run'}else if(['proof','mine'].includes(p.get('view')))view=p.get('view');
+  info=await j('/api/info');$('#home').href=REVIEW?'#':STATIC?'./':'/';
+  const p=new URLSearchParams(location.search);if(REVIEW&&!p.get('run')&&!p.get('view')){p.set('run',REVIEW);p.set('tab','audit')}const at=where(),want=p.get('run')||at.run;
+  if(want&&info.runs.some(x=>x.id===want)){run=await j('/api/run/'+want);view='run'}else view=at.view;
+  if(!REVIEW)history.replaceState({v:view,id:run&&run.id},'',addr(view,location.search));
   const T=['overview','force','audit','links','watch','diff','ask'];if(run&&T.includes(p.get('tab')))tab=p.get('tab');
   if(['time','ctx','air'].includes(p.get('ov')))ov=p.get('ov');const ad=p.get('ad');if(run&&ad){q=ad;if(!p.get('tab'))tab='force'}            // ?run=..&ad=2004-18-06 opens that directive's evidence: a link a planner can send
   go(view,false);if(run&&ad){const i=list.findIndex(x=>x.ad===ad||x.newer===ad);if(i>=0)openDrawer(i)}
@@ -739,7 +747,7 @@ function brief(){const R=run.report,A=(run.audits||[]).slice(-1)[0],S=run.search
      ${sec('not_applicable','Not applicable','Tracked, but the FAA text does not cover this aircraft or configuration.')}`:`<h2>No status sheet audited yet</h2>`}
    ${top.length?`<h2>Easy to miss</h2><p class="bd">Directives all three runs agreed on that a 128K search would never have found.</p><table>${top.map(i=>`<tr><td><b>${esc(i.ad)}</b></td><td>${esc(fmtDate(i.date))}</td><td>${esc((i.title||'').replace(/^Requires /,''))}</td></tr>`).join('')}</table>`:''}
    ${R.watch.length?`<h2>Check first</h2><ol>${R.watch.map(w=>`<li>${esc(w)}</li>`).join('')}</ol>`:''}
-   <footer>Method: every directive issued up to the date was read in one request per question, three runs each, by SubQ Savant. Labels: <i>certain</i> stated by the FAA; <i>trust</i> 3 of 3 runs; <i>check</i> 2 of 3; <i>doubt</i> 1 of 3. Quotes were checked by code against the FAA text. InForce is a checking aid; a qualified person must verify each finding against the directive before acting on it.</footer>`;
+   <footer>Method: every directive issued up to the date was read in one request per question, three runs each, by SubQ Savant. Labels: <i>certain</i> stated by the FAA; <i>trust</i> 3 of 3 runs with the quote found; <i>check</i> 2 of 3, or the quote was not found; <i>doubt</i> 1 of 3. Quotes were checked by code against the FAA text. InForce is a checking aid; a qualified person must verify each finding against the directive before acting on it.</footer>`;
   openSheet('#brief');drawSketch(document.createElement('canvas')).then(c=>{const u=c.toDataURL('image/png');if($('#sketchimg'))$('#sketchimg').src=u;
     $('#sketchdl').onclick=()=>{const a=document.createElement('a');a.href=u;a.download=`inforce_${run.model}_${run.date}.png`;a.click()}})}
 

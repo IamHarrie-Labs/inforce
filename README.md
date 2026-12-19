@@ -45,7 +45,7 @@ The app opens on three saved checks, so anyone can explore it without a key.
 
 The bar under the headline is the whole history. The red sliver at its left is what a 128K-context model can hold. The four tiles give the count of directives that may apply, the links between directives, the share of quotes code found word for word, and the cost. Below them, tabs keep the page short: *Overview*, *In force*, *Audit records*, *Links*, *Check first*, *What changed* and *Ask*. Each list filters by trust label and by *invisible to search*, and searches by AD number or words.
 
-**The story, told by the app.** New visitors can press *Play the story* (or open `app.html?run=demo-737-300-2006-06-18-replay&tour=1`, where the landing page sends them). Nine short scenes drive the real app: the news case, the date, the one request, thirty years of directives playing on the timeline, AD 2004-18-06 arriving in September 2004, its evidence opening, the context dial dropping to 128K where the directive is not shown, larger windows that still lose answers, and a final scene saying plainly what we do and do not claim. It advances on its own; ← → step, space pauses, Esc leaves you in the app at that point to explore. With reduced motion set, it skips the animation.
+**The story, told by the app.** New visitors can press *Play the story* (or open `/southwest?tour=1`, where the landing page sends them). Nine short scenes drive the real app: the news case, the date, the one request, thirty years of directives playing on the timeline, AD 2004-18-06 arriving in September 2004, its evidence opening, the context dial dropping to 128K where the directive is not shown, larger windows that still lose answers, and a final scene saying plainly what we do and do not claim. It advances on its own; ← → step, space pauses, Esc leaves you in the app at that point to explore. With reduced motion set, it skips the animation.
 
 **Five ways to see a check.** A check opens on *Overview*, which turns the answer into pictures you can explore. Every one is drawn from the saved check, with no extra model call.
 
@@ -65,7 +65,7 @@ The bar under the headline is the whole history. The red sliver at its left is w
 
 <p align="center"><img src="docs/img/screens/report.png" alt="The report for the 737-800 check: the hand-drawn sketch at the top, then headline numbers and the audit gaps with FAA quotes" width="820"></p>
 
-**The evidence for one answer.** Click any row, or open a link such as `app.html?run=demo-737-300-2006-06-18-replay&ad=2004-18-06`, which a planner can send to a colleague.
+**The evidence for one answer.** Click any row, or open a link such as `/southwest?ad=2004-18-06`, which a planner can send to a colleague.
 
 <p align="center"><img src="docs/img/screens/evidence.png" alt="Evidence panel for AD 2004-18-06: trust 3 of 3, invisible to 128K search, the FAA's own words with the quote verified" width="900"></p>
 
@@ -138,8 +138,8 @@ We find this division of labour important. A language model can be fluent and wr
 | Label | Meaning | How often right (link benchmark) |
 |---|---|---|
 | *certain* | the FAA states it outright; added by code | by construction |
-| *trust* | all 3 runs gave it | 89% |
-| *check* | 2 of 3 runs | 69% |
+| *trust* | all 3 runs gave it, and code found the quote | 89% (on agreement alone) |
+| *check* | 2 of 3 runs, or all 3 but code could not find the quote | 69% (on agreement alone) |
 | *doubt* | 1 of 3 runs | 28% |
 | *invisible to search* | the answer rests on a directive a 128K search for this aircraft would not show | (a property, not a vote) |
 
@@ -277,13 +277,13 @@ Narrow questions cost more and take longer, and they are what the app uses. The 
 
 ### It works on a second fleet
 
-The same code, pointed at the Airbus A320 family, read 723 directives (about 1.0M tokens) in each request for an A320-214 with CFM56-5 engines on 18 December 2026. [Open the check](https://tryinforce.vercel.app/app.html?run=demo-a320-2026-12-18).
+The same code, pointed at the Airbus A320 family, read 723 directives (about 1.0M tokens) in each request for an A320-214 with CFM56-5 engines on 18 December 2026. [Open the check](https://tryinforce.vercel.app/a320).
 
 <p align="center"><img src="docs/img/screens/a320.png" alt="The A320 check: AD 2025-24-51, the emergency flight-computer directive, listed in all three runs and invisible to a 128K search" width="900"></p>
 
 - **It lists the emergency one.** AD 2025-24-51 orders a flight-control computer (ELAC) replaced or modified after an A320 pitched down without being commanded to. All three runs list it. A 128K search for this aircraft shows 88 of the 723 directives, and this is not one of them.
 - **Most of the answer is out of a search's reach.** 456 of 563 answers depend on a directive that search would not show.
-- **374 directives may apply:** 202 *trust*, 85 *check*, 87 *doubt*. Code found 86% of the quotes word for word, fewer than on the 737 checks.
+- **374 directives may apply:** 196 *trust*, 91 *check*, 87 *doubt*. Code found 86% of the quotes word for word, fewer than on the 737 checks.
 
 **The first try fell short, and we asked again.** One question covered every airframe directive from 2017 to 2026, and its three runs listed only 22, 44 and 16. We asked that period again as five shorter date ranges, three runs each, over the same whole history. Of the 203 directives since 2017 whose text mentions the -214, 119 are now listed, 66 were replaced by a later one, and 18 are neither, so some may be missed. The check uses 30 saved requests and cost $0.74 ([split_a320.py](split_a320.py), [feature_a320.py](feature_a320.py)).
 
@@ -296,7 +296,8 @@ We asked people to mark findings from the saved 737-800 audit on the [review pag
 | A person | 6 | 2 | 2 |
 | Claude (AI) | 6 | 1 | 3 |
 
-- **Both caught the same mistake, and we confirmed it in the FAA text.** InForce said AD 2001-22-11 does not apply to the 737-800, in all three runs, so it was labelled *trust*. The directive covers the 737-600, -700 and -800. Code had failed to find the model's quote in that directive, and the evidence panel says so. The lesson: a *trust* label whose quote was not found needs a person to look.
+- **Both caught the same mistake, and we confirmed it in the FAA text.** InForce said AD 2001-22-11 does not apply to the 737-800, in all three runs, so it was labelled *trust*. The directive covers the 737-600, -700 and -800. Code had failed to find the model's quote in that directive, but the label did not reflect it.
+- **We changed the rule because of it.** An answer whose quote code cannot find is now labelled *check* at best, even if all three runs agree. That moved 10 answers across the three saved checks, this one included.
 - **They differ on one finding, AD 2015-18-04.** The person marked it wrong, saying AD 2018-10-11 replaced it. The FAA text does not support that: 2018-10-11 replaced 2018-09-10, about fan blades. Both noted, correctly, that it applies only to parts with certain serial numbers.
 - **The "not sure" marks are fair.** Those directives depend on line numbers, part serial numbers or service bulletins that InForce was not given.
 
@@ -337,9 +338,9 @@ InForce is a checking aid for a qualified person. It does not replace one. Savan
 
 Set `SUBQ_API_KEY` in your environment to read new aircraft. Without it, saved checks still open, and new requests are refused with a plain message. Never put the key in a file here. On a 737-800, a full report reads 1.29M tokens per request over 15 cached requests, taking about 34 minutes and costing $0.40. A follow-up question costs under 2 cents.
 
-To build the landing page, use Node 18 or newer: `cd landing && npm install && npm run build`. The server then shows it at `/` and the app at `/app.html`. Without the build, `/` opens the app directly.
+To build the landing page, use Node 18 or newer: `cd landing && npm install && npm run build`. The server then shows it at `/` and the app at `/app`. Without the build, `/` opens the app directly.
 
-**Links you can share.** `app.html?run={id}` opens a check. Add `&ov=time`, `ctx` or `air` for an overview view; `&tab=audit` (or `force`, `links`, `watch`, `ask`) for a tab; `&ad={AD number}` for that directive's evidence; or `&sheet=report` for the report. `app.html?view=proof` opens the argument and `app.html?view=mine` your own work.
+**Links you can share.** Each page has its own address: `/app`, `/southwest`, `/audit`, `/a320`, `/why` and `/mywork`. A check you ran yourself opens at `/app?run={id}`. Add `&ov=time`, `ctx` or `air` for an overview view; `&tab=audit` (or `force`, `links`, `watch`, `ask`) for a tab; `&ad={AD number}` for that directive's evidence; or `&sheet=report` for the report.
 
 **Your own work, kept in your browser.** Open any row and mark it right, wrong or not sure, star it, or write a note. With "move to the next one" on, reviewing a check is a run of single taps. *My work* lists the checks you opened and adds your marks up by InForce's label, so you can see for yourself whether *trust* is right more often than *doubt*. Nothing leaves the browser: export it as a file to keep or move it, import it elsewhere, or download your marks as a CSV. We chose this over accounts on purpose. The hosted demo has no server, and a records tool that sends nothing anywhere is easier to trust.
 
@@ -371,7 +372,7 @@ To build the landing page, use Node 18 or newer: `cd landing && npm install && n
 
 ## Checking our work
 
-    python -m unittest discover tests        # 40 tests of everything code is responsible for, no key needed
+    python -m unittest discover tests        # 41 tests of everything code is responsible for, no key needed
     python build_static.py                   # rebuilds the no-key demo in site/ (landing page + app + saved runs)
     python docs/draw.py                      # redraws the illustrations from the saved runs
 

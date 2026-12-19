@@ -42,7 +42,7 @@ export default function Replay({ n }: { n: Numbers }) {
       </div>
       <Reveal className="mx-auto max-w-6xl mt-20 text-center">
         <h2 className="font-instrument text-white text-4xl md:text-6xl leading-[1] tracking-tight text-glow">See what&rsquo;s in force.</h2>
-        <div className="mt-8"><Button href="app.html">Open the demo</Button></div>
+        <div className="mt-8"><Button href="/app">Open the demo</Button></div>
       </Reveal>
     </section>
   )
